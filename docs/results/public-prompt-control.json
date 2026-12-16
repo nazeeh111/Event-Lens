@@ -1,0 +1,359 @@
+{
+  "versions": {
+    "imageio-ffmpeg": "0.8.2",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "pillow": "13.0.0",
+    "torch": "2.8.0+cpu",
+    "av": "16.1.0",
+    "numpy": "2.5.5"
+  },
+  "system": "native",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "setup_s": 11.190012,
+  "indexes": [
+    {
+      "file": "video.mp4",
+      "seconds": null,
+      "duration_ms": 150020,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "david-trim.mp4",
+      "seconds": null,
+      "duration_ms": 18840,
+      "audio": false,
+      "details": null
+    },
+    {
+      "file": "dudek.webm",
+      "seconds": null,
+      "duration_ms": 45800,
+      "audio": false,
+      "details": null
+    },
+    {
+      "file": "faceocc2.webm",
+      "seconds": null,
+      "duration_ms": 32480,
+      "audio": false,
+      "details": null
+    }
+  ],
+  "resources": {
+    "peak_process_rss": 7181828096,
+    "sampled_tree_rss": 7181828096,
+    "elapsed_s": 246.0241
+  },
+  "summary": [
+    {
+      "method": "native_video",
+      "task": "description",
+      "metrics": {
+        "groups": 1,
+        "gold": 1,
+        "reported": 2,
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "matched_iou": null,
+        "iou_per_reference": 0.0,
+        "mean_best_iou_at_1": 0.0,
+        "supported_fraction": null
+      }
+    },
+    {
+      "method": "native_video",
+      "task": "motion",
+      "metrics": {
+        "groups": 6,
+        "gold": 25,
+        "reported": 18,
+        "tp": 2,
+        "fp": 16,
+        "fn": 23,
+        "precision": 0.111111,
+        "recall": 0.08,
+        "matched_iou": 0.5,
+        "iou_per_reference": 0.04,
+        "mean_best_iou_at_1": 0.166667,
+        "supported_fraction": null
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "qv",
+      "method": "native_video",
+      "task": "description",
+      "predictions": [
+        [
+          2000,
+          4000
+        ],
+        [
+          8000,
+          11000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 40.81332,
+      "first_frame_s": 40.84533,
+      "truth": [
+        [
+          106000,
+          122000
+        ]
+      ]
+    },
+    {
+      "name": "david-right",
+      "method": "native_video",
+      "task": "motion",
+      "predictions": [
+        [
+          2000,
+          4000
+        ],
+        [
+          8000,
+          11000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 21.95088,
+      "first_frame_s": 21.97619,
+      "truth": [
+        [
+          1000,
+          2000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ]
+    },
+    {
+      "name": "david-left",
+      "method": "native_video",
+      "task": "motion",
+      "predictions": [
+        [
+          2000,
+          4000
+        ],
+        [
+          8000,
+          11000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 21.902934,
+      "first_frame_s": 21.928449,
+      "truth": [
+        [
+          0,
+          1000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ]
+    },
+    {
+      "name": "dudek-right",
+      "method": "native_video",
+      "task": "motion",
+      "predictions": [
+        [
+          2000,
+          4000
+        ],
+        [
+          8000,
+          11000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 38.139689,
+      "first_frame_s": 38.183753,
+      "truth": [
+        [
+          4000,
+          7000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          28000,
+          31000
+        ],
+        [
+          35000,
+          36000
+        ],
+        [
+          37000,
+          38000
+        ]
+      ]
+    },
+    {
+      "name": "dudek-left",
+      "method": "native_video",
+      "task": "motion",
+      "predictions": [
+        [
+          2000,
+          4000
+        ],
+        [
+          8000,
+          11000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 37.919633,
+      "first_frame_s": 37.958015,
+      "truth": [
+        [
+          8000,
+          9000
+        ],
+        [
+          10000,
+          13000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          33000,
+          35000
+        ],
+        [
+          36000,
+          37000
+        ],
+        [
+          38000,
+          39000
+        ],
+        [
+          42000,
+          44000
+        ]
+      ]
+    },
+    {
+      "name": "faceocc2-right",
+      "method": "native_video",
+      "task": "motion",
+      "predictions": [
+        [
+          2000,
+          4000
+        ],
+        [
+          8000,
+          11000
+        ],
+        [
+          2000,
+          4000
+        ],
+        [
+          8000,
+          11000
+        ],
+        [
+          2000,
+          4000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 36.906379,
+      "first_frame_s": 36.932758,
+      "truth": [
+        [
+          2000,
+          3000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          21000,
+          23000
+        ]
+      ]
+    },
+    {
+      "name": "faceocc2-left",
+      "method": "native_video",
+      "task": "motion",
+      "predictions": [
+        [
+          2000,
+          4000
+        ],
+        [
+          8000,
+          11000
+        ],
+        [
+          2000,
+          4000
+        ],
+        [
+          8000,
+          11000
+        ],
+        [
+          2000,
+          4000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 36.94488,
+      "first_frame_s": 36.969789,
+      "truth": [
+        [
+          12000,
+          13000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ]
+    }
+  ],
+  "job_id": 153370202990
+}

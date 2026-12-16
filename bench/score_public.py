@@ -47,6 +47,12 @@ def run(method, root, assets):
         from .systems import Indexed as Method
     elif method == "vidxp":
         from .systems import VidXP as Method
+    elif method == "action":
+        from .systems import Action as Method
+    elif method == "qwen":
+        from .systems import Qwen as Method
+    elif method == "control":
+        from .systems import PromptControl as Method
     elif method == "native":
         from .systems import Native as Method
     else:
@@ -84,6 +90,7 @@ def run(method, root, assets):
                         first_frame = None
                     cases.append(
                         dict(
+                            diagnostic=getattr(system, "diagnostic", None),
                             name=item["name"],
                             method=variant,
                             task=item["task"],
@@ -141,7 +148,7 @@ def run(method, root, assets):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("method", choices=["lens", "vidxp", "native"])
+    parser.add_argument("method", choices=["lens", "vidxp", "action", "native", "qwen", "control"])
     parser.add_argument("folder", type=Path)
     parser.add_argument("--assets", type=Path, default=Path(".work/public"))
     args = parser.parse_args()

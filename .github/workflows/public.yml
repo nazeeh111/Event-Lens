@@ -5,7 +5,7 @@ on:
       method:
         description: Benchmark adapter
         type: choice
-        options: [all, lens, vidxp, native]
+        options: [all, lens, vidxp, action, native, qwen, control, additional]
         default: all
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        method: ${{ fromJSON(inputs.method == 'all' && '["lens","vidxp","native"]' || format('["{0}"]', inputs.method)) }}
+        method: ${{ fromJSON(inputs.method == 'all' && '["lens","vidxp","action","native","qwen"]' || inputs.method == 'additional' && '["action","native","qwen"]' || format('["{0}"]', inputs.method)) }}
     env:
       METHOD: ${{ matrix.method }}
       EVENT_LENS_HOME: ${{ github.workspace }}/.work/evaluation
@@ -43,8 +43,8 @@ jobs:
           function install_adapter() {
             if [ "$METHOD" = "lens" ]; then
               uv pip install ".[models]" psutil
-            elif [ "$METHOD" = "vidxp" ]; then
-              uv pip install --torch-backend cpu . psutil "vidxp[scene,storage] @ git+https://github.com/grayhatdevelopers/vidxp.git@3acd301a75dd5e17da4c8b1fd83a945a6f78f649"
+            elif [ "$METHOD" = "vidxp" ] || [ "$METHOD" = "action" ]; then
+              uv pip install --torch-backend cpu . psutil "vidxp[scene,action,storage] @ git+https://github.com/grayhatdevelopers/vidxp.git@3acd301a75dd5e17da4c8b1fd83a945a6f78f649"
             else
               uv pip install --torch-backend cpu . psutil "torch==2.8.0" "torchvision==0.23.0" "av>=15,<17" --only-binary av "transformers==4.57.6" accelerate num2words
             fi

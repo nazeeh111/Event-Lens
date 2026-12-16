@@ -92,7 +92,9 @@ class Indexed:
 
 
 class VidXP:
-    """Run the upstream scene indexer, persistence layer and scene search."""
+    """Run the selected upstream index, storage and search paths."""
+
+    mode = "scene"
 
     def __init__(self, root):
         from vidxp.capabilities.registry import create_capability_registry
@@ -107,7 +109,12 @@ class VidXP:
             VidXPSettings(repository_root=self.root, runtime_backend="cpu"),
             allowed_specs=self.registry.model_specs(),
         )
-        get_scene_model(self.runtime, download=True)
+        if self.mode == "action":
+            from vidxp.capabilities.action.models import get_videoprism_model
+
+            get_videoprism_model(self.runtime, download=True)
+        else:
+            get_scene_model(self.runtime, download=True)
         self.stack = ExitStack()
 
     def index(self, path):
@@ -124,8 +131,10 @@ class VidXP:
             dataset="lens",
             split="validation",
             run_id=name,
-            enabled_modalities=("scene",),
-            capability_options={"scene": {"sample_fps": 1.0, "batch_size": 8}},
+            enabled_modalities=(self.mode,),
+            capability_options={"scene": {"sample_fps": 1.0, "batch_size": 8}}
+            if self.mode == "scene"
+            else {"action": {"sample_fps": 2.0, "batch_size": 1}},
             device="cpu",
             output_root=self.root,
             generation_id=benchmark_generation_id("lens", "validation", name),
@@ -141,6 +150,9 @@ class VidXP:
             registry=self.registry,
             runtime=self.runtime,
         )
+        if self.mode == "action":
+            self.count = int(manifest["videos"][self.vid]["summary"]["videoprism_clips"])
+            return dict(videoprism_clips=self.count)
         self.count = int(manifest["videos"][self.vid]["summary"]["scene_frames"])
         return dict(scene_frames=self.count)
 
@@ -163,6 +175,32 @@ class VidXP:
         return cited(rows, item["duration"])
 
 
+class Action(VidXP):
+    mode = "action"
+
+    def variants(self, item):
+        return ["vidxp_action"]
+
+    def search(self, item, variant):
+        from vidxp.capabilities.action.operations import search_videoprism
+
+        results = search_videoprism(
+            item["query"],
+            config=self.config,
+            runtime=self.runtime,
+            top_k=min(self.count, 5),
+            video_id=self.vid,
+            query_id=item["name"],
+            storage=self.storage,
+        )
+        intervals = []
+        for hit in results.hits:
+            a, b = round(hit.start * 1000), min(item["duration"], round(hit.end * 1000))
+            if a < b:
+                intervals.append([a, b])
+        return intervals, None
+
+
 def parse_native(text, duration):
     matches = re.findall(r"\[\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\]", text)
     spans = []
@@ -176,17 +214,25 @@ def parse_native(text, duration):
 class Native:
     """Direct video inference with the model's own processor, one request per query."""
 
+    model_id = "HuggingFaceTB/SmolVLM2-256M-Video-Instruct"
+    revision = "9cda5c165b28c68a52e9bb542d2b89f0f6963709"
+    variant = "smolvlm2_neutral"
+    numeric_example = False
+    dtype = "float32"
+
     def __init__(self, root):
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
 
         torch.set_num_threads(2)
         torch.manual_seed(0)
-        model_id = "HuggingFaceTB/SmolVLM2-256M-Video-Instruct"
-        revision = "9cda5c165b28c68a52e9bb542d2b89f0f6963709"
+        model_id, revision = self.model_id, self.revision
         self.proc = AutoProcessor.from_pretrained(model_id, revision=revision)
         self.net = AutoModelForImageTextToText.from_pretrained(
-            model_id, revision=revision, torch_dtype=torch.float32, attn_implementation="sdpa"
+            model_id,
+            revision=revision,
+            torch_dtype=getattr(torch, self.dtype),
+            attn_implementation="sdpa",
         ).eval()
         self.root = Path(root)
 
@@ -194,7 +240,7 @@ class Native:
         return None
 
     def variants(self, item):
-        return ["native_video"]
+        return [self.variant]
 
     def search(self, item, variant):
         import torch
@@ -202,7 +248,8 @@ class Native:
         prompt = (
             f'The video lasts {item["duration"] / 1000:g} seconds. Locate "{item["query"]}". '
             "Return only a JSON list of up to five [start, end] pairs in seconds, most relevant first. "
-            "For example [[2, 4], [8, 11]]. If absent return []."
+            + ("For example [[2, 4], [8, 11]]. " if self.numeric_example else "")
+            + "If absent return []."
         )
         messages = [
             dict(
@@ -225,11 +272,19 @@ class Native:
         )
         if not any(k.startswith("pixel_values") and inputs[k].numel() for k in inputs):
             raise ValueError("Video processor returned no pixels")
+        if self.dtype == "bfloat16":
+            for key, value in inputs.items():
+                if value.is_floating_point():
+                    inputs[key] = value.to(torch.bfloat16)
         with torch.inference_mode():
             generated = self.net.generate(**inputs, max_new_tokens=96, do_sample=False)
         text = self.proc.batch_decode(
             generated[:, inputs["input_ids"].shape[1] :], skip_special_tokens=True
         )[0]
+        self.diagnostic = dict(
+            response=text[:240],
+            pixels={k: list(inputs[k].shape) for k in inputs if k.startswith("pixel_values")},
+        )
         (self.root / (item["name"] + ".json")).write_text(
             json.dumps(
                 dict(
@@ -239,3 +294,15 @@ class Native:
             )
         )
         return parse_native(text, item["duration"]), None
+
+
+class PromptControl(Native):
+    variant = "native_video"
+    numeric_example = True
+
+
+class Qwen(Native):
+    model_id = "Qwen/Qwen3-VL-2B-Instruct"
+    revision = "89644892e4d85e24eaac8bacfd4f463576704203"
+    variant = "qwen3_vl_neutral"
+    dtype = "bfloat16"

@@ -32,3 +32,13 @@ Score each source-query group independently. A match needs temporal intersection
 For generated trials, supporting evidence requires both modalities, the correct labels, timestamps within 100 ms of the generated onsets, and no evidence delivered after the decision. For public retrieval, temporal support is weaker. It requires an actual returned citation frame lying inside the matching reference. A time citation is not a human quality rating. Native outputs without an independently supplied citation do not get an invented citation. The first playable measurement ends after decoding the first referenced frame, not a GUI paint.
 
 One-hour capture uses a wall-clock, in-process JSON transport of JPEG frames and PCM from a decoded fixture, with queue overflow counted, and measures delay from the first frame that makes the positive rule decidable. CPU execution is forced by the signal profile. This does not exercise device drivers. Interpreting a run with zero false alarms requires its duration, dropped coverage and recall.
+
+## Additional comparisons after the first public run
+
+The first SmolVLM2 prompt included two sample intervals. All seven generations repeated those numbers, sometimes several times. The original control remains in public-prompt-control.json and can be rerun as the control method. Its numbers should not be read as evidence of video understanding.
+
+The follow-up compares the same SmolVLM2 model and Qwen3-VL-2B-Instruct with the same neutral prompt, with no numeric answer examples. Both consume video directly, with the processor asked to sample up to 32 frames. Return no more than five bracketed numeric pairs. Use deterministic greedy decoding, preserve duplicates as false positives and retain invalid answers as abstentions. Preserve the raw response excerpt and the processor tensor shapes. The public answers were known when adding these follow-ups. Do not pool them with new held-out queries.
+
+Also run VidXP's action index and VideoPrism search at its default two frames per second and one clip per batch. Score its native top five intervals directly. It returns intervals spanning multiple frames, so there is no single citation frame. The action and scene indexes have different temporal resolution.
+
+Run the public workflow manually with the desired method, or run the corresponding Python environment from [.github/workflows/public.yml](../.github/workflows/public.yml) and execute `python -m bench.score_public METHOD OUTPUT_DIR`. Jobs write the raw result plus the installed package list. `python -m bench.collect CHECK_RUN_ID OUTPUT.json` reconstructs scorecards from the public job record while retained. `python -m pytest tests/test_comparisons.py` checks the published JSON offline.

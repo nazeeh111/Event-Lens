@@ -1,0 +1,1023 @@
+{
+  "versions": {
+    "tokenizers": "0.23.3",
+    "pillow": "13.0.0",
+    "imageio-ffmpeg": "0.8.2",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0"
+  },
+  "system": "lens",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "setup_s": 13.966439,
+  "indexes": [
+    {
+      "file": "video.mp4",
+      "seconds": 18.141401,
+      "duration_ms": 150020,
+      "audio": true,
+      "details": {
+        "frames": 4496,
+        "fraction": 1.0,
+        "gap_ms": 0
+      }
+    },
+    {
+      "file": "david-trim.mp4",
+      "seconds": 0.927421,
+      "duration_ms": 18840,
+      "audio": false,
+      "details": {
+        "frames": 471,
+        "fraction": 1.0,
+        "gap_ms": 0
+      }
+    },
+    {
+      "file": "dudek.webm",
+      "seconds": 2.410142,
+      "duration_ms": 45800,
+      "audio": false,
+      "details": {
+        "frames": 1145,
+        "fraction": 1.0,
+        "gap_ms": 0
+      }
+    },
+    {
+      "file": "faceocc2.webm",
+      "seconds": 1.489041,
+      "duration_ms": 32480,
+      "audio": false,
+      "details": {
+        "frames": 812,
+        "fraction": 1.0,
+        "gap_ms": 0
+      }
+    }
+  ],
+  "resources": {
+    "peak_process_rss": 566960128,
+    "sampled_tree_rss": 684277760,
+    "elapsed_s": 37.6624
+  },
+  "summary": [
+    {
+      "method": "frame",
+      "task": "description",
+      "metrics": {
+        "groups": 1,
+        "gold": 1,
+        "reported": 5,
+        "tp": 1,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.2,
+        "recall": 1.0,
+        "matched_iou": 0.9375,
+        "iou_per_reference": 0.9375,
+        "mean_best_iou_at_1": 0.9375,
+        "supported_fraction": 0.2
+      }
+    },
+    {
+      "method": "frame_transcript",
+      "task": "description",
+      "metrics": {
+        "groups": 1,
+        "gold": 1,
+        "reported": 5,
+        "tp": 0,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "matched_iou": null,
+        "iou_per_reference": 0.0,
+        "mean_best_iou_at_1": 0.4,
+        "supported_fraction": 0.0
+      }
+    },
+    {
+      "method": "lens_rank",
+      "task": "description",
+      "metrics": {
+        "groups": 1,
+        "gold": 1,
+        "reported": 5,
+        "tp": 1,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.2,
+        "recall": 1.0,
+        "matched_iou": 0.882353,
+        "iou_per_reference": 0.882353,
+        "mean_best_iou_at_1": 0.882353,
+        "supported_fraction": 0.2
+      }
+    },
+    {
+      "method": "transcript",
+      "task": "description",
+      "metrics": {
+        "groups": 1,
+        "gold": 1,
+        "reported": 5,
+        "tp": 0,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "matched_iou": null,
+        "iou_per_reference": 0.0,
+        "mean_best_iou_at_1": 0.066667,
+        "supported_fraction": 0.0
+      }
+    },
+    {
+      "method": "frame",
+      "task": "motion",
+      "metrics": {
+        "groups": 6,
+        "gold": 25,
+        "reported": 27,
+        "tp": 4,
+        "fp": 23,
+        "fn": 21,
+        "precision": 0.148148,
+        "recall": 0.16,
+        "matched_iou": 0.625,
+        "iou_per_reference": 0.1,
+        "mean_best_iou_at_1": 0.138889,
+        "supported_fraction": 0.111111
+      }
+    },
+    {
+      "method": "lens_motion",
+      "task": "motion",
+      "metrics": {
+        "groups": 6,
+        "gold": 25,
+        "reported": 19,
+        "tp": 7,
+        "fp": 12,
+        "fn": 18,
+        "precision": 0.368421,
+        "recall": 0.28,
+        "matched_iou": 0.738095,
+        "iou_per_reference": 0.206667,
+        "mean_best_iou_at_1": 0.166667,
+        "supported_fraction": 0.368421
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "qv",
+      "method": "frame",
+      "task": "description",
+      "predictions": [
+        [
+          106000,
+          121000
+        ],
+        [
+          128000,
+          130000
+        ],
+        [
+          138000,
+          142000
+        ],
+        [
+          75000,
+          76000
+        ],
+        [
+          83000,
+          87000
+        ]
+      ],
+      "citation_ms": [
+        119019,
+        129029,
+        138005,
+        75008,
+        84017
+      ],
+      "query_s": 0.009869,
+      "first_frame_s": 0.035249,
+      "truth": [
+        [
+          106000,
+          122000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "qv",
+      "method": "transcript",
+      "task": "description",
+      "predictions": [
+        [
+          120000,
+          136000
+        ],
+        [
+          12000,
+          20000
+        ],
+        [
+          24000,
+          28000
+        ],
+        [
+          64000,
+          80000
+        ],
+        [
+          84000,
+          88000
+        ]
+      ],
+      "citation_ms": [
+        124000,
+        12000,
+        24000,
+        64000,
+        84000
+      ],
+      "query_s": 0.00145,
+      "first_frame_s": 0.068925,
+      "truth": [
+        [
+          106000,
+          122000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "qv",
+      "method": "frame_transcript",
+      "task": "description",
+      "predictions": [
+        [
+          110000,
+          136000
+        ],
+        [
+          69000,
+          80000
+        ],
+        [
+          84000,
+          88000
+        ],
+        [
+          140000,
+          144000
+        ],
+        [
+          65000,
+          68000
+        ]
+      ],
+      "citation_ms": [
+        125025,
+        75008,
+        84017,
+        141008,
+        67000
+      ],
+      "query_s": 0.008073,
+      "first_frame_s": 0.034622,
+      "truth": [
+        [
+          106000,
+          122000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "qv",
+      "method": "lens_rank",
+      "task": "description",
+      "predictions": [
+        [
+          105000,
+          121000
+        ],
+        [
+          129000,
+          130000
+        ],
+        [
+          137000,
+          142000
+        ],
+        [
+          75000,
+          76000
+        ],
+        [
+          83000,
+          86000
+        ]
+      ],
+      "citation_ms": [
+        115215,
+        129029,
+        138005,
+        75008,
+        84017
+      ],
+      "query_s": 0.012825,
+      "first_frame_s": 0.056093,
+      "truth": [
+        [
+          106000,
+          122000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "david-right",
+      "method": "frame",
+      "task": "motion",
+      "predictions": [
+        [
+          4000,
+          5000
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "citation_ms": [
+        4000,
+        17000,
+        14000,
+        0
+      ],
+      "query_s": 0.004957,
+      "first_frame_s": 0.055281,
+      "truth": [
+        [
+          1000,
+          2000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "david-right",
+      "method": "lens_motion",
+      "task": "motion",
+      "predictions": [
+        [
+          0,
+          1000
+        ],
+        [
+          2000,
+          3000
+        ],
+        [
+          4000,
+          6000
+        ],
+        [
+          8000,
+          9000
+        ]
+      ],
+      "citation_ms": [
+        760,
+        2400,
+        4760,
+        8520
+      ],
+      "query_s": 0.003229,
+      "first_frame_s": 0.018319,
+      "truth": [
+        [
+          1000,
+          2000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "david-left",
+      "method": "frame",
+      "task": "motion",
+      "predictions": [
+        [
+          4000,
+          5000
+        ],
+        [
+          13000,
+          18000
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "citation_ms": [
+        4000,
+        17000,
+        0
+      ],
+      "query_s": 0.004764,
+      "first_frame_s": 0.050403,
+      "truth": [
+        [
+          0,
+          1000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "david-left",
+      "method": "lens_motion",
+      "task": "motion",
+      "predictions": [
+        [
+          0,
+          1000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          8000,
+          9000
+        ],
+        [
+          11000,
+          13000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        40,
+        6080,
+        8640,
+        11640,
+        15520
+      ],
+      "query_s": 0.002833,
+      "first_frame_s": 0.017999,
+      "truth": [
+        [
+          0,
+          1000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "dudek-right",
+      "method": "frame",
+      "task": "motion",
+      "predictions": [
+        [
+          18000,
+          20000
+        ],
+        [
+          37000,
+          39000
+        ],
+        [
+          31000,
+          34000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          28000,
+          29000
+        ]
+      ],
+      "citation_ms": [
+        19000,
+        37000,
+        31000,
+        9000,
+        28000
+      ],
+      "query_s": 0.0057,
+      "first_frame_s": 0.061723,
+      "truth": [
+        [
+          4000,
+          7000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          28000,
+          31000
+        ],
+        [
+          35000,
+          36000
+        ],
+        [
+          37000,
+          38000
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "dudek-right",
+      "method": "lens_motion",
+      "task": "motion",
+      "predictions": [
+        [
+          13000,
+          14000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          28000,
+          30000
+        ],
+        [
+          35000,
+          37000
+        ],
+        [
+          43000,
+          44000
+        ]
+      ],
+      "citation_ms": [
+        13720,
+        23160,
+        28240,
+        35720,
+        43960
+      ],
+      "query_s": 0.003948,
+      "first_frame_s": 0.059137,
+      "truth": [
+        [
+          4000,
+          7000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          28000,
+          31000
+        ],
+        [
+          35000,
+          36000
+        ],
+        [
+          37000,
+          38000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "dudek-left",
+      "method": "frame",
+      "task": "motion",
+      "predictions": [
+        [
+          37000,
+          39000
+        ],
+        [
+          30000,
+          35000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          40000,
+          41000
+        ]
+      ],
+      "citation_ms": [
+        37000,
+        32000,
+        19000,
+        9000,
+        40000
+      ],
+      "query_s": 0.005073,
+      "first_frame_s": 0.042915,
+      "truth": [
+        [
+          8000,
+          9000
+        ],
+        [
+          10000,
+          13000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          33000,
+          35000
+        ],
+        [
+          36000,
+          37000
+        ],
+        [
+          38000,
+          39000
+        ],
+        [
+          42000,
+          44000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "dudek-left",
+      "method": "lens_motion",
+      "task": "motion",
+      "predictions": [
+        [
+          13000,
+          14000
+        ],
+        [
+          22000,
+          23000
+        ],
+        [
+          27000,
+          28000
+        ],
+        [
+          34000,
+          35000
+        ],
+        [
+          36000,
+          37000
+        ]
+      ],
+      "citation_ms": [
+        13920,
+        22040,
+        27800,
+        34920,
+        36320
+      ],
+      "query_s": 0.003895,
+      "first_frame_s": 0.062535,
+      "truth": [
+        [
+          8000,
+          9000
+        ],
+        [
+          10000,
+          13000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          33000,
+          35000
+        ],
+        [
+          36000,
+          37000
+        ],
+        [
+          38000,
+          39000
+        ],
+        [
+          42000,
+          44000
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "faceocc2-right",
+      "method": "frame",
+      "task": "motion",
+      "predictions": [
+        [
+          24000,
+          28000
+        ],
+        [
+          29000,
+          32000
+        ],
+        [
+          1000,
+          2000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          21000,
+          22000
+        ]
+      ],
+      "citation_ms": [
+        24000,
+        30000,
+        1000,
+        11000,
+        21000
+      ],
+      "query_s": 0.004895,
+      "first_frame_s": 0.053713,
+      "truth": [
+        [
+          2000,
+          3000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          21000,
+          23000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "faceocc2-right",
+      "method": "lens_motion",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": [],
+      "query_s": 0.003004,
+      "first_frame_s": null,
+      "truth": [
+        [
+          2000,
+          3000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          21000,
+          23000
+        ]
+      ],
+      "evidence": []
+    },
+    {
+      "name": "faceocc2-left",
+      "method": "frame",
+      "task": "motion",
+      "predictions": [
+        [
+          10000,
+          12000
+        ],
+        [
+          24000,
+          25000
+        ],
+        [
+          1000,
+          2000
+        ],
+        [
+          29000,
+          31000
+        ],
+        [
+          26000,
+          28000
+        ]
+      ],
+      "citation_ms": [
+        11000,
+        24000,
+        1000,
+        30000,
+        26000
+      ],
+      "query_s": 0.006675,
+      "first_frame_s": 0.060648,
+      "truth": [
+        [
+          12000,
+          13000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "faceocc2-left",
+      "method": "lens_motion",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": [],
+      "query_s": 0.002924,
+      "first_frame_s": null,
+      "truth": [
+        [
+          12000,
+          13000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "evidence": []
+    }
+  ],
+  "job_id": 153364939050
+}
