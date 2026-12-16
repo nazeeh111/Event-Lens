@@ -18,6 +18,11 @@ def page():
         return (ui / name).read_text(encoding="utf8")
 
     html = read("index.html")
+    html = html.replace(
+        "<head>",
+        """<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">""",
+    )
     logo = "data:image/svg+xml;base64," + base64.b64encode((ui / "mark.svg").read_bytes()).decode()
     html = html.replace('href="mark.svg"', f'href="{logo}"').replace('src="mark.svg"', f'src="{logo}"')
     html = html.replace(

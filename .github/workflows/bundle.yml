@@ -1,0 +1,49 @@
+name: macOS app bundle
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Build and check universal launcher
+        run: |
+          set -o pipefail
+          if ! sh scripts/macos.sh portable 2>&1 | tee build.log; then
+            printf "::error title=Bundle build::"
+            tail -c 1600 build.log | tr '\n' ' '
+            echo
+            exit 1
+          fi
+          ditto -x -k "dist/macOS/Event-Lens-macOS.zip" "$RUNNER_TEMP/unpacked"
+          app="$RUNNER_TEMP/unpacked/Event Lens.app"
+          codesign --verify --strict "$app"
+          lipo "$app/Contents/MacOS/EventLens" -verify_arch arm64 x86_64
+      - name: Exercise a fresh install and subsequent launch
+        run: |
+          app="$RUNNER_TEMP/unpacked/Event Lens.app"
+          export EVENT_LENS_VERIFICATION_DIRECTORY="$RUNNER_TEMP/smoke"
+          export EVENT_LENS_HOME="$EVENT_LENS_VERIFICATION_DIRECTORY"
+          for n in 1 2; do
+            if ! "$app/Contents/MacOS/EventLens" --verify-bundle > test.log 2>&1; then
+              printf "::error title=Bundle test::"
+              tail -c 1500 test.log | sed -E 's@https?://[^ ]+@[url]@g' | tr '\n' ' '
+              echo
+              exit 1
+            fi
+            test -s "$RUNNER_TEMP/smoke/Event-Lens.png"
+            cp "$RUNNER_TEMP/smoke/Event-Lens.png" "preview-$n.png"
+            echo "::notice title=macOS launch::$n $(tail -1 test.log)"
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: macOS-bundle-verification
+          path: |
+            preview-*.png
+            dist/macOS/Event-Lens-macOS.zip
