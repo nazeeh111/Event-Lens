@@ -98,7 +98,10 @@ def summary(cases, threshold=0.5):
         if "evidence" in case:
             # A matching time without the required, observed cues is unsupported.
             support_den += len(pred)
-            supported += sum(bool(case["evidence"][j]) for _, j, _ in pairs)
+            if case.get("citation_ms") is not None:
+                supported += sum(gold[i][0] <= case["citation_ms"][j] < gold[i][1] for i, j, _ in pairs)
+            else:
+                supported += sum(bool(case["evidence"][j]) for _, j, _ in pairs)
     return dict(
         groups=len(cases),
         gold=ng,

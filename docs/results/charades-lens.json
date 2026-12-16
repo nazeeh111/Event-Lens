@@ -1580,7 +1580,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.001008,
       "first_frame_s": null,
       "truth": [
@@ -1589,7 +1589,7 @@
           9000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -1732,10 +1732,7 @@
           40000
         ]
       ],
-      "citation_ms": [
-        20000,
-        36000
-      ],
+      "citation_ms": null,
       "query_s": 0.00272,
       "first_frame_s": 0.060449,
       "truth": [
@@ -1744,9 +1741,9 @@
           43600
         ]
       ],
-      "evidence": [
-        false,
-        false
+      "score_bins_ms": [
+        20000,
+        36000
       ]
     },
     {
@@ -1905,7 +1902,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000843,
       "first_frame_s": null,
       "truth": [
@@ -1914,7 +1911,7 @@
           24300
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -2065,9 +2062,7 @@
           16000
         ]
       ],
-      "citation_ms": [
-        12000
-      ],
+      "citation_ms": null,
       "query_s": 0.000769,
       "first_frame_s": 0.039775,
       "truth": [
@@ -2076,8 +2071,8 @@
           18900
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        12000
       ]
     },
     {
@@ -2212,7 +2207,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000825,
       "first_frame_s": null,
       "truth": [
@@ -2221,7 +2216,7 @@
           44000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -2378,9 +2373,7 @@
           24000
         ]
       ],
-      "citation_ms": [
-        16000
-      ],
+      "citation_ms": null,
       "query_s": 0.001007,
       "first_frame_s": 0.19558,
       "truth": [
@@ -2389,8 +2382,8 @@
           4000
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        16000
       ]
     },
     {
@@ -2519,7 +2512,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000863,
       "first_frame_s": null,
       "truth": [
@@ -2528,7 +2521,7 @@
           24300
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -2674,7 +2667,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000833,
       "first_frame_s": null,
       "truth": [
@@ -2683,7 +2676,7 @@
           7000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -2841,7 +2834,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000854,
       "first_frame_s": null,
       "truth": [
@@ -2850,7 +2843,7 @@
           4000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -2993,10 +2986,7 @@
           31000
         ]
       ],
-      "citation_ms": [
-        20000,
-        28000
-      ],
+      "citation_ms": null,
       "query_s": 0.00091,
       "first_frame_s": 0.042852,
       "truth": [
@@ -3005,9 +2995,9 @@
           29500
         ]
       ],
-      "evidence": [
-        true,
-        true
+      "score_bins_ms": [
+        20000,
+        28000
       ]
     },
     {
@@ -3106,7 +3096,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000715,
       "first_frame_s": null,
       "truth": [
@@ -3115,7 +3105,7 @@
           3200
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -3230,9 +3220,7 @@
           8000
         ]
       ],
-      "citation_ms": [
-        4000
-      ],
+      "citation_ms": null,
       "query_s": 0.000978,
       "first_frame_s": 0.095698,
       "truth": [
@@ -3241,8 +3229,8 @@
           19000
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        4000
       ]
     },
     {
@@ -3401,7 +3389,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000835,
       "first_frame_s": null,
       "truth": [
@@ -3410,7 +3398,7 @@
           13100
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -3568,7 +3556,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00084,
       "first_frame_s": null,
       "truth": [
@@ -3577,7 +3565,7 @@
           22600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -3711,7 +3699,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000753,
       "first_frame_s": null,
       "truth": [
@@ -3720,7 +3708,7 @@
           5600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -3830,7 +3818,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000795,
       "first_frame_s": null,
       "truth": [
@@ -3839,7 +3827,7 @@
           11400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -3997,7 +3985,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000793,
       "first_frame_s": null,
       "truth": [
@@ -4006,7 +3994,7 @@
           11400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -4164,7 +4152,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000893,
       "first_frame_s": null,
       "truth": [
@@ -4173,7 +4161,7 @@
           33000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -4325,7 +4313,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000771,
       "first_frame_s": null,
       "truth": [
@@ -4334,7 +4322,7 @@
           3600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -4462,7 +4450,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000846,
       "first_frame_s": null,
       "truth": [
@@ -4471,7 +4459,7 @@
           13400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -4587,7 +4575,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000781,
       "first_frame_s": null,
       "truth": [
@@ -4596,7 +4584,7 @@
           19700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -4742,7 +4730,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000828,
       "first_frame_s": null,
       "truth": [
@@ -4751,7 +4739,7 @@
           7200
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -4909,7 +4897,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000844,
       "first_frame_s": null,
       "truth": [
@@ -4918,7 +4906,7 @@
           18400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -5076,7 +5064,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000856,
       "first_frame_s": null,
       "truth": [
@@ -5085,7 +5073,7 @@
           30700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -5243,7 +5231,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00085,
       "first_frame_s": null,
       "truth": [
@@ -5252,7 +5240,7 @@
           14400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -5423,11 +5411,7 @@
           30000
         ]
       ],
-      "citation_ms": [
-        4000,
-        12000,
-        28000
-      ],
+      "citation_ms": null,
       "query_s": 0.000948,
       "first_frame_s": 0.057748,
       "truth": [
@@ -5436,10 +5420,10 @@
           14400
         ]
       ],
-      "evidence": [
-        true,
-        true,
-        false
+      "score_bins_ms": [
+        4000,
+        12000,
+        28000
       ]
     },
     {
@@ -5568,7 +5552,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000822,
       "first_frame_s": null,
       "truth": [
@@ -5577,7 +5561,7 @@
           15100
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -5680,9 +5664,7 @@
           8000
         ]
       ],
-      "citation_ms": [
-        4000
-      ],
+      "citation_ms": null,
       "query_s": 0.000808,
       "first_frame_s": 0.064439,
       "truth": [
@@ -5691,8 +5673,8 @@
           14000
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        4000
       ]
     },
     {
@@ -5797,7 +5779,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000852,
       "first_frame_s": null,
       "truth": [
@@ -5806,7 +5788,7 @@
           28000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -5916,7 +5898,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000718,
       "first_frame_s": null,
       "truth": [
@@ -5925,7 +5907,7 @@
           11800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -6083,7 +6065,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000834,
       "first_frame_s": null,
       "truth": [
@@ -6092,7 +6074,7 @@
           5500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -6238,7 +6220,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000803,
       "first_frame_s": null,
       "truth": [
@@ -6247,7 +6229,7 @@
           6400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -6369,7 +6351,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00083,
       "first_frame_s": null,
       "truth": [
@@ -6378,7 +6360,7 @@
           9400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -6512,7 +6494,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000764,
       "first_frame_s": null,
       "truth": [
@@ -6521,7 +6503,7 @@
           37000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -6679,7 +6661,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000734,
       "first_frame_s": null,
       "truth": [
@@ -6688,7 +6670,7 @@
           25700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -6840,7 +6822,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000861,
       "first_frame_s": null,
       "truth": [
@@ -6849,7 +6831,7 @@
           36100
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -6995,7 +6977,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.001219,
       "first_frame_s": null,
       "truth": [
@@ -7004,7 +6986,7 @@
           33000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -7144,7 +7126,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000792,
       "first_frame_s": null,
       "truth": [
@@ -7153,7 +7135,7 @@
           16800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -7269,7 +7251,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000764,
       "first_frame_s": null,
       "truth": [
@@ -7278,7 +7260,7 @@
           10800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -7424,7 +7406,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000809,
       "first_frame_s": null,
       "truth": [
@@ -7433,7 +7415,7 @@
           15900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -7591,7 +7573,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000684,
       "first_frame_s": null,
       "truth": [
@@ -7600,7 +7582,7 @@
           8000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -7758,7 +7740,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000861,
       "first_frame_s": null,
       "truth": [
@@ -7767,7 +7749,7 @@
           16000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -7907,7 +7889,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000822,
       "first_frame_s": null,
       "truth": [
@@ -7916,7 +7898,7 @@
           16800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -8032,7 +8014,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000823,
       "first_frame_s": null,
       "truth": [
@@ -8041,7 +8023,7 @@
           4500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -8187,7 +8169,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00083,
       "first_frame_s": null,
       "truth": [
@@ -8196,7 +8178,7 @@
           15000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -8354,7 +8336,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000831,
       "first_frame_s": null,
       "truth": [
@@ -8363,7 +8345,7 @@
           31000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -8515,7 +8497,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000801,
       "first_frame_s": null,
       "truth": [
@@ -8524,7 +8506,7 @@
           13200
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -8676,7 +8658,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000816,
       "first_frame_s": null,
       "truth": [
@@ -8685,7 +8667,7 @@
           55000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -8843,7 +8825,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000894,
       "first_frame_s": null,
       "truth": [
@@ -8852,7 +8834,7 @@
           36000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -9004,7 +8986,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000815,
       "first_frame_s": null,
       "truth": [
@@ -9013,7 +8995,7 @@
           20000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -9159,7 +9141,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000855,
       "first_frame_s": null,
       "truth": [
@@ -9168,7 +9150,7 @@
           22600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -9331,9 +9313,7 @@
           4000
         ]
       ],
-      "citation_ms": [
-        0
-      ],
+      "citation_ms": null,
       "query_s": 0.000962,
       "first_frame_s": 0.018071,
       "truth": [
@@ -9342,8 +9322,8 @@
           14300
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        0
       ]
     },
     {
@@ -9501,9 +9481,7 @@
           30000
         ]
       ],
-      "citation_ms": [
-        28000
-      ],
+      "citation_ms": null,
       "query_s": 0.000827,
       "first_frame_s": 0.060929,
       "truth": [
@@ -9512,8 +9490,8 @@
           32000
         ]
       ],
-      "evidence": [
-        true
+      "score_bins_ms": [
+        28000
       ]
     },
     {
@@ -9667,11 +9645,7 @@
           12000
         ]
       ],
-      "citation_ms": [
-        16000,
-        0,
-        8000
-      ],
+      "citation_ms": null,
       "query_s": 0.000937,
       "first_frame_s": 0.394002,
       "truth": [
@@ -9680,10 +9654,10 @@
           29700
         ]
       ],
-      "evidence": [
-        false,
-        false,
-        false
+      "score_bins_ms": [
+        16000,
+        0,
+        8000
       ]
     },
     {
@@ -9824,7 +9798,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000811,
       "first_frame_s": null,
       "truth": [
@@ -9833,7 +9807,7 @@
           9800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -9955,7 +9929,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000828,
       "first_frame_s": null,
       "truth": [
@@ -9964,7 +9938,7 @@
           8900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -10122,7 +10096,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000808,
       "first_frame_s": null,
       "truth": [
@@ -10131,7 +10105,7 @@
           10600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -10289,7 +10263,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000771,
       "first_frame_s": null,
       "truth": [
@@ -10298,7 +10272,7 @@
           9700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -10438,7 +10412,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000808,
       "first_frame_s": null,
       "truth": [
@@ -10447,7 +10421,7 @@
           7400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -10569,7 +10543,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000815,
       "first_frame_s": null,
       "truth": [
@@ -10578,7 +10552,7 @@
           36900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -10718,7 +10692,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000768,
       "first_frame_s": null,
       "truth": [
@@ -10727,7 +10701,7 @@
           10600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -10843,7 +10817,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000684,
       "first_frame_s": null,
       "truth": [
@@ -10852,7 +10826,7 @@
           31900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -10992,7 +10966,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000791,
       "first_frame_s": null,
       "truth": [
@@ -11001,7 +10975,7 @@
           3400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -11147,7 +11121,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.001051,
       "first_frame_s": null,
       "truth": [
@@ -11156,7 +11130,7 @@
           31000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -11308,7 +11282,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000813,
       "first_frame_s": null,
       "truth": [
@@ -11317,7 +11291,7 @@
           7400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -11457,7 +11431,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000795,
       "first_frame_s": null,
       "truth": [
@@ -11466,7 +11440,7 @@
           7100
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -11617,9 +11591,7 @@
           24000
         ]
       ],
-      "citation_ms": [
-        20000
-      ],
+      "citation_ms": null,
       "query_s": 0.000891,
       "first_frame_s": 0.166719,
       "truth": [
@@ -11628,8 +11600,8 @@
           22300
         ]
       ],
-      "evidence": [
-        true
+      "score_bins_ms": [
+        20000
       ]
     },
     {
@@ -11782,7 +11754,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000677,
       "first_frame_s": null,
       "truth": [
@@ -11791,7 +11763,7 @@
           26000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -11937,7 +11909,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00083,
       "first_frame_s": null,
       "truth": [
@@ -11946,7 +11918,7 @@
           19400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -12080,7 +12052,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000784,
       "first_frame_s": null,
       "truth": [
@@ -12089,7 +12061,7 @@
           14300
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -12235,7 +12207,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00082,
       "first_frame_s": null,
       "truth": [
@@ -12244,7 +12216,7 @@
           18800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -12378,7 +12350,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000828,
       "first_frame_s": null,
       "truth": [
@@ -12387,7 +12359,7 @@
           17700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -12539,7 +12511,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000837,
       "first_frame_s": null,
       "truth": [
@@ -12548,7 +12520,7 @@
           11900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -12681,9 +12653,7 @@
           4000
         ]
       ],
-      "citation_ms": [
-        0
-      ],
+      "citation_ms": null,
       "query_s": 0.000843,
       "first_frame_s": 0.021134,
       "truth": [
@@ -12692,8 +12662,8 @@
           10800
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        0
       ]
     },
     {
@@ -12816,7 +12786,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000777,
       "first_frame_s": null,
       "truth": [
@@ -12825,7 +12795,7 @@
           9400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -12983,7 +12953,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000878,
       "first_frame_s": null,
       "truth": [
@@ -12992,7 +12962,7 @@
           15900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -13150,7 +13120,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00089,
       "first_frame_s": null,
       "truth": [
@@ -13159,7 +13129,7 @@
           15400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -13305,7 +13275,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.0007,
       "first_frame_s": null,
       "truth": [
@@ -13314,7 +13284,7 @@
           20700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -13448,7 +13418,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000763,
       "first_frame_s": null,
       "truth": [
@@ -13457,7 +13427,7 @@
           36000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -13620,9 +13590,7 @@
           8000
         ]
       ],
-      "citation_ms": [
-        4000
-      ],
+      "citation_ms": null,
       "query_s": 0.000892,
       "first_frame_s": 0.15042,
       "truth": [
@@ -13631,8 +13599,8 @@
           3400
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        4000
       ]
     },
     {
@@ -13784,9 +13752,7 @@
           32000
         ]
       ],
-      "citation_ms": [
-        28000
-      ],
+      "citation_ms": null,
       "query_s": 0.000894,
       "first_frame_s": 0.082304,
       "truth": [
@@ -13795,8 +13761,8 @@
           23500
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        28000
       ]
     },
     {
@@ -13955,7 +13921,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000826,
       "first_frame_s": null,
       "truth": [
@@ -13964,7 +13930,7 @@
           3500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -14116,7 +14082,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000901,
       "first_frame_s": null,
       "truth": [
@@ -14125,7 +14091,7 @@
           26900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -14271,7 +14237,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000867,
       "first_frame_s": null,
       "truth": [
@@ -14280,7 +14246,7 @@
           25900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -14414,7 +14380,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00083,
       "first_frame_s": null,
       "truth": [
@@ -14423,7 +14389,7 @@
           12600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -14533,7 +14499,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000823,
       "first_frame_s": null,
       "truth": [
@@ -14542,7 +14508,7 @@
           5500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -14682,7 +14648,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000879,
       "first_frame_s": null,
       "truth": [
@@ -14691,7 +14657,7 @@
           11000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -14807,7 +14773,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00096,
       "first_frame_s": null,
       "truth": [
@@ -14816,7 +14782,7 @@
           6300
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -14956,7 +14922,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000869,
       "first_frame_s": null,
       "truth": [
@@ -14965,7 +14931,7 @@
           23700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -15105,7 +15071,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00084,
       "first_frame_s": null,
       "truth": [
@@ -15114,7 +15080,7 @@
           4300
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -15260,7 +15226,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000771,
       "first_frame_s": null,
       "truth": [
@@ -15269,7 +15235,7 @@
           22000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -15427,7 +15393,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000962,
       "first_frame_s": null,
       "truth": [
@@ -15436,7 +15402,7 @@
           44400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -15594,7 +15560,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00064,
       "first_frame_s": null,
       "truth": [
@@ -15603,7 +15569,7 @@
           22100
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -15760,9 +15726,7 @@
           12000
         ]
       ],
-      "citation_ms": [
-        8000
-      ],
+      "citation_ms": null,
       "query_s": 0.000757,
       "first_frame_s": 0.073659,
       "truth": [
@@ -15771,8 +15735,8 @@
           21700
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        8000
       ]
     },
     {
@@ -15907,7 +15871,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.001051,
       "first_frame_s": null,
       "truth": [
@@ -15916,7 +15880,7 @@
           14100
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -16038,7 +16002,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000824,
       "first_frame_s": null,
       "truth": [
@@ -16047,7 +16011,7 @@
           7000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -16205,7 +16169,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000819,
       "first_frame_s": null,
       "truth": [
@@ -16214,7 +16178,7 @@
           14700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -16366,7 +16330,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00076,
       "first_frame_s": null,
       "truth": [
@@ -16375,7 +16339,7 @@
           27200
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -16521,7 +16485,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000834,
       "first_frame_s": null,
       "truth": [
@@ -16530,7 +16494,7 @@
           27700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -16676,7 +16640,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000821,
       "first_frame_s": null,
       "truth": [
@@ -16685,7 +16649,7 @@
           6400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -16813,7 +16777,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000789,
       "first_frame_s": null,
       "truth": [
@@ -16822,7 +16786,7 @@
           11500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -16944,7 +16908,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000805,
       "first_frame_s": null,
       "truth": [
@@ -16953,7 +16917,7 @@
           5600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -17063,7 +17027,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000783,
       "first_frame_s": null,
       "truth": [
@@ -17072,7 +17036,7 @@
           20400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -17235,9 +17199,7 @@
           24000
         ]
       ],
-      "citation_ms": [
-        20000
-      ],
+      "citation_ms": null,
       "query_s": 0.000887,
       "first_frame_s": 0.035579,
       "truth": [
@@ -17246,8 +17208,8 @@
           19500
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        20000
       ]
     },
     {
@@ -17405,9 +17367,7 @@
           4000
         ]
       ],
-      "citation_ms": [
-        0
-      ],
+      "citation_ms": null,
       "query_s": 0.000971,
       "first_frame_s": 0.04037,
       "truth": [
@@ -17416,8 +17376,8 @@
           6400
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        0
       ]
     },
     {
@@ -17564,7 +17524,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000793,
       "first_frame_s": null,
       "truth": [
@@ -17573,7 +17533,7 @@
           35800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -17713,7 +17673,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000783,
       "first_frame_s": null,
       "truth": [
@@ -17722,7 +17682,7 @@
           5900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -17838,7 +17798,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000687,
       "first_frame_s": null,
       "truth": [
@@ -17847,7 +17807,7 @@
           9200
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -17993,7 +17953,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000836,
       "first_frame_s": null,
       "truth": [
@@ -18002,7 +17962,7 @@
           15700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -18165,9 +18125,7 @@
           24000
         ]
       ],
-      "citation_ms": [
-        20000
-      ],
+      "citation_ms": null,
       "query_s": 0.00091,
       "first_frame_s": 0.029846,
       "truth": [
@@ -18176,8 +18134,8 @@
           20400
         ]
       ],
-      "evidence": [
-        true
+      "score_bins_ms": [
+        20000
       ]
     },
     {
@@ -18330,7 +18288,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000816,
       "first_frame_s": null,
       "truth": [
@@ -18339,7 +18297,7 @@
           35000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -18497,7 +18455,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000834,
       "first_frame_s": null,
       "truth": [
@@ -18506,7 +18464,7 @@
           20300
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -18658,7 +18616,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000859,
       "first_frame_s": null,
       "truth": [
@@ -18667,7 +18625,7 @@
           23700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -18813,7 +18771,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000774,
       "first_frame_s": null,
       "truth": [
@@ -18822,7 +18780,7 @@
           19800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -18980,7 +18938,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000821,
       "first_frame_s": null,
       "truth": [
@@ -18989,7 +18947,7 @@
           34000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -19147,7 +19105,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00085,
       "first_frame_s": null,
       "truth": [
@@ -19156,7 +19114,7 @@
           8300
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -19308,7 +19266,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000775,
       "first_frame_s": null,
       "truth": [
@@ -19317,7 +19275,7 @@
           16400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -19450,9 +19408,7 @@
           16000
         ]
       ],
-      "citation_ms": [
-        12000
-      ],
+      "citation_ms": null,
       "query_s": 0.00086,
       "first_frame_s": 0.030675,
       "truth": [
@@ -19461,8 +19417,8 @@
           37600
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        12000
       ]
     },
     {
@@ -19573,7 +19529,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000735,
       "first_frame_s": null,
       "truth": [
@@ -19582,7 +19538,7 @@
           7800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -19710,7 +19666,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00067,
       "first_frame_s": null,
       "truth": [
@@ -19719,7 +19675,7 @@
           9500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -19841,7 +19797,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000952,
       "first_frame_s": null,
       "truth": [
@@ -19850,7 +19806,7 @@
           6500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -20017,10 +19973,7 @@
           28000
         ]
       ],
-      "citation_ms": [
-        12000,
-        20000
-      ],
+      "citation_ms": null,
       "query_s": 0.000958,
       "first_frame_s": 0.096121,
       "truth": [
@@ -20029,9 +19982,9 @@
           17600
         ]
       ],
-      "evidence": [
-        true,
-        false
+      "score_bins_ms": [
+        12000,
+        20000
       ]
     },
     {
@@ -20190,7 +20143,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00079,
       "first_frame_s": null,
       "truth": [
@@ -20199,7 +20152,7 @@
           23800
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -20351,7 +20304,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00078,
       "first_frame_s": null,
       "truth": [
@@ -20360,7 +20313,7 @@
           10100
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -20506,7 +20459,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000835,
       "first_frame_s": null,
       "truth": [
@@ -20515,7 +20468,7 @@
           26900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -20673,7 +20626,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000826,
       "first_frame_s": null,
       "truth": [
@@ -20682,7 +20635,7 @@
           4500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -20827,9 +20780,7 @@
           12000
         ]
       ],
-      "citation_ms": [
-        8000
-      ],
+      "citation_ms": null,
       "query_s": 0.000831,
       "first_frame_s": 0.105709,
       "truth": [
@@ -20838,8 +20789,8 @@
           6400
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        8000
       ]
     },
     {
@@ -20950,7 +20901,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000803,
       "first_frame_s": null,
       "truth": [
@@ -20959,7 +20910,7 @@
           4600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -21069,7 +21020,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000734,
       "first_frame_s": null,
       "truth": [
@@ -21078,7 +21029,7 @@
           3900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -21199,9 +21150,7 @@
           28000
         ]
       ],
-      "citation_ms": [
-        24000
-      ],
+      "citation_ms": null,
       "query_s": 0.000978,
       "first_frame_s": 0.401989,
       "truth": [
@@ -21210,8 +21159,8 @@
           11700
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        24000
       ]
     },
     {
@@ -21322,7 +21271,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000748,
       "first_frame_s": null,
       "truth": [
@@ -21331,7 +21280,7 @@
           12000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -21441,7 +21390,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000865,
       "first_frame_s": null,
       "truth": [
@@ -21450,7 +21399,7 @@
           24600
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -21608,7 +21557,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000783,
       "first_frame_s": null,
       "truth": [
@@ -21617,7 +21566,7 @@
           11200
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -21775,7 +21724,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000866,
       "first_frame_s": null,
       "truth": [
@@ -21784,7 +21733,7 @@
           30000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -21947,9 +21896,7 @@
           32000
         ]
       ],
-      "citation_ms": [
-        20000
-      ],
+      "citation_ms": null,
       "query_s": 0.000863,
       "first_frame_s": 0.147564,
       "truth": [
@@ -21958,8 +21905,8 @@
           15900
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        20000
       ]
     },
     {
@@ -22118,7 +22065,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000868,
       "first_frame_s": null,
       "truth": [
@@ -22127,7 +22074,7 @@
           33000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -22285,7 +22232,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000817,
       "first_frame_s": null,
       "truth": [
@@ -22294,7 +22241,7 @@
           20700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -22440,7 +22387,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000844,
       "first_frame_s": null,
       "truth": [
@@ -22449,7 +22396,7 @@
           30700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -22583,7 +22530,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000759,
       "first_frame_s": null,
       "truth": [
@@ -22592,7 +22539,7 @@
           11900
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -22731,9 +22678,7 @@
           8000
         ]
       ],
-      "citation_ms": [
-        4000
-      ],
+      "citation_ms": null,
       "query_s": 0.000759,
       "first_frame_s": 0.049758,
       "truth": [
@@ -22742,8 +22687,8 @@
           5200
         ]
       ],
-      "evidence": [
-        true
+      "score_bins_ms": [
+        4000
       ]
     },
     {
@@ -22842,7 +22787,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.00092,
       "first_frame_s": null,
       "truth": [
@@ -22851,7 +22796,7 @@
           23700
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -22985,7 +22930,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000763,
       "first_frame_s": null,
       "truth": [
@@ -22994,7 +22939,7 @@
           16400
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -23152,7 +23097,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000753,
       "first_frame_s": null,
       "truth": [
@@ -23161,7 +23106,7 @@
           11500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -23324,9 +23269,7 @@
           31000
         ]
       ],
-      "citation_ms": [
-        24000
-      ],
+      "citation_ms": null,
       "query_s": 0.000879,
       "first_frame_s": 0.119612,
       "truth": [
@@ -23335,8 +23278,8 @@
           32000
         ]
       ],
-      "evidence": [
-        true
+      "score_bins_ms": [
+        24000
       ]
     },
     {
@@ -23488,9 +23431,7 @@
           8000
         ]
       ],
-      "citation_ms": [
-        4000
-      ],
+      "citation_ms": null,
       "query_s": 0.001002,
       "first_frame_s": 0.144865,
       "truth": [
@@ -23499,8 +23440,8 @@
           27200
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        4000
       ]
     },
     {
@@ -23641,7 +23582,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000814,
       "first_frame_s": null,
       "truth": [
@@ -23650,7 +23591,7 @@
           18200
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -23808,7 +23749,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000731,
       "first_frame_s": null,
       "truth": [
@@ -23817,7 +23758,7 @@
           18000
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -23969,7 +23910,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000835,
       "first_frame_s": null,
       "truth": [
@@ -23978,7 +23919,7 @@
           8500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -24112,7 +24053,7 @@
       "method": "transcript",
       "task": "description",
       "predictions": [],
-      "citation_ms": [],
+      "citation_ms": null,
       "query_s": 0.000907,
       "first_frame_s": null,
       "truth": [
@@ -24121,7 +24062,7 @@
           14500
         ]
       ],
-      "evidence": []
+      "score_bins_ms": []
     },
     {
       "diagnostic": null,
@@ -24242,9 +24183,7 @@
           16000
         ]
       ],
-      "citation_ms": [
-        12000
-      ],
+      "citation_ms": null,
       "query_s": 0.000912,
       "first_frame_s": 0.041231,
       "truth": [
@@ -24253,8 +24192,8 @@
           30400
         ]
       ],
-      "evidence": [
-        false
+      "score_bins_ms": [
+        12000
       ]
     },
     {
@@ -24404,7 +24343,7 @@
         "matched_iou": 0.752688,
         "iou_per_reference": 0.005018,
         "mean_best_iou_at_1": 0.024354,
-        "supported_fraction": 0.029412
+        "supported_fraction": null
       }
     }
   ],

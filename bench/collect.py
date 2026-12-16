@@ -60,11 +60,34 @@ def validate(data):
         raise ValueError("Incomplete set of recordings or queries")
 
 
+def qualify(data):
+    """Preserve older one-second transcript bins without treating them as evidence."""
+    changed = False
+    for case in data["cases"]:
+        if case["method"] == "transcript" and case.get("citation_ms") is not None:
+            case["score_bins_ms"] = case["citation_ms"]
+            case["citation_ms"] = None
+            case.pop("evidence", None)
+            changed = True
+    if changed:
+        for item in data["summary"]:
+            if item["method"] == "transcript":
+                item["metrics"] = summary(
+                    [
+                        c
+                        for c in data["cases"]
+                        if c["method"] == "transcript" and c["task"] == item["task"]
+                    ]
+                )
+    validate(data)
+    return data
+
+
 def collect(records):
     if blocks := [row for row in records if "block" in row]:
         data = charades.unpack(blocks)
         validate(data)
-        return data
+        return qualify(data)
     heading = [row for row in records if "system" in row]
     totals = [row for row in records if "summary" in row]
     if len(heading) != 1 or len(totals) != 1:
@@ -72,7 +95,7 @@ def collect(records):
     parts = sorted([r for r in records if "part" in r], key=lambda r: r["part"])
     data = dict(heading[0], **totals[0], cases=[case for part in parts for case in part["cases"]])
     validate(data)
-    return data
+    return qualify(data)
 
 
 def log_blocks(text):

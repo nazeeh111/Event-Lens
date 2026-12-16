@@ -11,6 +11,7 @@ import numpy as np
 from .collect import validate
 from .scoring import match, summary
 from .temporal import aggregate
+from .transactions import verify as verify_commits
 
 ROOT = Path(__file__).resolve().parents[1] / "docs"
 REPO = "https://github.com/nazeeh111/Event-Lens"
@@ -241,6 +242,8 @@ def capture_rows():
         clip = m["first_mp4_file_ms"]
         observed = read("alerts/" + suffix)
         assert len(observed) == m["matched"] + m["false_alerts"]
+        files = sum("first_file_ms" in o for o in observed)
+        assert files == m.get("first_files_observed", files)
         targets = set(range(2700, m["source_ms"], m["period_ms"]))
         assert len(targets) == m["matched"] + m["missed"]
         matched = 0
@@ -278,6 +281,7 @@ def capture_rows():
                 raw("alerts/" + suffix, label),
                 f"{delay['p50']:.0f}",
                 f"{delay['p95']:.0f}",
+                f"{files}/{len(observed)}",
                 f"{clip['p50'] / 1000:.2f}",
                 f"{clip['p95'] / 1000:.2f}",
                 m["dropped_packets"],
@@ -304,6 +308,7 @@ def capture_rows():
                     "Run · event records",
                     "Alert p50 ms",
                     "Alert p95 ms",
+                    "Files / alerts",
                     "File p50 s",
                     "File p95 s",
                     "Lost packets",
@@ -368,18 +373,31 @@ def make_report():
     index = results[0][1]["indexes"]
     sec = sum(x["duration_ms"] for x in index) / 1000
     gaps = sum(x["details"]["gap_ms"] for x in index)
+    transactions = read("transactions")
+    verify_commits(transactions, series)
+    separate = transactions["summary"]["separate_commits"]
+    detected = sum(
+        a // row["chunk_ms"] != b // row["chunk_ms"] for row in series for a, b in row["stored"]
+    )
+    frame = {c["name"]: c["predictions"] for c in results[0][1]["cases"] if c["method"] == "frame"}
+    identical = sum(
+        c["predictions"] == frame[c["name"]]
+        for c in results[0][1]["cases"]
+        if c["method"] == "lens_rank"
+    )
     text = [
         "# Event Lens measurements",
         "Rebuild these tables with `python -m bench.report` from the checked-in [numeric evidence](results). Read the [protocol](../bench/PROTOCOL.md) for inputs, model revisions, timing boundaries, failed attempts and label provenance. These are separate experiments. Do not pool their queries.",
         "## What changed the result",
-        "On the 150 independent description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28** and VidXP scene hit **50**. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.",
+        "On 150 externally labeled description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28** and VidXP scene hit **50**. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.",
         "On the generated signal sequences, enforcing order removed **12 false positives**. Indexing preserved all the same intervals as a fresh decode. The gain from persistence was avoiding repeat analysis when changing the rule.",
         "## How to read the tables",
         "A hit is a one-to-one assignment with temporal intersection over union (IoU) of at least 0.50. Extra results, including duplicates, count against precision. Missing results count against recall. Hit IoU averages matched pairs. IoU per reference assigns zero to misses. Top 1 IoU uses the first return, even below the threshold. A dash is undefined or unavailable.",
         "Public citation support requires a hit with an actual returned evidence timestamp inside its **assigned** reference. We show that count over all results. This tests temporal support only. It does not verify the content of a frame, the words in a transcript or human judgments of explanation quality. Methods without citation points receive no fabricated evidence score.",
         "The query median includes empty returns. First-frame latency includes search plus decoding the first proposed position as JPEG, among nonempty returns only. It is a proxy for access to a frame. The [desktop test](#desktop-playback) separately measures when a real player is ready. p50 and p95 denote the median and 95th percentile.",
-        "## Independent description test",
+        "## Held-out description test",
         f"All 150 queries from a [published Charades-STA test subset](https://huggingface.co/datasets/jwnt4/charades-sta-test/tree/64f4545c5c6d15e0983ca50d7af0ec3282b79e33) cover 138 recordings and {sec:,.2f} seconds of unique video. The systems never receive the target times. The subset was held out from application development. Training exposure for pretrained models is unknown. Only the annotated target video is searched for each query.",
+        f"Eleven recordings have multiple queries. Rows 12 and 31 share a video and reference interval. The visual ranker and frame control returned identical lists on {identical} of 150 queries. Only row 38 changed hit status. These observations are correlated. Transcript-only scores use one-second bins, so point citation quality is unavailable for that method.",
         score_tables(results, "description"),
         "### Resource cost on the description set",
         timing(results),
@@ -399,7 +417,7 @@ def make_report():
         "## Sequence rules and indexing",
         "Six generated sources test the same two timing limits at 0.77×, 1×, 1.17×, 1.33×, 1.81× and 2.37×. The speeds vary the physical delay, so the expected set also changes. The 12 query groups share recordings. The fixture generator supplies the labels. [Cases](results/temporal-cases.json) · [Totals](results/temporal-macos.json).",
         temporal_table(scores),
-        f"{scores['across_chunks']} of {scores['stored']['gold']} expected pairs crossed transaction boundaries. Indexed retrieval, an uncached pass for each rule and simulated streaming returned identical interval endpoints. The unordered control pairs a tone with the closest eligible flash on either side. Generated evidence support requires both specific modalities, each onset within 100 ms and each observation ready by the alert decision.",
+        f"The nominal boundary grid splits {scores['across_chunks']} generated pairs and {detected} detected pairs. In a [second pass on the same bytes](results/transactions.json), a separate SQLite reader observed the two cues in distinct commits for **{separate} of {scores['stored']['gold']} pairs**. Indexed retrieval, uncached analysis and replay returned identical interval endpoints. The unordered control pairs a tone with the closest eligible flash on either side. Generated evidence support requires both specific modalities, each onset within 100 ms and each observation ready by the alert decision.",
         f"On macOS arm64, {scores['unique_source_s']:.2f} seconds of unique video took {scores['index_s']:.2f} seconds to index. The 12 warm searches together took {scores['warm_search_s']:.3f} seconds, excluding playback. Two full uncached queries per recording took {scores['raw_two_rules_s']:.2f} seconds. Median warm search through first-frame decode was {ms([r['warm_first_frame_s'] for r in series])} ms. Peak sampled application RSS was {mib(max(x['memory']['peak_process_rss'] for x in series))} MiB. These wall times include unrelated host load.",
     ]
     if (ROOT / "results/av.json").exists():

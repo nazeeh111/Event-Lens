@@ -22,6 +22,9 @@ def test_reproduce_published_measurements():
     for f in [*root.glob("public-*.json"), *root.glob("charades-*.json")]:
         data = json.loads(f.read_text(encoding="utf8"))
         validate(data)
+        for case in data["cases"]:
+            if case["method"] == "transcript":
+                assert case["citation_ms"] is None and "evidence" not in case
         if data.get("corpus"):
             for row in data["cases"]:
                 key = row["name"]

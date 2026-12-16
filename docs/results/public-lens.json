@@ -131,7 +131,7 @@
         "matched_iou": null,
         "iou_per_reference": 0.0,
         "mean_best_iou_at_1": 0.066667,
-        "supported_fraction": 0.0
+        "supported_fraction": null
       }
     },
     {
@@ -247,13 +247,7 @@
           88000
         ]
       ],
-      "citation_ms": [
-        124000,
-        12000,
-        24000,
-        64000,
-        84000
-      ],
+      "citation_ms": null,
       "query_s": 0.00145,
       "first_frame_s": 0.068925,
       "truth": [
@@ -262,12 +256,12 @@
           122000
         ]
       ],
-      "evidence": [
-        false,
-        false,
-        false,
-        false,
-        false
+      "score_bins_ms": [
+        124000,
+        12000,
+        24000,
+        64000,
+        84000
       ]
     },
     {

@@ -4,7 +4,7 @@ Rebuild these tables with `python -m bench.report` from the checked-in [numeric 
 
 ## What changed the result
 
-On the 150 independent description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28** and VidXP scene hit **50**. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.
+On 150 externally labeled description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28** and VidXP scene hit **50**. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.
 
 On the generated signal sequences, enforcing order removed **12 false positives**. Indexing preserved all the same intervals as a fresh decode. The gain from persistence was avoiding repeat analysis when changing the rule.
 
@@ -16,15 +16,17 @@ Public citation support requires a hit with an actual returned evidence timestam
 
 The query median includes empty returns. First-frame latency includes search plus decoding the first proposed position as JPEG, among nonempty returns only. It is a proxy for access to a frame. The [desktop test](#desktop-playback) separately measures when a real player is ready. p50 and p95 denote the median and 95th percentile.
 
-## Independent description test
+## Held-out description test
 
 All 150 queries from a [published Charades-STA test subset](https://huggingface.co/datasets/jwnt4/charades-sta-test/tree/64f4545c5c6d15e0983ca50d7af0ec3282b79e33) cover 138 recordings and 4,165.01 seconds of unique video. The systems never receive the target times. The subset was held out from application development. Training exposure for pretrained models is unknown. Only the annotated target video is searched for each query.
+
+Eleven recordings have multiple queries. Rows 12 and 31 share a video and reference interval. The visual ranker and frame control returned identical lists on 147 of 150 queries. Only row 38 changed hit status. These observations are correlated. Transcript-only scores use one-second bins, so point citation quality is unavailable for that method.
 
 | Method | Hits / results | Precision | Recall | Hit IoU | IoU / ref | Top 1 IoU | Cited hits / results |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Event Lens · visual ranking | 27/610 | 0.044 | 0.180 | 0.677 | 0.122 | 0.174 | 26/610 |
 | CLIP · one frame/s | 28/610 | 0.046 | 0.187 | 0.671 | 0.125 | 0.174 | 27/610 |
-| Whisper · word overlap | 1/34 | 0.029 | 0.007 | 0.753 | 0.005 | 0.024 | 1/34 |
+| Whisper · word overlap | 1/34 | 0.029 | 0.007 | 0.753 | 0.005 | 0.024 | — |
 | Frame + transcript | 28/607 | 0.046 | 0.187 | 0.660 | 0.123 | 0.175 | 27/607 |
 | VidXP · scene | 50/500 | 0.100 | 0.333 | 0.703 | 0.234 | 0.309 | 49/500 |
 
@@ -59,7 +61,7 @@ The [Moment-DETR example](https://github.com/jayleicn/moment_detr/tree/b7e553ac3
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Event Lens · visual ranking | 1/5 | 0.200 | 1.000 | 0.882 | 0.882 | 0.882 | 1/5 |
 | CLIP · one frame/s | 1/5 | 0.200 | 1.000 | 0.938 | 0.938 | 0.938 | 1/5 |
-| Whisper · word overlap | 0/5 | 0.000 | 0.000 | — | 0.000 | 0.067 | 0/5 |
+| Whisper · word overlap | 0/5 | 0.000 | 0.000 | — | 0.000 | 0.067 | — |
 | Frame + transcript | 0/5 | 0.000 | 0.000 | — | 0.000 | 0.400 | 0/5 |
 | VidXP · scene | 1/5 | 0.200 | 1.000 | 0.889 | 0.889 | 0.889 | 1/5 |
 | VidXP · action | 1/5 | 0.200 | 1.000 | 0.500 | 0.500 | 0.500 | — |
@@ -122,7 +124,7 @@ Six generated sources test the same two timing limits at 0.77×, 1×, 1.17×, 1.
 | Simulated stream | 18/18 | 1.000 | 1.000 | 0.977 | 0.977 | 1.000 |
 | Order removed | 18/30 | 0.600 | 1.000 | 0.977 | 0.977 | — |
 
-14 of 18 expected pairs crossed transaction boundaries. Indexed retrieval, an uncached pass for each rule and simulated streaming returned identical interval endpoints. The unordered control pairs a tone with the closest eligible flash on either side. Generated evidence support requires both specific modalities, each onset within 100 ms and each observation ready by the alert decision.
+The nominal boundary grid splits 14 generated pairs and 12 detected pairs. In a [second pass on the same bytes](results/transactions.json), a separate SQLite reader observed the two cues in distinct commits for **12 of 18 pairs**. Indexed retrieval, uncached analysis and replay returned identical interval endpoints. The unordered control pairs a tone with the closest eligible flash on either side. Generated evidence support requires both specific modalities, each onset within 100 ms and each observation ready by the alert decision.
 
 On macOS arm64, 119.84 seconds of unique video took 146.20 seconds to index. The 12 warm searches together took 1.706 seconds, excluding playback. Two full uncached queries per recording took 248.98 seconds. Median warm search through first-frame decode was 1,282.3 ms. Peak sampled application RSS was 47.4 MiB. These wall times include unrelated host load.
 
@@ -132,9 +134,9 @@ The [installer measurements](results/desktop.json) come from fresh source instal
 
 | Window and job | Sample to playable ms | Second match seek ms | Playback |
 | --- | --- | --- | --- |
-| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49805149784/job/153447208259) | 2418 | 149 | MP4 |
-| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49805149784/job/153447209243) | 1466 | 3 | WebM |
-| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49805149784/job/153447208884) | 2419 | 42 | MP4 |
+| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49812375288/job/153472540614) | 2472 | 131 | MP4 |
+| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49812375288/job/153472541275) | 1497 | 7 | WebM |
+| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49812375288/job/153472541366) | 2293 | 35 | MP4 |
 
 The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. Windows rejected Python socket connections during inference. The Windows guard does not rule out native-library connections. No OS-wide network trace was collected.
 
@@ -157,11 +159,11 @@ Each Mac arm64 run offered one hour of 10 fps JPEG and 16 kHz PCM from a repeati
 | [Revised, capture alone](results/capture-revised.json) | 148/149 | 1.000 | 0.993 | 0.000 | 12.1 s | 0.336% | 54.0 |
 | [Revised, concurrent index](results/capture-revised-loaded.json) | 145/149 | 1.000 | 0.973 | 0.000 | 46.6 s | 1.294% | 34.5 |
 
-| Run · event records | Alert p50 ms | Alert p95 ms | File p50 s | File p95 s | Lost packets | Peak backlog ms |
-| --- | --- | --- | --- | --- | --- | --- |
-| [Initial, concurrent index](results/alerts/first-loaded.json) | 838 | 1391 | 3.00 | 4.58 | 69891 | 2464 |
-| [Revised, capture alone](results/alerts/revised.json) | 161 | 527 | 4.01 | 7.99 | 363 | 4127 |
-| [Revised, concurrent index](results/alerts/revised-loaded.json) | 118 | 919 | 2.25 | 67.96 | 1398 | 3910 |
+| Run · event records | Alert p50 ms | Alert p95 ms | Files / alerts | File p50 s | File p95 s | Lost packets | Peak backlog ms |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Initial, concurrent index](results/alerts/first-loaded.json) | 838 | 1391 | 13/13 | 3.00 | 4.58 | 69891 | 2464 |
+| [Revised, capture alone](results/alerts/revised.json) | 161 | 527 | 148/148 | 4.01 | 7.99 | 363 | 4127 |
+| [Revised, concurrent index](results/alerts/revised-loaded.json) | 118 | 919 | 145/145 | 2.25 | 67.96 | 1398 | 3910 |
 
 Alert delay starts at the scheduled flash that makes the rule decidable and ends at the event callback. It includes delivery and processing time. File latency starts at the same instant and ends at the first poll that finds an MP4. It does not measure first paint. A clip can be delayed even when the alert is timely. Dropped time is the union of reported gaps. False alerts per hour use offered source time, including drops.
 

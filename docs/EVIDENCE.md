@@ -1,26 +1,47 @@
-# What has been checked
+# Verification and limits
 
-This is an early desktop release. No evidence in this repository establishes general event-detection accuracy, a speed advantage over other software or suitability for safety-critical monitoring.
+Event Lens is an early desktop release. The [measurement tables](MEASUREMENTS.md) include failures, raw numeric records and collection instructions. Read [the NVIDIA workflow assessment](NVIDIA.md) for the source-level design evaluation.
 
-## The contract
+## What the event rule means
 
-A rule orders distinct cue onsets. The first and last must be within the inclusive time limits. Exclusions veto chains from the first through the final onset. A completion consumes its contributing onsets. The same matcher is used for saved and streamed evidence. `ready` records when each observation is available. A delayed channel holds the stream until its window is complete. Clips are written after the decision. Appending evidence does not send another notification.
+A rule orders distinct onsets. The time range from the first to last step is inclusive. A threshold is a detector or similarity score. It is not calibrated as a probability. A completion consumes its contributing starts. Continuous observations of an object or state are grouped using the sampling cadence. Close separate occurrences can merge, and interrupted detections can split a long event.
 
-The fast detector tests spectral concentration in trailing 50 ms audio blocks and an abrupt rise to a bright frame. A flash is a brightness onset. A sustained switch to bright lighting can also qualify. Speech is an independent channel. Typed signal rules do not use words as sensory evidence.
+Exclusions apply from the first step through the last possible onset. A coarse audio label spans a window. If that uncertainty makes the order ambiguous, the chain cannot establish a match. The stream waits for relevant channels to report through the decision boundary. `ready` records the time an observation was available. Evidence writing is asynchronous. Neither appending later video nor replaying a status update creates a second alert.
 
-Coverage measures decoded time, with observed timestamp gaps, unavailable channels, paused jobs and missing files reported separately. Sampling at a finite rate and recognition mistakes can miss short events even at full decode coverage. Scene and text observations are sampled, transcript timing is coarse, and action retrieval combines motion cues and visual candidates. Automatic chapter titles quote detected cues. Answers give counts and evidence links. They do not infer why something happened.
+The signal detector looks for a concentrated frequency peak in trailing 50 ms audio blocks and a sudden rise in frame brightness. A sustained change in lighting can also start with a flash. A speaker saying “flash” supplies no visual evidence. The two acceptance recordings separately test a one-second pair, reverse order, speech alone and a four-second pair. The [acceptance script](../scripts/accept.py) verifies the same saved and streamed IDs, full sample coverage and the contents of every decoded evidence file.
 
-## Reproduce
+## What has been exercised
 
-- [Acceptance script](../scripts/accept.py) and [tests](../tests/test_live.py) cover two generated recordings, four cases per recording, two timing limits and exported evidence. Both saved and simulated-live paths passed on an Apple Silicon Mac using the built-in CPU profile. Generated labels test behavior rather than generalization.
-- [Transfer test](../tests/test_project.py) exercises interruption, checkpoint continuation, renamed files, stale file rejection and deletion. [The CI workflow](../.github/workflows/checks.yml) sends the same synthetic bytes from Linux to two other operating systems. Check the individual run before claiming OS support.
-- [Alignment checks](../tests/test_service.py) compare different dwell times and an altered visual state. Repeated imagery, camera motion, edits and missing landmarks can make fine timing ambiguous. The path uses up to about 1,100 sampled positions per run and reports its stride.
-- `python -m bench.endurance new-output` with test dependencies encodes and indexes a two-hour repeated synthetic file at four frames per second. A reused index is marked.
+| Area | Check and boundary |
+| --- | --- |
+| Install and launch | [Source installers and native windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49812375288) on hosted macOS, Windows and Linux. Tests use a clean runner and an explicit click on a generated video. The [Mac app bundle](https://github.com/nazeeh111/Event-Lens/actions/runs/49811063231) builds both architectures and tests first launch and reopen. Intel execution, notarization and every desktop distribution remain unverified. |
+| After setup | Five CPU models, a saved index, two timing limits, replay and MP4 export. Linux inference used an isolated network namespace. Its desktop had loopback only. macOS denied outbound connections to the inference process. Windows used a Python audit hook. A hook cannot independently rule out native connections. |
+| Live | [Capture lifecycle tests](../tests/capture.test.mjs) cover cancellation around permission prompts. A [disconnected Linux window](https://github.com/nazeeh111/Event-Lens/actions/runs/49807463574) received programmatic video and audio through the actual capture code. The Mac [sustained runs](MEASUREMENTS.md#sustained-simulated-capture) use paced generated packets. No real webcam, microphone, display, OS prompt or power-management cycle was exercised. |
+| Transfer | [OS checks](https://github.com/nazeeh111/Event-Lens/actions/runs/49803927916) transfer an index and two recordings from Linux, rename them, relink by content and seek on macOS and Windows. [Project tests](../tests/test_project.py) also replace a source and check deletion. [Upgrade tests](../tests/test_upgrade.py) interrupt a rebuild and transfer a paused index. |
+| Alignment | [Encoded comparisons](../tests/test_alignment_media.py) separate dwell time from content and reopen the cited frames. A slower recording kept the same states. A changed recording diverged at 3 s versus 5 s. The matcher requires distinct times in both runs, abstains with insufficient support, and refuses gaps. |
+| Retrieval | The [experiment plan](../bench/PROTOCOL.md) separates external test labels, proxy motion labels, generated trial labels and the original pilot. The 150-query test searches the prescribed target video per query. It does not measure ranking across an entire video collection. |
 
-Hardware capture, disconnected full-model operation, clean installs, independently annotated evaluation, VidXP and native-video comparisons require separate evidence. Check published measurements before treating these as verified.
+## Coverage and interpretation
 
-## NVIDIA workflow assessment
+Coverage measures analyzed media time. A count is the number of observed matches under the current rule and enabled detectors. Missing channels, interruptions, timestamp gaps, changed bytes and unlinked sources can make it incomplete. Full decode coverage does not establish that all words, objects or actions were recognized. A missing channel needed for an exclusion prevents confirmation. A source's duration is recorded separately from its analyzed time. Check the coverage tab for each source.
 
-The [NVIDIA VSS blueprint at a pinned revision](https://github.com/NVIDIA-AI-Blueprints/video-search-and-summarization/tree/a2d7067ac8314eadb417348e456d6c7d757c8335) includes an [alert service](https://github.com/NVIDIA-AI-Blueprints/video-search-and-summarization/tree/a2d7067ac8314eadb417348e456d6c7d757c8335/services/alert) and [summarization workflow](https://github.com/NVIDIA-AI-Blueprints/video-search-and-summarization/tree/a2d7067ac8314eadb417348e456d6c7d757c8335/services/video-summarization). Its division between timestamped retrieval, candidate incidents, verification and reports is useful. A verifier that receives later frames must be a later annotation when measuring first alert time. Event Lens commits the match from the available prefix and appends context to that record.
+Speech recognition is English and uses independent four-second windows. Exact search checks whole recognized tokens, ignoring case and punctuation. Words can be wrong or split across windows. Sampled OCR, limited object classes and coarse visual similarity can miss short or subtle events. Actions use image-plane motion and visual candidates. They do not establish identity, intention or cause. Chapters summarize observed cues. Cited answers have a limited vocabulary and cannot answer arbitrary questions.
 
-The documented deployment targets NVIDIA accelerators, container orchestration and model services with additional prerequisites. Event Lens uses SQLite, local FFmpeg, CPU features and optional local models. VSS was evaluated from architecture and source, with no runtime or throughput comparison.
+Alignment uses a monotone path over compact frame descriptors. It can thin long inputs to about 1,100 samples per run. The API reports both strides. Repeated scenes, cuts, camera motion and lighting changes can create ambiguous alignments. The first sustained supported difference is a review point, with no inference about its cause.
+
+## Reproduce locally
+
+Run in a fresh Python 3.12 environment from the project root. Use new output directories. Experiments needing public downloads are independent of normal application startup.
+
+```sh
+python -m pip install ".[test]"
+python -m pytest -q
+node --test tests/capture.test.mjs
+python scripts/accept.py trials --pace
+python -m bench.temporal timing
+python -m bench.endurance two-hours --seconds 7200 --fps 4
+python -m bench.capture capture-hour --seconds 3600
+python -m bench.report --check
+```
+
+The original concurrent stress checks ran the capture and index commands at the same time as separate processes, with separate stores. Indexing and capture in the desktop itself are serialized. The [long-video workflow](../.github/workflows/endurance.yml) tests all models on a repeated public clip. The [stream workflow](../.github/workflows/stream.yml) can run a short or one-hour generated input through the native Linux interface. No webcam is involved.

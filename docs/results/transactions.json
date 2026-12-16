@@ -1,0 +1,2254 @@
+{
+  "summary": {
+    "pairs": 18,
+    "separate_commits": 12
+  },
+  "sources": [
+    {
+      "source": "74736e31fee07b7839fc816b9ba8a7e7edbd79ee980d22ecc536c32f2757b50d",
+      "seed": 11,
+      "nominal_chunk_ms": 2450,
+      "transactions": [
+        {
+          "through": 2450,
+          "new": [
+            [
+              "sound",
+              "tone",
+              2400,
+              2450
+            ]
+          ]
+        },
+        {
+          "through": 4900,
+          "new": [
+            [
+              "visual",
+              "flash",
+              3708,
+              3708
+            ]
+          ]
+        },
+        {
+          "through": 7350,
+          "new": []
+        },
+        {
+          "through": 9800,
+          "new": []
+        },
+        {
+          "through": 12250,
+          "new": [
+            [
+              "visual",
+              "flash",
+              10208,
+              10208
+            ],
+            [
+              "sound",
+              "tone",
+              11500,
+              11550
+            ]
+          ]
+        },
+        {
+          "through": 14700,
+          "new": []
+        },
+        {
+          "through": 17150,
+          "new": []
+        },
+        {
+          "through": 19600,
+          "new": []
+        },
+        {
+          "through": 22050,
+          "new": [
+            [
+              "sound",
+              "tone",
+              21250,
+              21300
+            ]
+          ]
+        },
+        {
+          "through": 24500,
+          "new": []
+        },
+        {
+          "through": 26950,
+          "new": [
+            [
+              "visual",
+              "flash",
+              26458,
+              26458
+            ]
+          ]
+        },
+        {
+          "through": 29400,
+          "new": []
+        },
+        {
+          "through": 31620,
+          "new": []
+        }
+      ],
+      "queries": [
+        {
+          "window_ms": 2000,
+          "stored": [
+            {
+              "start": 2400,
+              "end": 3708,
+              "decision": 3708,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2400,
+                  "end": 2450,
+                  "ready": 2450,
+                  "score": 0.9999434208663894,
+                  "latest_onset": 2400,
+                  "match": 0.99994
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3708,
+                  "end": 3708,
+                  "ready": 3708,
+                  "score": 1.0,
+                  "latest_onset": 3708,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              1,
+              2
+            ]
+          ],
+          "direct": [
+            {
+              "start": 2400,
+              "end": 3708,
+              "decision": 3708,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2400,
+                  "end": 2450,
+                  "ready": 2450,
+                  "score": 0.9999434208663894,
+                  "latest_onset": 2400,
+                  "match": 0.99994
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3708,
+                  "end": 3708,
+                  "ready": 3708,
+                  "score": 1.0,
+                  "latest_onset": 3708,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 2400,
+              "end": 3708,
+              "decision": 3750,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2400,
+                  "end": 2450,
+                  "ready": 2450,
+                  "score": 0.9999434208663894,
+                  "latest_onset": 2400,
+                  "match": 0.99994
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3708,
+                  "end": 3708,
+                  "ready": 3708,
+                  "score": 1.0,
+                  "latest_onset": 3708,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "stored": [
+            {
+              "start": 2400,
+              "end": 3708,
+              "decision": 3708,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2400,
+                  "end": 2450,
+                  "ready": 2450,
+                  "score": 0.9999434208663894,
+                  "latest_onset": 2400,
+                  "match": 0.99994
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3708,
+                  "end": 3708,
+                  "ready": 3708,
+                  "score": 1.0,
+                  "latest_onset": 3708,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              1,
+              2
+            ]
+          ],
+          "direct": [
+            {
+              "start": 2400,
+              "end": 3708,
+              "decision": 3708,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2400,
+                  "end": 2450,
+                  "ready": 2450,
+                  "score": 0.9999434208663894,
+                  "latest_onset": 2400,
+                  "match": 0.99994
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3708,
+                  "end": 3708,
+                  "ready": 3708,
+                  "score": 1.0,
+                  "latest_onset": 3708,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 2400,
+              "end": 3708,
+              "decision": 3750,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2400,
+                  "end": 2450,
+                  "ready": 2450,
+                  "score": 0.9999434208663894,
+                  "latest_onset": 2400,
+                  "match": 0.99994
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3708,
+                  "end": 3708,
+                  "ready": 3708,
+                  "score": 1.0,
+                  "latest_onset": 3708,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "b5917e685d0e51f76531b7715a40a7bdb75f87291fb6c964b7dc7a851fcefb16",
+      "seed": 13,
+      "nominal_chunk_ms": 1900,
+      "transactions": [
+        {
+          "through": 1900,
+          "new": []
+        },
+        {
+          "through": 3800,
+          "new": [
+            [
+              "sound",
+              "tone",
+              1900,
+              1950
+            ],
+            [
+              "visual",
+              "flash",
+              2760,
+              2760
+            ]
+          ]
+        },
+        {
+          "through": 5700,
+          "new": []
+        },
+        {
+          "through": 7600,
+          "new": [
+            [
+              "visual",
+              "flash",
+              7040,
+              7040
+            ]
+          ]
+        },
+        {
+          "through": 9500,
+          "new": [
+            [
+              "sound",
+              "tone",
+              7900,
+              7950
+            ]
+          ]
+        },
+        {
+          "through": 11400,
+          "new": []
+        },
+        {
+          "through": 13300,
+          "new": []
+        },
+        {
+          "through": 15200,
+          "new": [
+            [
+              "sound",
+              "tone",
+              14300,
+              14350
+            ]
+          ]
+        },
+        {
+          "through": 17100,
+          "new": []
+        },
+        {
+          "through": 19000,
+          "new": [
+            [
+              "visual",
+              "flash",
+              17720,
+              17720
+            ]
+          ]
+        },
+        {
+          "through": 20900,
+          "new": []
+        },
+        {
+          "through": 21130,
+          "new": []
+        }
+      ],
+      "queries": [
+        {
+          "window_ms": 2000,
+          "stored": [
+            {
+              "start": 1900,
+              "end": 2760,
+              "decision": 2760,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1900,
+                  "end": 1950,
+                  "ready": 1950,
+                  "score": 0.9999807093400847,
+                  "latest_onset": 1900,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2760,
+                  "end": 2760,
+                  "ready": 2760,
+                  "score": 1.0,
+                  "latest_onset": 2760,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              2,
+              2
+            ]
+          ],
+          "direct": [
+            {
+              "start": 1900,
+              "end": 2760,
+              "decision": 2760,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1900,
+                  "end": 1950,
+                  "ready": 1950,
+                  "score": 0.9999807093400847,
+                  "latest_onset": 1900,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2760,
+                  "end": 2760,
+                  "ready": 2760,
+                  "score": 1.0,
+                  "latest_onset": 2760,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 1900,
+              "end": 2760,
+              "decision": 2800,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1900,
+                  "end": 1950,
+                  "ready": 1950,
+                  "score": 0.9999807093400847,
+                  "latest_onset": 1900,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2760,
+                  "end": 2760,
+                  "ready": 2760,
+                  "score": 1.0,
+                  "latest_onset": 2760,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "stored": [
+            {
+              "start": 1900,
+              "end": 2760,
+              "decision": 2760,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1900,
+                  "end": 1950,
+                  "ready": 1950,
+                  "score": 0.9999807093400847,
+                  "latest_onset": 1900,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2760,
+                  "end": 2760,
+                  "ready": 2760,
+                  "score": 1.0,
+                  "latest_onset": 2760,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 14300,
+              "end": 17720,
+              "decision": 17720,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 14300,
+                  "end": 14350,
+                  "ready": 14350,
+                  "score": 0.999980564582876,
+                  "latest_onset": 14300,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 17720,
+                  "end": 17720,
+                  "ready": 17720,
+                  "score": 1.0,
+                  "latest_onset": 17720,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "direct": [
+            {
+              "start": 1900,
+              "end": 2760,
+              "decision": 2760,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1900,
+                  "end": 1950,
+                  "ready": 1950,
+                  "score": 0.9999807093400847,
+                  "latest_onset": 1900,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2760,
+                  "end": 2760,
+                  "ready": 2760,
+                  "score": 1.0,
+                  "latest_onset": 2760,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 14300,
+              "end": 17720,
+              "decision": 17720,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 14300,
+                  "end": 14350,
+                  "ready": 14350,
+                  "score": 0.999980564582876,
+                  "latest_onset": 14300,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 17720,
+                  "end": 17720,
+                  "ready": 17720,
+                  "score": 1.0,
+                  "latest_onset": 17720,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 1900,
+              "end": 2760,
+              "decision": 2800,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1900,
+                  "end": 1950,
+                  "ready": 1950,
+                  "score": 0.9999807093400847,
+                  "latest_onset": 1900,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2760,
+                  "end": 2760,
+                  "ready": 2760,
+                  "score": 1.0,
+                  "latest_onset": 2760,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 14300,
+              "end": 17720,
+              "decision": 17750,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 14300,
+                  "end": 14350,
+                  "ready": 14350,
+                  "score": 0.999980564582876,
+                  "latest_onset": 14300,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 17720,
+                  "end": 17720,
+                  "ready": 17720,
+                  "score": 1.0,
+                  "latest_onset": 17720,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "cd65e43cfbb1d34fdba9a96552b7fe4a096f1a0d19f24efdf5f19e1802d7d87e",
+      "seed": 17,
+      "nominal_chunk_ms": 1350,
+      "transactions": [
+        {
+          "through": 1350,
+          "new": [
+            [
+              "sound",
+              "tone",
+              1000,
+              1050
+            ]
+          ]
+        },
+        {
+          "through": 2700,
+          "new": [
+            [
+              "visual",
+              "flash",
+              1567,
+              1567
+            ]
+          ]
+        },
+        {
+          "through": 4050,
+          "new": []
+        },
+        {
+          "through": 5400,
+          "new": [
+            [
+              "visual",
+              "flash",
+              4333,
+              4333
+            ],
+            [
+              "sound",
+              "tone",
+              4900,
+              4950
+            ]
+          ]
+        },
+        {
+          "through": 6750,
+          "new": []
+        },
+        {
+          "through": 8100,
+          "new": []
+        },
+        {
+          "through": 9450,
+          "new": [
+            [
+              "sound",
+              "tone",
+              9000,
+              9050
+            ]
+          ]
+        },
+        {
+          "through": 10800,
+          "new": []
+        },
+        {
+          "through": 12150,
+          "new": [
+            [
+              "visual",
+              "flash",
+              11267,
+              11267
+            ]
+          ]
+        },
+        {
+          "through": 13500,
+          "new": []
+        },
+        {
+          "through": 13440,
+          "new": []
+        }
+      ],
+      "queries": [
+        {
+          "window_ms": 2000,
+          "stored": [
+            {
+              "start": 1000,
+              "end": 1567,
+              "decision": 1567,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9823494286125023,
+                  "latest_onset": 1000,
+                  "match": 0.98235
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1567,
+                  "end": 1567,
+                  "ready": 1567,
+                  "score": 1.0,
+                  "latest_onset": 1567,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              1,
+              2
+            ]
+          ],
+          "direct": [
+            {
+              "start": 1000,
+              "end": 1567,
+              "decision": 1567,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9823494286125023,
+                  "latest_onset": 1000,
+                  "match": 0.98235
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1567,
+                  "end": 1567,
+                  "ready": 1567,
+                  "score": 1.0,
+                  "latest_onset": 1567,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 1000,
+              "end": 1567,
+              "decision": 1600,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9823494286125023,
+                  "latest_onset": 1000,
+                  "match": 0.98235
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1567,
+                  "end": 1567,
+                  "ready": 1567,
+                  "score": 1.0,
+                  "latest_onset": 1567,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "stored": [
+            {
+              "start": 1000,
+              "end": 1567,
+              "decision": 1567,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9823494286125023,
+                  "latest_onset": 1000,
+                  "match": 0.98235
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1567,
+                  "end": 1567,
+                  "ready": 1567,
+                  "score": 1.0,
+                  "latest_onset": 1567,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 9000,
+              "end": 11267,
+              "decision": 11267,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 9000,
+                  "end": 9050,
+                  "ready": 9050,
+                  "score": 0.9013672128993094,
+                  "latest_onset": 9000,
+                  "match": 0.90137
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 11267,
+                  "end": 11267,
+                  "ready": 11267,
+                  "score": 1.0,
+                  "latest_onset": 11267,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              9
+            ]
+          ],
+          "direct": [
+            {
+              "start": 1000,
+              "end": 1567,
+              "decision": 1567,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9823494286125023,
+                  "latest_onset": 1000,
+                  "match": 0.98235
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1567,
+                  "end": 1567,
+                  "ready": 1567,
+                  "score": 1.0,
+                  "latest_onset": 1567,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 9000,
+              "end": 11267,
+              "decision": 11267,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 9000,
+                  "end": 9050,
+                  "ready": 9050,
+                  "score": 0.9013672128993094,
+                  "latest_onset": 9000,
+                  "match": 0.90137
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 11267,
+                  "end": 11267,
+                  "ready": 11267,
+                  "score": 1.0,
+                  "latest_onset": 11267,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 1000,
+              "end": 1567,
+              "decision": 1600,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9823494286125023,
+                  "latest_onset": 1000,
+                  "match": 0.98235
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1567,
+                  "end": 1567,
+                  "ready": 1567,
+                  "score": 1.0,
+                  "latest_onset": 1567,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 9000,
+              "end": 11267,
+              "decision": 11300,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 9000,
+                  "end": 9050,
+                  "ready": 9050,
+                  "score": 0.9013672128993094,
+                  "latest_onset": 9000,
+                  "match": 0.90137
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 11267,
+                  "end": 11267,
+                  "ready": 11267,
+                  "score": 1.0,
+                  "latest_onset": 11267,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "73dfadbb77c7c752027c817eb27e9dcb24a579f867fb727b71e471705d5b341b",
+      "seed": 23,
+      "nominal_chunk_ms": 1100,
+      "transactions": [
+        {
+          "through": 1100,
+          "new": [
+            [
+              "sound",
+              "tone",
+              1000,
+              1050
+            ]
+          ]
+        },
+        {
+          "through": 2200,
+          "new": [
+            [
+              "visual",
+              "flash",
+              1450,
+              1450
+            ]
+          ]
+        },
+        {
+          "through": 3300,
+          "new": []
+        },
+        {
+          "through": 4400,
+          "new": [
+            [
+              "visual",
+              "flash",
+              3550,
+              3550
+            ],
+            [
+              "sound",
+              "tone",
+              3950,
+              4000
+            ]
+          ]
+        },
+        {
+          "through": 5500,
+          "new": []
+        },
+        {
+          "through": 6600,
+          "new": []
+        },
+        {
+          "through": 7700,
+          "new": [
+            [
+              "sound",
+              "tone",
+              7100,
+              7150
+            ]
+          ]
+        },
+        {
+          "through": 8800,
+          "new": [
+            [
+              "visual",
+              "flash",
+              8800,
+              8800
+            ]
+          ]
+        },
+        {
+          "through": 9900,
+          "new": []
+        },
+        {
+          "through": 10490,
+          "new": []
+        }
+      ],
+      "queries": [
+        {
+          "window_ms": 2000,
+          "stored": [
+            {
+              "start": 1000,
+              "end": 1450,
+              "decision": 1450,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9999825969142306,
+                  "latest_onset": 1000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1450,
+                  "end": 1450,
+                  "ready": 1450,
+                  "score": 1.0,
+                  "latest_onset": 1450,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 7100,
+              "end": 8800,
+              "decision": 8800,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 7100,
+                  "end": 7150,
+                  "ready": 7150,
+                  "score": 0.9931435943122292,
+                  "latest_onset": 7100,
+                  "match": 0.99314
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 8800,
+                  "end": 8800,
+                  "ready": 8800,
+                  "score": 1.0,
+                  "latest_onset": 8800,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "direct": [
+            {
+              "start": 1000,
+              "end": 1450,
+              "decision": 1450,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9999825969142306,
+                  "latest_onset": 1000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1450,
+                  "end": 1450,
+                  "ready": 1450,
+                  "score": 1.0,
+                  "latest_onset": 1450,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 7100,
+              "end": 8800,
+              "decision": 8800,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 7100,
+                  "end": 7150,
+                  "ready": 7150,
+                  "score": 0.9931435943122292,
+                  "latest_onset": 7100,
+                  "match": 0.99314
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 8800,
+                  "end": 8800,
+                  "ready": 8800,
+                  "score": 1.0,
+                  "latest_onset": 8800,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 1000,
+              "end": 1450,
+              "decision": 1500,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9999825969142306,
+                  "latest_onset": 1000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1450,
+                  "end": 1450,
+                  "ready": 1450,
+                  "score": 1.0,
+                  "latest_onset": 1450,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 7100,
+              "end": 8800,
+              "decision": 8850,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 7100,
+                  "end": 7150,
+                  "ready": 7150,
+                  "score": 0.9931435943122292,
+                  "latest_onset": 7100,
+                  "match": 0.99314
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 8800,
+                  "end": 8800,
+                  "ready": 8800,
+                  "score": 1.0,
+                  "latest_onset": 8800,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "stored": [
+            {
+              "start": 1000,
+              "end": 1450,
+              "decision": 1450,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9999825969142306,
+                  "latest_onset": 1000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1450,
+                  "end": 1450,
+                  "ready": 1450,
+                  "score": 1.0,
+                  "latest_onset": 1450,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 7100,
+              "end": 8800,
+              "decision": 8800,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 7100,
+                  "end": 7150,
+                  "ready": 7150,
+                  "score": 0.9931435943122292,
+                  "latest_onset": 7100,
+                  "match": 0.99314
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 8800,
+                  "end": 8800,
+                  "ready": 8800,
+                  "score": 1.0,
+                  "latest_onset": 8800,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "direct": [
+            {
+              "start": 1000,
+              "end": 1450,
+              "decision": 1450,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9999825969142306,
+                  "latest_onset": 1000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1450,
+                  "end": 1450,
+                  "ready": 1450,
+                  "score": 1.0,
+                  "latest_onset": 1450,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 7100,
+              "end": 8800,
+              "decision": 8800,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 7100,
+                  "end": 7150,
+                  "ready": 7150,
+                  "score": 0.9931435943122292,
+                  "latest_onset": 7100,
+                  "match": 0.99314
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 8800,
+                  "end": 8800,
+                  "ready": 8800,
+                  "score": 1.0,
+                  "latest_onset": 8800,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 1000,
+              "end": 1450,
+              "decision": 1500,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1000,
+                  "end": 1050,
+                  "ready": 1050,
+                  "score": 0.9999825969142306,
+                  "latest_onset": 1000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 1450,
+                  "end": 1450,
+                  "ready": 1450,
+                  "score": 1.0,
+                  "latest_onset": 1450,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 7100,
+              "end": 8800,
+              "decision": 8850,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 7100,
+                  "end": 7150,
+                  "ready": 7150,
+                  "score": 0.9931435943122292,
+                  "latest_onset": 7100,
+                  "match": 0.99314
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 8800,
+                  "end": 8800,
+                  "ready": 8800,
+                  "score": 1.0,
+                  "latest_onset": 8800,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "b5f6f2472c4ac2fa01c118480994be28a97f342efccbd48129a8296f539475d7",
+      "seed": 29,
+      "nominal_chunk_ms": 2000,
+      "transactions": [
+        {
+          "through": 2000,
+          "new": []
+        },
+        {
+          "through": 4000,
+          "new": [
+            [
+              "sound",
+              "tone",
+              2000,
+              2050
+            ],
+            [
+              "visual",
+              "flash",
+              3000,
+              3000
+            ]
+          ]
+        },
+        {
+          "through": 6000,
+          "new": []
+        },
+        {
+          "through": 8000,
+          "new": [
+            [
+              "visual",
+              "flash",
+              8000,
+              8000
+            ]
+          ]
+        },
+        {
+          "through": 10000,
+          "new": [
+            [
+              "sound",
+              "tone",
+              9000,
+              9050
+            ]
+          ]
+        },
+        {
+          "through": 12000,
+          "new": []
+        },
+        {
+          "through": 14000,
+          "new": []
+        },
+        {
+          "through": 16000,
+          "new": []
+        },
+        {
+          "through": 18000,
+          "new": [
+            [
+              "sound",
+              "tone",
+              16500,
+              16550
+            ]
+          ]
+        },
+        {
+          "through": 20000,
+          "new": []
+        },
+        {
+          "through": 22000,
+          "new": [
+            [
+              "visual",
+              "flash",
+              20520,
+              20520
+            ]
+          ]
+        },
+        {
+          "through": 24000,
+          "new": []
+        },
+        {
+          "through": 24500,
+          "new": []
+        }
+      ],
+      "queries": [
+        {
+          "window_ms": 2000,
+          "stored": [
+            {
+              "start": 2000,
+              "end": 3000,
+              "decision": 3000,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2000,
+                  "end": 2050,
+                  "ready": 2050,
+                  "score": 0.99998075144537,
+                  "latest_onset": 2000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3000,
+                  "end": 3000,
+                  "ready": 3000,
+                  "score": 1.0,
+                  "latest_onset": 3000,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              2,
+              2
+            ]
+          ],
+          "direct": [
+            {
+              "start": 2000,
+              "end": 3000,
+              "decision": 3000,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2000,
+                  "end": 2050,
+                  "ready": 2050,
+                  "score": 0.99998075144537,
+                  "latest_onset": 2000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3000,
+                  "end": 3000,
+                  "ready": 3000,
+                  "score": 1.0,
+                  "latest_onset": 3000,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 2000,
+              "end": 3000,
+              "decision": 3050,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2000,
+                  "end": 2050,
+                  "ready": 2050,
+                  "score": 0.99998075144537,
+                  "latest_onset": 2000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3000,
+                  "end": 3000,
+                  "ready": 3000,
+                  "score": 1.0,
+                  "latest_onset": 3000,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "stored": [
+            {
+              "start": 2000,
+              "end": 3000,
+              "decision": 3000,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2000,
+                  "end": 2050,
+                  "ready": 2050,
+                  "score": 0.99998075144537,
+                  "latest_onset": 2000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3000,
+                  "end": 3000,
+                  "ready": 3000,
+                  "score": 1.0,
+                  "latest_onset": 3000,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 16500,
+              "end": 20520,
+              "decision": 20520,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 16500,
+                  "end": 16550,
+                  "ready": 16550,
+                  "score": 0.9999794425668237,
+                  "latest_onset": 16500,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 20520,
+                  "end": 20520,
+                  "ready": 20520,
+                  "score": 1.0,
+                  "latest_onset": 20520,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              2,
+              2
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "direct": [
+            {
+              "start": 2000,
+              "end": 3000,
+              "decision": 3000,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2000,
+                  "end": 2050,
+                  "ready": 2050,
+                  "score": 0.99998075144537,
+                  "latest_onset": 2000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3000,
+                  "end": 3000,
+                  "ready": 3000,
+                  "score": 1.0,
+                  "latest_onset": 3000,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 16500,
+              "end": 20520,
+              "decision": 20520,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 16500,
+                  "end": 16550,
+                  "ready": 16550,
+                  "score": 0.9999794425668237,
+                  "latest_onset": 16500,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 20520,
+                  "end": 20520,
+                  "ready": 20520,
+                  "score": 1.0,
+                  "latest_onset": 20520,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 2000,
+              "end": 3000,
+              "decision": 3050,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 2000,
+                  "end": 2050,
+                  "ready": 2050,
+                  "score": 0.99998075144537,
+                  "latest_onset": 2000,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 3000,
+                  "end": 3000,
+                  "ready": 3000,
+                  "score": 1.0,
+                  "latest_onset": 3000,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 16500,
+              "end": 20520,
+              "decision": 20550,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 16500,
+                  "end": 16550,
+                  "ready": 16550,
+                  "score": 0.9999794425668237,
+                  "latest_onset": 16500,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 20520,
+                  "end": 20520,
+                  "ready": 20520,
+                  "score": 1.0,
+                  "latest_onset": 20520,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "8d52a925b6075f579bb20c69735de51a5ed47963f93f3a59192b0018252ed4a9",
+      "seed": 31,
+      "nominal_chunk_ms": 1650,
+      "transactions": [
+        {
+          "through": 1650,
+          "new": []
+        },
+        {
+          "through": 3300,
+          "new": [
+            [
+              "sound",
+              "tone",
+              1750,
+              1800
+            ],
+            [
+              "visual",
+              "flash",
+              2500,
+              2500
+            ]
+          ]
+        },
+        {
+          "through": 4950,
+          "new": []
+        },
+        {
+          "through": 6600,
+          "new": [
+            [
+              "visual",
+              "flash",
+              6250,
+              6250
+            ]
+          ]
+        },
+        {
+          "through": 8250,
+          "new": [
+            [
+              "sound",
+              "tone",
+              7000,
+              7050
+            ]
+          ]
+        },
+        {
+          "through": 9900,
+          "new": []
+        },
+        {
+          "through": 11550,
+          "new": []
+        },
+        {
+          "through": 13200,
+          "new": [
+            [
+              "sound",
+              "tone",
+              12650,
+              12700
+            ]
+          ]
+        },
+        {
+          "through": 14850,
+          "new": []
+        },
+        {
+          "through": 16500,
+          "new": [
+            [
+              "visual",
+              "flash",
+              15667,
+              15667
+            ]
+          ]
+        },
+        {
+          "through": 18150,
+          "new": []
+        },
+        {
+          "through": 18660,
+          "new": []
+        }
+      ],
+      "queries": [
+        {
+          "window_ms": 2000,
+          "stored": [
+            {
+              "start": 1750,
+              "end": 2500,
+              "decision": 2500,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1750,
+                  "end": 1800,
+                  "ready": 1800,
+                  "score": 0.999980516848609,
+                  "latest_onset": 1750,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2500,
+                  "end": 2500,
+                  "ready": 2500,
+                  "score": 1.0,
+                  "latest_onset": 2500,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              2,
+              2
+            ]
+          ],
+          "direct": [
+            {
+              "start": 1750,
+              "end": 2500,
+              "decision": 2500,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1750,
+                  "end": 1800,
+                  "ready": 1800,
+                  "score": 0.999980516848609,
+                  "latest_onset": 1750,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2500,
+                  "end": 2500,
+                  "ready": 2500,
+                  "score": 1.0,
+                  "latest_onset": 2500,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 1750,
+              "end": 2500,
+              "decision": 2550,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1750,
+                  "end": 1800,
+                  "ready": 1800,
+                  "score": 0.999980516848609,
+                  "latest_onset": 1750,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2500,
+                  "end": 2500,
+                  "ready": 2500,
+                  "score": 1.0,
+                  "latest_onset": 2500,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "stored": [
+            {
+              "start": 1750,
+              "end": 2500,
+              "decision": 2500,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1750,
+                  "end": 1800,
+                  "ready": 1800,
+                  "score": 0.999980516848609,
+                  "latest_onset": 1750,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2500,
+                  "end": 2500,
+                  "ready": 2500,
+                  "score": 1.0,
+                  "latest_onset": 2500,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 12650,
+              "end": 15667,
+              "decision": 15667,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 12650,
+                  "end": 12700,
+                  "ready": 12700,
+                  "score": 0.9999802141275677,
+                  "latest_onset": 12650,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 15667,
+                  "end": 15667,
+                  "ready": 15667,
+                  "score": 1.0,
+                  "latest_onset": 15667,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "commits": [
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "direct": [
+            {
+              "start": 1750,
+              "end": 2500,
+              "decision": 2500,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1750,
+                  "end": 1800,
+                  "ready": 1800,
+                  "score": 0.999980516848609,
+                  "latest_onset": 1750,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2500,
+                  "end": 2500,
+                  "ready": 2500,
+                  "score": 1.0,
+                  "latest_onset": 2500,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 12650,
+              "end": 15667,
+              "decision": 15667,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 12650,
+                  "end": 12700,
+                  "ready": 12700,
+                  "score": 0.9999802141275677,
+                  "latest_onset": 12650,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 15667,
+                  "end": 15667,
+                  "ready": 15667,
+                  "score": 1.0,
+                  "latest_onset": 15667,
+                  "match": 1.0
+                }
+              ]
+            }
+          ],
+          "replay": [
+            {
+              "start": 1750,
+              "end": 2500,
+              "decision": 2550,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 1750,
+                  "end": 1800,
+                  "ready": 1800,
+                  "score": 0.999980516848609,
+                  "latest_onset": 1750,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 2500,
+                  "end": 2500,
+                  "ready": 2500,
+                  "score": 1.0,
+                  "latest_onset": 2500,
+                  "match": 1.0
+                }
+              ]
+            },
+            {
+              "start": 12650,
+              "end": 15667,
+              "decision": 15700,
+              "evidence": [
+                {
+                  "lane": "sound",
+                  "text": "tone",
+                  "start": 12650,
+                  "end": 12700,
+                  "ready": 12700,
+                  "score": 0.9999802141275677,
+                  "latest_onset": 12650,
+                  "match": 0.99998
+                },
+                {
+                  "lane": "visual",
+                  "text": "flash",
+                  "start": 15667,
+                  "end": 15667,
+                  "ready": 15667,
+                  "score": 1.0,
+                  "latest_onset": 15667,
+                  "match": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -84,6 +84,8 @@ class Indexed:
             rows = list(frames.values())
         elif variant == "transcript":
             rows = [(i * 1000, speech.get(i, 0.0)) for i in range(duration // 1000)]
+            # These are scoring bins. They cannot serve as observed word times.
+            return clusters(rows, duration), None
         else:
             visual = zscore([s for _, s in frames.values()])
             words = zscore([speech.get(idx, 0.0) for idx in frames])
