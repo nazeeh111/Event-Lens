@@ -5,15 +5,16 @@ from __future__ import annotations
 import argparse
 import base64
 import json
-from pathlib import Path
 import platform
 import sys
 import time
+from pathlib import Path
 
-from .endurance import Monitor as RSS
 from eventlens import media
 from eventlens.fixture import trial
 from eventlens.service import Service
+
+from .endurance import Monitor as RSS
 
 
 def summarize(numbers):

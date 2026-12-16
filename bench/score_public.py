@@ -10,6 +10,7 @@ import re
 import sys
 import time
 import traceback
+from importlib import metadata
 from pathlib import Path
 
 from eventlens import media
@@ -69,7 +70,7 @@ def run(method, root, assets):
                     details=index,
                 )
             )
-            output(dict(method=method, index=indexes[-1]))
+            print(json.dumps(dict(method=method, index=indexes[-1])), flush=True)
             for item in tasks:
                 for variant in system.variants(item):
                     start = time.perf_counter()
@@ -93,14 +94,32 @@ def run(method, root, assets):
                         )
                     )
         timings = monitor.info()
-    for case in assess(cases, truth):
-        output(dict(case=case))
+    assess(cases, truth)
     reports = []
     for task, variant in sorted(set((x["task"], x["method"]) for x in cases)):
         subset = [c for c in cases if c["method"] == variant and c["task"] == task]
         reports.append(dict(method=variant, task=task, metrics=summary(subset)))
-        output(reports[-1])
+
     outcome = dict(
+        versions={
+            dist.metadata["Name"]: dist.version
+            for dist in metadata.distributions()
+            if dist.metadata.get("Name", "").lower()
+            in {
+                "vidxp",
+                "opencv-python-headless",
+                "transformers",
+                "torch",
+                "tokenizers",
+                "sherpa-onnx",
+                "onnxruntime",
+                "imageio-ffmpeg",
+                "numpy",
+                "pillow",
+                "av",
+                "chromadb",
+            }
+        },
         system=method,
         platform=platform.system(),
         python=sys.version.split()[0],
@@ -110,7 +129,12 @@ def run(method, root, assets):
         cases=cases,
         summary=reports,
     )
-    output({k: v for k, v in outcome.items() if k not in ("indexes", "cases", "summary")})
+    # GitHub limits the number of notices per step. Group small numeric
+    # records so the whole scorecard is visible as well as downloadable.
+    output({k: v for k, v in outcome.items() if k not in ("cases", "summary")})
+    for i in range(0, len(cases), 3):
+        output(dict(part=i, cases=cases[i : i + 3]))
+    output(dict(summary=reports))
     (root / "result.json").write_text(json.dumps(outcome, indent=2) + "\n")
     return outcome
 

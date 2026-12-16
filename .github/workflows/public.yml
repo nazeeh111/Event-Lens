@@ -46,7 +46,7 @@ jobs:
             elif [ "$METHOD" = "vidxp" ]; then
               uv pip install --torch-backend cpu . psutil "vidxp[scene,storage] @ git+https://github.com/grayhatdevelopers/vidxp.git@3acd301a75dd5e17da4c8b1fd83a945a6f78f649"
             else
-              uv pip install --torch-backend cpu . psutil torch torchvision av "transformers==4.57.6" accelerate
+              uv pip install --torch-backend cpu . psutil torch torchvision av "transformers==4.57.6" accelerate num2words
             fi
           }
           if ! install_adapter 2>&1 | tee dependencies.log; then
