@@ -48,6 +48,8 @@ The [measurements](docs/MEASUREMENTS.md) separate generated signal tests from re
 
 General descriptions were harder. On 150 externally labeled queries over 138 recordings, the default visual ranker matched 27 references at temporal IoU ≥ 0.50. The frame control matched 28, and VidXP scene matched 50. An index made repeated searches inexpensive. It did not improve localization by itself.
 
+In separate one-hour simulations, the CPU engine on a MacBook Air caught all 149 scheduled events, and the Linux desktop caught all 180. Neither run reported a false alert or lost coverage. Concurrent load caused misses in other runs. Physical device performance remains unverified.
+
 [Evaluation protocol](bench/PROTOCOL.md) · [CPU load and alert delay](docs/MEASUREMENTS.md#sustained-simulated-capture) · [NVIDIA workflow assessment](docs/NVIDIA.md) · [Model and data handling](docs/MODELS.md)
 
 ## Reproduce both trials

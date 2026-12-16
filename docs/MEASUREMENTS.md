@@ -149,7 +149,7 @@ The [installer measurements](results/desktop.json) come from fresh source instal
 | [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49816513977/job/153487152893) | 1488 | 3 | WebM |
 | [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49816513977/job/153487152994) | 2264 | 35 | MP4 |
 
-The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. Windows rejected Python socket connections during inference. The Windows guard does not rule out native-library connections. No OS-wide network trace was collected.
+The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49817992100/job/153492375525) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.
 
 ## Two-hour indexing
 
@@ -181,6 +181,10 @@ Each Mac run used an Apple M4 MacBook Air with 32 GiB of memory and built-in gra
 Alert delay starts at the scheduled flash that makes the rule decidable and ends at the event callback. It includes delivery and processing time. File latency starts at the same instant and ends at the first poll that finds an MP4. It does not measure first paint. A clip can be delayed even when the alert is timely. Dropped time is the union of reported gaps. False alerts per hour use offered source time, including drops.
 
 The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. In the final solo hour all 149 MP4 files appeared. The writer never needed to coalesce a queued prefix on that run. Differences in host load and overlapping work prevent attributing the latency change to the writer alone.
+
+### Generated camera through the Linux window
+
+The [window test](https://github.com/nazeeh111/Event-Lens/actions/runs/49807907454) and its [numeric log](results/generated-stream.json) cover 3,600 seconds on an isolated loopback-only CPU runner. A generated MediaStream replaces the hardware input and drives the real capture controls, canvas, AudioWorklet, local transport and evidence writer. It matched 180 of 180 scheduled pairs with 0 false alerts and 0 ms of reported gaps. One-to-one precision and recall were 1.000 and 1.000 with mean matched IoU 0.916 against the scheduled tone and flash times. The decoder reopened 5 of 5 retained clips. Median and p95 engine delay from the observed flash timestamp were 63.0 and 110.8 ms. Peak sampled process-tree RSS was 1,251.3 MiB. These are separate from device-driver latency and system permission prompts.
 
 ## Reproduce
 

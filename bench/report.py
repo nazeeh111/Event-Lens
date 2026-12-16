@@ -495,7 +495,7 @@ def make_report():
         "## Desktop playback",
         "The [installer measurements](results/desktop.json) come from fresh source installations. The first click generates and indexes the 24-second signal sample. The first timer stops on the player's `canplay` event. The second starts on the second result click and stops on `seeked` in the already-open recording. Both are single observations. They exclude the one-time software and model downloads.",
         desktop_table(),
-        "The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. Windows rejected Python socket connections during inference. The Windows guard does not rule out native-library connections. No OS-wide network trace was collected.",
+        "The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49817992100/job/153492375525) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.",
         "## Two-hour indexing",
         index_table(),
         "Both Mac runs decoded the same repeated 4 fps signal fixture from scratch. Each found 300 short pairs and reported the 640 ms uncovered tail. The revised run overlapped simulated capture. The results are sensitive to machine load. Mac memory excludes FFmpeg and the webview because the process-tree sampler lacked access.",
@@ -514,9 +514,24 @@ def make_report():
     ]
     if (ROOT / "results/generated-stream.json").exists():
         d = read("generated-stream")
+        signals = d["occurrences"]
+        times = [event[3] for event in signals]
+        assert len(signals) == d["matched"] + d["false_alerts"]
+        assert all(0 <= start <= end <= decision for start, end, decision, _ in signals)
+        for i, q in enumerate((50, 95)):
+            assert abs(np.percentile(times, q) - d["alert_delay_ms"][i]) < 0.0011
+        actual = summary(
+            [
+                {
+                    "truth": [(i * 20000 + 3000, i * 20000 + 4000) for i in range(d["trials"])],
+                    "predictions": [s[:2] for s in signals],
+                }
+            ]
+        )
+        assert actual["tp"] == d["matched"] and actual["fp"] == d["false_alerts"]
         text += [
             "### Generated camera through the Linux window",
-            f"The [window test](results/generated-stream.json) ran for {d['seconds']:,} seconds on an isolated loopback-only CPU runner. A generated MediaStream replaces the hardware input and drives the real capture controls, canvas, AudioWorklet, local transport and evidence writer. It matched {d['matched']} of {d['trials']} scheduled pairs with {d['false_alerts']} false alerts and {d['dropped_ms']:,} ms of reported gaps. Median and p95 engine delay from the received flash timestamp were {d['alert_delay_ms'][0]:.1f} and {d['alert_delay_ms'][1]:.1f} ms. Peak sampled process-tree RSS was {mib(d['resources']['sampled_tree_rss'])} MiB. These are separate from device-driver latency and system permission prompts.",
+            f"The [window test](https://github.com/nazeeh111/Event-Lens/actions/runs/49807907454) and its [numeric log](results/generated-stream.json) cover {d['seconds']:,} seconds on an isolated loopback-only CPU runner. A generated MediaStream replaces the hardware input and drives the real capture controls, canvas, AudioWorklet, local transport and evidence writer. It matched {d['matched']} of {d['trials']} scheduled pairs with {d['false_alerts']} false alerts and {d['dropped_ms']:,} ms of reported gaps. One-to-one precision and recall were {fmt(actual['precision'])} and {fmt(actual['recall'])} with mean matched IoU {fmt(actual['matched_iou'])} against the scheduled tone and flash times. The decoder reopened {d['decoded']} of {d['retained']} retained clips. Median and p95 engine delay from the observed flash timestamp were {d['alert_delay_ms'][0]:.1f} and {d['alert_delay_ms'][1]:.1f} ms. Peak sampled process-tree RSS was {mib(d['resources']['sampled_tree_rss'])} MiB. These are separate from device-driver latency and system permission prompts.",
         ]
     text += [
         "## Reproduce",
