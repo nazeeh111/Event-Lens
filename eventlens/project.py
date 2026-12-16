@@ -409,19 +409,10 @@ class Project:
             matcher = Matcher(rule, ident)
             start_count = count
             start_hits = len(matches)
-            for t, group in groupby(self.facts(ident, lanes), key=lambda f: f.start):
-                if t >= report["through_ms"]:
-                    break
-                fs = list(group)
-                if any(a <= t < b for a, b in report["gaps"]):
-                    matcher.reset()
-                    continue
-                now = max(matcher.clock, max(f.ready for f in fs))
-                if slow:
-                    now = max(now, min(row["duration"], (t // 4000 + 1) * 4000))
-                if not row["complete"] and now > report["through_ms"]:
-                    break
-                for event in matcher.feed(fs, now):
+
+            def append_events(events):
+                nonlocal count
+                for event in events:
                     count += 1
                     if len(matches) < limit:
                         hit = event.public()
@@ -434,6 +425,40 @@ class Project:
                             ),
                         )
                         matches.append(hit)
+
+            for t, group in groupby(self.facts(ident, lanes), key=lambda f: f.start):
+                if t >= report["through_ms"]:
+                    break
+                fs = list(group)
+                if any(a <= t < b for a, b in report["gaps"]):
+                    if matcher.tentative:
+                        append_events(matcher.settle(t - 1, max(matcher.clock, t)))
+                    matcher.reset()
+                    continue
+                # A four-second environmental label cannot delay a precise
+                # signal-only filter just because both share the sound lane.
+                if not slow:
+                    fs = [f for f in fs if f.latest_onset == f.start]
+                    if not fs:
+                        continue
+                now = max(matcher.clock, max(f.ready for f in fs))
+                if slow:
+                    now = max(now, min(row["duration"], (t // 4000 + 1) * 4000))
+                if not row["complete"] and now > report["through_ms"]:
+                    break
+                if matcher.tentative:
+                    # All groups before t have been inspected. No later
+                    # image is needed to establish the earlier window.
+                    limit_onset = matcher.tentative.evidence[-1].latest_onset
+                    append_events(
+                        matcher.settle(min(t - 1, limit_onset), max(matcher.clock, limit_onset))
+                    )
+                append_events(matcher.feed(fs, now))
+            if matcher.tentative:
+                last = matcher.tentative.evidence[-1].latest_onset
+                append_events(
+                    matcher.settle(min(report["through_ms"] - 1, last), max(matcher.clock, last))
+                )
             if state(row) not in ("ready", "paused"):
                 del matches[start_hits:]
                 count = start_count

@@ -172,6 +172,10 @@ class Term:
             return None
         # Phrase matching is case and punctuation insensitive, but respects whole tokens.
         needle = canonical(self.text)
+        # Specialized signal terms cannot be supplied by an audio model
+        # class whose name merely contains the same word.
+        if self.lane == "sound" and needle in ("tone", "clap") and fact.text != needle:
+            return None
         if not needle or (" " + needle + " ") not in (" " + canonical(fact.text) + " "):
             return None
         return fact.score
@@ -243,17 +247,49 @@ class Rule:
 
 
 def parse_description(value):
-    """Small explicit grammar. The editor displays the expansion before monitoring."""
+    """Parse connectors outside quoted speech or OCR phrases."""
+    if not isinstance(value, str) or len(value) > 500:
+        raise ValueError("Enter a description up to 500 characters")
     title = value.strip()
-    parts = re.split(r"\s+(?:without|except|excluding)\s+", title, flags=re.I)
-    head = parts.pop(0)
-    m = re.search(r"\s+within\s+([\d.]+)\s*(?:s|sec|seconds?)\s*$", head, re.I)
-    limit = round(float(m.group(1)) * 1000) if m else 2000
-    head = head[: m.start()] if m else head
+    quoted = []
+    # Delimiters use non-whitespace private-use characters, so splitting
+    # connectors never consumes a neighboring quoted phrase.
+    if "\ue000" in title or "\ue001" in title:
+        raise ValueError("Unsupported character in rule")
+
+    def token(match):
+        quoted.append(match.group(0))
+        return f"\ue000{len(quoted) - 1}\ue001"
+
+    def term(fragment):
+        fragment = re.sub(r"\ue000([0-9]+)\ue001", lambda m: quoted[int(m[1])], fragment)
+        return describe(fragment.strip(" ,"))
+
+    masked = re.sub(r'"[^"]*"', token, title)
+    if '"' in masked:
+        raise ValueError("Close the quoted phrase")
+    limit = 2000
+    lower = 1
+    timing = re.compile(r"\s+within\s+([0-9]+(?:\.[0-9]+)?)\s*(ms|s|sec|seconds?)\b", re.I)
+    moments = list(timing.finditer(masked))
+    if len(moments) > 1:
+        raise ValueError("Use one first-to-last time limit")
+    if moments:
+        m = moments[0]
+        limit = round(float(m[1]) * (1 if m[2].lower() == "ms" else 1000))
+        masked = masked[: m.start()] + masked[m.end() :]
+    forbidden = re.split(r"\s+(?:without|except|excluding)\s+", masked, flags=re.I)
+    head = forbidden.pop(0)
     order = re.split(r"\s+(?:then|followed by|before|→)\s+", head, flags=re.I)
     if len(order) == 1:
         order = list(reversed(re.split(r"\s+after\s+", head, flags=re.I)))
-    return Rule(title, tuple(map(describe, order)), within_ms=limit, exclude=tuple(map(describe, parts)))
+    return Rule(
+        title,
+        tuple(map(term, order)),
+        min_ms=lower,
+        within_ms=limit,
+        exclude=tuple(map(term, forbidden)),
+    )
 
 
 @dataclass(frozen=True)
@@ -296,6 +332,18 @@ class Matcher:
         self.blocked_until = -1
         self.last = -1
         self.consumed = -1
+        self.tentative = None
+
+    def settle(self, through, now):
+        """A window-valued last step needs absence through its latest onset."""
+        if through > now or now < self.clock:
+            raise ValueError("Unobserved exclusion boundary")
+        self.clock = now
+        if self.tentative is None or self.tentative.evidence[-1].latest_onset > through:
+            return []
+        hit = self.tentative
+        self.tentative = None
+        return [Occurrence(hit.id, hit.start, hit.end, now, hit.evidence, hit.scores)]
 
     def feed(self, facts, now):
         if now < self.clock or any(f.ready > now for f in facts):
@@ -307,9 +355,10 @@ class Matcher:
         if any(f.start != t for f in facts) or t < self.last:
             raise ValueError("Group observations by ascending onset")
         self.last = t
+        result = self.settle(t - 1, now)
         if any(f.lane == "gap" for f in facts):
             self.reset()
-            return []
+            return result
         rule = self.rule
         for q in self.partial:
             while q and q[0][0][0].start < t - rule.within_ms:
@@ -319,12 +368,12 @@ class Matcher:
                 if exc.match(f) is not None:
                     self.blocked_until = max(self.blocked_until, f.end)
         if t <= self.blocked_until:
+            self.tentative = None
             for q in self.partial:
                 q.clear()
-            return []
+            return result
 
         # Visit the last step first. A single observation cannot satisfy two slots.
-        result = []
         for i in reversed(range(len(rule.steps))):
             term = rule.steps[i]
             choices = [(s, f) for f in facts if (s := term.match(f)) is not None]
@@ -332,7 +381,12 @@ class Matcher:
                 continue
             score, f = max(choices, key=lambda x: x[0])
             # Contiguous observations of a state constitute one rising edge.
-            if f.lane in ("frame", "scene", "object", "action", "text") or (
+            if f.lane == "sound" and f.latest_onset > f.start:
+                until = self.active.get(i, -1)
+                self.active[i] = f.end
+                if t <= until:
+                    continue
+            elif f.lane in ("frame", "scene", "object", "action", "text") or (
                 f.lane == "visual" and f.text not in ("flash", "cut")
             ):
                 until = self.active.get(i, -1)
@@ -358,17 +412,17 @@ class Matcher:
                 self.partial[i].extend(p for p in paths if p[0][0].start not in existing)
                 continue
             fs, scores = paths[-1]
-            if rule.exclude and f.latest_onset > f.start:
-                # There is no precise final onset at which to certify a
-                # cross-channel negative. Do not assert absence.
-                continue
             if t <= self.consumed:
                 continue
             digest = hashlib.sha256(f"{self.source}/{self.key}/{fs[0].start}/{t}".encode()).hexdigest()[
                 :24
             ]
-            result.append(Occurrence(digest, fs[0].start, max(x.end for x in fs), now, fs, scores))
-            self.consumed = t + rule.cooldown_ms
+            hit = Occurrence(digest, fs[0].start, max(x.end for x in fs), now, fs, scores)
+            if rule.exclude and f.latest_onset > f.start:
+                self.tentative = hit
+            else:
+                result.append(hit)
+            self.consumed = f.latest_onset + rule.cooldown_ms
             for q in self.partial:
                 q.clear()
             break
@@ -394,4 +448,5 @@ class Timeline:
         results = []
         for t in sorted(x for x in self.pending if x <= through):
             results.extend(self.matcher.feed(self.pending.pop(t), now))
+        results.extend(self.matcher.settle(through, now))
         return results
