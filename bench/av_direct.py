@@ -80,7 +80,6 @@ class Direct:
             revision=REVISION,
             device_map={"": "cpu"},
             dtype=torch.bfloat16,
-            attn_implementation="sdpa",
             use_safetensors=True,
         ).eval()
 
