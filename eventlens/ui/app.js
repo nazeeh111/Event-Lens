@@ -131,11 +131,20 @@ function edit(part,group,idx) {
   const type=el('select')
   type.setAttribute('aria-label','Channel '+number)
   for(const [key,label] of Object.entries(lanes)){
-    if(key==='frame' && !part.positive?.length)continue
-    type.append(option(key,label))
+    type.append(option(key,key==='frame'&&!part.positive?.length?'Use current frame':label))
   }
   type.value=part.lane
-  type.onchange=()=>{
+  type.onchange=async()=>{
+    if(type.value==='frame'&&part.lane!=='frame'){
+      type.value=part.lane
+      if(!current)return toast('First choose a video frame, or use Frame or clip.',true)
+      const start=displayedMs($player)
+      const sample=await api('example',{source:current.source,start,end:start})
+      if(rule[group][idx]!==part)return
+      rule[group][idx]=sample.steps[0]
+      drawRule()
+      return
+    }
     part.lane=type.value
     part.text=''
     delete part.positive;delete part.negative;delete part.threshold
@@ -150,6 +159,8 @@ function edit(part,group,idx) {
     threshold.oninput=()=>{part.threshold=Number(threshold.value);invalidate()}
     label.append(el('div','hint','Minimum similarity'),threshold)
     root.append(label)
+    if(part.positive.length>1)root.append(button('Undo last positive',()=>{part.positive.pop();drawRule()},'quiet'))
+    if(part.negative?.length)root.append(button('Undo last negative',()=>{part.negative.pop();drawRule()},'quiet'))
   }else{
     const input=el('input')
     input.value=part.text||''
@@ -207,6 +218,7 @@ function navigate(next) {
     for(const v of document.querySelectorAll('video'))v.pause()
   }
   view=next
+  $('globalStop').hidden=next==='live'||$('stop').hidden
   for(const b of document.querySelectorAll('[data-view]')){
     const yes=b.dataset.view===next
     $(b.dataset.view).hidden=!yes
@@ -264,7 +276,7 @@ function drawSide(){
     if(valid.some(s=>s.id===old))input.value=old
     else if(id==='right'&&valid.length>1)input.selectedIndex=1
   }
-  $('processor').textContent=info.models.length?'On this device · '+info.models.length+' models':'On this device · Signals'
+  $('processor').textContent=info.models.length?info.models.length+' models · CPU':'Signals · CPU'
   $('welcome').hidden=all.length>0
   $('tabs').hidden=all.length===0
 }
@@ -452,6 +464,20 @@ async function select(hit,play=false) {
   const duration=info.sources.find(s=>s.id===hit.source)?.duration||hit.play_to||1
   const track=$('track')
   track.replaceChildren()
+  track.setAttribute('aria-valuemax',duration)
+  function updatePosition(ms){
+    track.setAttribute('aria-valuenow',Math.max(0,Math.min(duration,Math.round(ms))))
+    track.setAttribute('aria-valuetext',clock(ms)+' of '+clock(duration))
+  }
+  updatePosition(hit.play_from)
+  track.onkeydown=e=>{
+    const step=e.shiftKey?10000:1000,now=displayedMs($player)
+    const next={Home:0,End:duration-1,ArrowLeft:now-step,ArrowRight:now+step,ArrowDown:now-step,ArrowUp:now+step}
+    if(Object.hasOwn(next,e.key)){
+      e.preventDefault()
+      jump(Math.max(0,Math.min(duration-1,next[e.key])))
+    }
+  }
   function mark(time,cls,width){
     const x=el('span',cls);x.style.left=Math.min(99.95,time/duration*100)+'%'
     if(width)x.style.width=width/duration*100+'%'
@@ -470,11 +496,13 @@ async function select(hit,play=false) {
   track.onclick=e=>jump(duration*(e.clientX-track.getBoundingClientRect().left)/track.clientWidth)
   $player.ontimeupdate=()=>{
     const ms=displayedMs($player)
+    updatePosition(ms)
     $('clock').textContent=clock(ms)
     needle.style.left=Math.min(99.95,ms/duration*100)+'%'
     if(!$player.seeking&&!$player.paused&&ms>=playEnd){$player.pause();playEnd=Infinity}
   }
   $('clock').textContent=clock(hit.play_from)
+  if(play)$('review').scrollIntoView({block:'nearest'})
 }
 $('playRange').onclick=()=>jump(current.play_from,true)
 async function ask(){
@@ -564,8 +592,18 @@ async function learn(kind){
   const end=kind==='clip'?current.play_to:start
   const r=await api('example',{source:current.source,start,end})
   if(kind==='positive'||kind==='negative'){
-    const step=rule.steps.find(s=>s.lane==='frame')
-    if(!step) return toast('Use a frame as the first example, then refine it.',true)
+    const choices=[]
+    for(const key of ['steps','exclude'])rule[key].forEach((s,i)=>{
+      if(s.lane==='frame')choices.push({s,label:(key==='steps'?'Step ':'Exclusion ')+(i+1)})
+    })
+    if(!choices.length)return toast('Choose Use current frame first, or set a cue to that channel.',true)
+    let step=choices[0].s
+    if(choices.length>1){
+      const idx=await dialog('Refine a frame cue','Choose the example to update.',null,null,
+        choices.map((item,i)=>[String(i),item.label]))
+      if(idx==null)return
+      step=choices[idx].s
+    }
     step[kind]=[...(step[kind]||[]),r.steps[0].positive[0]]
     drawRule()
   } else drawRule(r)
@@ -580,7 +618,12 @@ function settings(){
   for(const s of info.sources) {
     const root=el('div','file')
     root.append(row(s.name,coverageText(s)))
-    if(s.coverage.status==='paused')root.append(button('Resume',()=>startJob('resume',{source:s.id})))
+    const linked=['ready','paused'].includes(s.coverage.status)
+    if(s.rebuild)root.append(el('span','time','New index · '+clock(s.rebuild.checkpoint)))
+    if(linked&&(s.rebuild||s.coverage.status==='paused'))
+      root.append(button(s.rebuild?'Resume rebuild':'Resume',()=>startJob('resume',{source:s.id})))
+    if(linked&&!s.rebuild&&info.models.some(m=>!s.coverage.profile.split('+').includes(m)))
+      root.append(button('Index added channels',()=>startJob('upgrade',{source:s.id})))
     const relink=button('Relink',async()=>{
       const [path]=await choose('relink')
       if(path){await api('relink',{source:s.id,path});await refresh();toast('Identical file linked')}
@@ -639,6 +682,8 @@ $('align').onclick=async()=>{
 function liveMode(active) {
   $('live-config').hidden=active
   $('stop').hidden=!active
+  $('globalStop').hidden=!active||view==='live'
+  if(active)$('globalStop').textContent=plan?.mode==='replay'?'Stop replay':plan?.mode==='screen'?'Stop screen capture':'Stop camera'
   for(const form of $('editor').querySelectorAll('input,select,button'))form.disabled=active
   if(!active)invalidate()
 }
@@ -737,6 +782,7 @@ $('go').onclick=async()=>{
     $('stop').disabled=false
   }
 }
+$('globalStop').onclick=()=>$('stop').click()
 $('stop').onclick=async()=>{
   if(openingCapture){
     openingCapture.abort()

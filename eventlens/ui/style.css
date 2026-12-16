@@ -13,6 +13,8 @@ button:active{background:var(--chosen)}
 button:disabled{opacity:.5;cursor:default}
 button svg,form>svg,.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 input,select{width:100%;display:block}
+select{appearance:none;padding-right:30px;text-overflow:ellipsis;background:linear-gradient(45deg,transparent 50%,var(--key) 50%) right 16px center / 5px 5px no-repeat,linear-gradient(135deg,var(--key) 50%,transparent 50%) right 11px center / 5px 5px no-repeat,#fff}
+#globalStop{margin-top:10px;min-height:38px}
 input[type=checkbox]{width:auto;min-height:16px;margin:0 8px 0 0;display:inline-block;vertical-align:middle;accent-color:var(--key)}
 input[type=range],progress{padding:0;accent-color:var(--key);width:100%}
 input::placeholder{color:#788880}
@@ -94,6 +96,7 @@ label input,label select{margin-top:4px;font-size:14px;font-weight:400;color:var
 .player{border:1px solid var(--edge);border-radius:12px;background:white;overflow:hidden}
 video{display:block;background:#142822;width:100%;aspect-ratio:16/9;max-height:45vh;object-fit:contain}
 #track{position:relative;height:32px;background:#233f37;cursor:pointer;border-top:1px solid #345248}
+#track:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
 #track:before{content:"";position:absolute;top:13px;left:0;width:100%;height:6px;background:repeating-linear-gradient(90deg,#62766d 0 1px,transparent 1px 2.5%)}
 #track span{display:block;position:absolute;top:3px;bottom:3px;width:2px;background:var(--amber);pointer-events:none}
 #track span.sound{background:#91dfc0}
@@ -144,8 +147,21 @@ dialog .end{margin-top:20px}
  .workspace{grid-template-columns:minmax(0,1fr) 266px}
  #editor{padding-inline:16px}
  .player-info{gap:4px}
- .player-info .time{order:3;width:100%}
+ .player-info .time{order:3}
  .hit{gap:8px;flex-wrap:wrap}
+}
+@media(max-height:740px){
+ header{min-height:62px;padding-block:12px}
+ #content{padding-top:18px}
+ #editor{padding-top:15px;height:calc(100vh - 62px)}
+ #editor>.row{margin-bottom:10px}
+ .step{margin:8px 0}
+ .step input,.step select{margin-top:6px}
+ .timing{margin-top:8px}
+ .timing label{margin-block:6px}
+ .line{margin-top:10px}
+ #answer{margin-block:12px}
+ .brand{padding-bottom:18px}
 }
 @media(max-width:990px){
  body{grid-template-columns:176px minmax(0,1fr)}

@@ -31,6 +31,15 @@ CREATE TABLE IF NOT EXISTS frontiers(
     source TEXT PRIMARY KEY REFERENCES sources(id) ON DELETE CASCADE,
     audio INTEGER,video INTEGER,settled INTEGER
 );
+CREATE TABLE IF NOT EXISTS rebuilds(
+    source TEXT PRIMARY KEY REFERENCES sources(id) ON DELETE CASCADE,
+    profile TEXT, checkpoint INTEGER DEFAULT -1, frames INTEGER DEFAULT 0, samples INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS rebuild_facts(
+    source TEXT REFERENCES rebuilds(source) ON DELETE CASCADE,
+    lane TEXT, text TEXT, start INTEGER, end INTEGER, ready INTEGER, score REAL, vector TEXT
+);
+CREATE INDEX IF NOT EXISTS rebuild_source ON rebuild_facts(source);
 PRAGMA user_version=1;
 """
 
@@ -188,6 +197,9 @@ class Project:
         with self.connect() as db:
             result = []
             for row in db.execute("SELECT * FROM sources ORDER BY rowid"):
+                staged = db.execute(
+                    "SELECT profile,checkpoint FROM rebuilds WHERE source=?", (row["id"],)
+                ).fetchone()
                 gaps = db.execute(
                     "SELECT start,end FROM facts WHERE source=? AND lane='gap'", (row["id"],)
                 )
@@ -196,6 +208,7 @@ class Project:
                         id=row["id"],
                         name=row["name"],
                         duration=row["duration"],
+                        rebuild=dict(staged) if staged else None,
                         coverage=coverage(row, gaps, state(row, deep)),
                     )
                 )
@@ -248,12 +261,17 @@ class Project:
         if not info["duration"]:
             raise ValueError("Empty video")
         before = verified_stamp(path, sid, before)
+        staged = None
         with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
             old = db.execute("SELECT * FROM sources WHERE id=?", (sid,)).fetchone()
             if old and old["profile"] != profile:
-                # A profile switch replaces derived data for this source only.
-                db.execute("DELETE FROM sources WHERE id=?", (sid,))
-                old = None
+                # The working index remains searchable during an upgrade.
+                db.execute("DELETE FROM rebuilds WHERE source=? AND profile<>?", (sid, profile))
+                db.execute("INSERT OR IGNORE INTO rebuilds(source,profile) VALUES (?,?)", (sid, profile))
+                staged = db.execute(
+                    "SELECT profile,checkpoint,frames,samples FROM rebuilds WHERE source=?", (sid,)
+                ).fetchone()
             if old:
                 db.execute(
                     "UPDATE sources SET path=?,name=?,size=?,modified=?,changed=? WHERE id=?",
@@ -274,7 +292,21 @@ class Project:
                         profile,
                     ),
                 )
-        return self.row(sid)
+        current = self.row(sid)
+        if staged:
+            current.update(dict(staged), rebuilding=True, complete=0)
+        return current
+
+    def resume_profile(self, sid):
+        with self.connect() as db:
+            row = db.execute(
+                """SELECT coalesce(r.profile,s.profile) FROM sources s
+                   LEFT JOIN rebuilds r ON r.source=s.id WHERE s.id=?""",
+                (sid,),
+            ).fetchone()
+        if not row:
+            raise ValueError("Unknown source")
+        return row[0].split("+")[1:]
 
     def index(self, path, *, models=None, progress=None, cancel=None, chunk_ms=15000):
         number(chunk_ms, 200, 600000, "chunk_ms")
@@ -301,31 +333,63 @@ class Project:
             nonlocal last_commit
             require_current(row)
             with self.connect() as db:
-                updated = db.execute(
-                    """UPDATE sources SET checkpoint=?,complete=?,frames=?,samples=?
-                          WHERE id=? AND checkpoint=? AND profile=?""",
-                    (through, int(done), frames, samples, sid, last_commit, row["profile"]),
-                ).rowcount
+                replacing = row.get("rebuilding", False)
+                if replacing:
+                    updated = db.execute(
+                        """UPDATE rebuilds SET checkpoint=?,frames=?,samples=?
+                              WHERE source=? AND checkpoint=? AND profile=?""",
+                        (through, frames, samples, sid, last_commit, row["profile"]),
+                    ).rowcount
+                else:
+                    updated = db.execute(
+                        """UPDATE sources SET checkpoint=?,complete=?,frames=?,samples=?
+                              WHERE id=? AND checkpoint=? AND profile=?""",
+                        (through, int(done), frames, samples, sid, last_commit, row["profile"]),
+                    ).rowcount
                 if updated != 1:
                     raise ValueError("Another job changed this index")
                 db.executemany(
-                    "INSERT INTO facts VALUES(?,?,?,?,?,?,?,?)",
+                    "INSERT INTO rebuild_facts VALUES(?,?,?,?,?,?,?,?)"
+                    if replacing
+                    else "INSERT INTO facts VALUES(?,?,?,?,?,?,?,?)",
                     ((sid, f.lane, f.text, f.start, f.end, f.ready, f.score, f.vector) for f in pending),
                 )
-                db.execute(
-                    "INSERT OR REPLACE INTO frontiers VALUES(?,?,?,?)",
-                    (
-                        sid,
-                        end_by_kind.get("audio", 0),
-                        end_by_kind.get("video", -1),
-                        engine.models.watermark() + 1 if engine.models else through,
-                    ),
-                )
+                if replacing and done:
+                    # Replace observations, metadata and channel frontiers in
+                    # one transaction. A failure rolls the entire swap back.
+                    db.execute("DELETE FROM facts WHERE source=?", (sid,))
+                    db.execute(
+                        "INSERT INTO facts SELECT * FROM rebuild_facts WHERE source=? ORDER BY rowid",
+                        (sid,),
+                    )
+                    db.execute(
+                        """UPDATE sources SET profile=?,checkpoint=?,frames=?,samples=?,complete=1
+                            WHERE id=?""",
+                        (row["profile"], through, frames, samples, sid),
+                    )
+                    db.execute("DELETE FROM rebuilds WHERE source=?", (sid,))
+                if not replacing or done:
+                    db.execute(
+                        "INSERT OR REPLACE INTO frontiers VALUES(?,?,?,?)",
+                        (
+                            sid,
+                            end_by_kind.get("audio", 0),
+                            end_by_kind.get("video", -1),
+                            min(through, engine.models.watermark() + 1) if engine.models else through,
+                        ),
+                    )
             pending.clear()
             last_commit = through
             if progress:
                 progress(
-                    dict(id=sid, through=through, duration=row["duration"], complete=done, frames=frames)
+                    dict(
+                        id=sid,
+                        through=through,
+                        duration=row["duration"],
+                        complete=done,
+                        frames=frames,
+                        rebuilding=row.get("rebuilding", False),
+                    )
                 )
 
         with contextlib.closing(media.packets(path, rewind, row)) as stream:
@@ -547,10 +611,16 @@ class Project:
             with self.connect() as db:
                 db.execute("BEGIN")
                 for row in db.execute("SELECT * FROM sources ORDER BY id"):
-                    put(
-                        "source",
-                        {k: row[k] for k in row.keys() if k not in ("path", "modified", "changed")},
-                    )
+                    meta = {k: row[k] for k in row.keys() if k not in ("path", "modified", "changed")}
+                    if not row["complete"]:
+                        point = db.execute(
+                            "SELECT audio,video,settled FROM frontiers WHERE source=?", (row["id"],)
+                        ).fetchone()
+                        if point:
+                            meta["frontier"] = {
+                                k: min(point[k], row["checkpoint"]) for k in point.keys()
+                            }
+                    put("source", meta)
                     for f in db.execute(
                         "SELECT lane,text,start,end,ready,score,vector FROM facts WHERE source=? ORDER BY rowid",
                         (row["id"],),
@@ -620,6 +690,18 @@ class Project:
                             obj["samples"],
                         ),
                     )
+                    if "frontier" in obj:
+                        f = obj["frontier"]
+                        if (
+                            obj["complete"]
+                            or not isinstance(f, dict)
+                            or set(f) != {"audio", "video", "settled"}
+                        ):
+                            raise ValueError("Invalid transfer frontier")
+                        point = [
+                            number(f[k], -1, obj["checkpoint"], k) for k in ("audio", "video", "settled")
+                        ]
+                        db.execute("INSERT INTO frontiers VALUES(?,?,?,?)", (sid, *point))
                 elif kind == "rule":
                     r = Rule.parse(obj)
                     db.execute("INSERT INTO rules VALUES(?,?)", (r.name, json.dumps(r.json())))

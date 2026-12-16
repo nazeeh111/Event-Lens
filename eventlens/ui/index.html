@@ -33,6 +33,7 @@
     <button data-view="live"><svg><use href="#i-live"/></svg>Live alerts</button>
     <button data-view="compare"><svg><use href="#i-compare"/></svg>Compare runs</button>
   </nav>
+  <button id="globalStop" class="danger" hidden>Stop capture</button>
   <div class="line"></div>
   <div class="side-title">Videos <span id="source-count"></span><button id="add" title="Add videos" aria-label="Add videos" class="square"><svg><use href="#i-plus"/></svg></button></div>
   <div id="sources"></div>
@@ -78,7 +79,7 @@
         <section id="review" hidden>
           <div class="player">
             <video id="player" preload="metadata" controls playsinline></video>
-            <div id="track"></div>
+            <div id="track" role="slider" tabindex="0" aria-label="Video timeline" aria-valuemin="0" aria-valuenow="0"></div>
             <div class="player-info">
               <b id="playerName"></b>
               <span id="clock" class="time"></span>

@@ -234,8 +234,12 @@ class Service:
         if op == "resume":
             row = db.row(obj["source"])
             return self.control(
-                "index", dict(path=str(require_current(row)), models=row["profile"].split("+")[1:])
+                "index", dict(path=str(require_current(row)), models=db.resume_profile(row["id"]))
             )
+        if op == "upgrade":
+            row = db.row(obj["source"])
+            channels = set(row["profile"].split("+")[1:]).union(self.models)
+            return self.control("index", dict(path=str(require_current(row)), models=sorted(channels)))
         if op == "setup":
 
             def setup(progress):
@@ -424,3 +428,8 @@ class Service:
         self.control("stop", {})
         if self.thread:
             self.thread.join(10)
+        # These are temporary download tickets for the browser. A path
+        # explicitly selected by the user is never inserted into downloads.
+        for path in self.downloads.values():
+            path.unlink(missing_ok=True)
+        self.downloads.clear()

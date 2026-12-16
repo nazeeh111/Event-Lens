@@ -32,6 +32,17 @@ def test_bridge(tmp_path):
     assert not json.loads(bridge.invoke("status", "{}"))["job"]["busy"]
 
 
+def test_transient_downloads_are_removed_and_named_outputs_stay(tmp_path):
+    service = Service(tmp_path / "store")
+    keep = tmp_path / "saved.eventlens"
+    service.control("transfer", {"path": str(keep)})
+    download = service.control("transfer", {})
+    scratch = service.video("download", download["download"])
+    assert keep.read_bytes() == scratch.read_bytes()
+    service.shutdown()
+    assert not scratch.exists() and keep.exists()
+
+
 def test_requests(tmp_path):
     server = SimpleNamespace(
         app=Service(tmp_path), address="127.0.0.1:8463", origin="http://127.0.0.1:8463", token="demo"
