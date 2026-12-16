@@ -4,7 +4,7 @@ Rebuild these tables with `python -m bench.report` from the checked-in [numeric 
 
 ## What changed the result
 
-On 150 externally labeled description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28**, direct Qwen hit **45**, VidXP scene hit **50** and VidXP action hit **105**. The last system returned almost the entire recording on average. Check the [first result and duration](#how-much-footage-did-each-system-return) before interpreting those counts. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.
+On 150 externally labeled description queries, the original Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28**, direct Qwen hit **45**, VidXP scene hit **50** and VidXP action hit **105**. The last system returned almost the entire recording on average. Check the [first result and duration](#how-much-footage-did-each-system-return) before interpreting those counts. The desktop now opens a [centered review interval](#the-first-suggested-moment) for a visual suggestion. A suggestion is never a confirmed event.
 
 On the generated signal sequences, enforcing order removed **12 false positives**. Indexing preserved all the same intervals as a fresh decode. The gain from persistence was avoiding repeat analysis when changing the rule.
 
@@ -18,13 +18,13 @@ The query median includes empty returns. First-frame latency includes search plu
 
 ## Held-out description test
 
-All 150 queries from a [published Charades-STA test subset](https://huggingface.co/datasets/jwnt4/charades-sta-test/tree/64f4545c5c6d15e0983ca50d7af0ec3282b79e33) cover 138 recordings and 4,165.01 seconds of unique video. The systems never receive the target times. The subset was held out from application development. Training exposure for pretrained models is unknown. Only the annotated target video is searched for each query.
+All 150 queries from a [published Charades-STA test subset](https://huggingface.co/datasets/jwnt4/charades-sta-test/tree/64f4545c5c6d15e0983ca50d7af0ec3282b79e33) cover 138 recordings and 4,165.01 seconds of unique video. The systems never receive the target times. The subset was held out from application development. Training exposure for pretrained models is unknown. Only the annotated target video is searched for each query. The Event Lens results in this table use the initial scene peaks method. It remains available under **Show all peaks**.
 
 Eleven recordings have multiple queries. Rows 12 and 31 share a video and reference interval. The visual ranker and frame control returned identical lists on 147 of 150 queries. Only row 38 changed hit status. These observations are correlated. Transcript-only scores use one-second bins, so point citation quality is unavailable for that method.
 
 | Method | Hits / results | Precision | Recall | Hit IoU | IoU / ref | Top 1 IoU | Cited hits / results |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Event Lens · visual ranking | 27/610 | 0.044 | 0.180 | 0.677 | 0.122 | 0.174 | 26/610 |
+| Event Lens · original scene peaks | 27/610 | 0.044 | 0.180 | 0.677 | 0.122 | 0.174 | 26/610 |
 | CLIP · one frame/s | 28/610 | 0.046 | 0.187 | 0.671 | 0.125 | 0.174 | 27/610 |
 | Whisper · word overlap | 1/34 | 0.029 | 0.007 | 0.753 | 0.005 | 0.024 | — |
 | Frame + transcript | 28/607 | 0.046 | 0.187 | 0.660 | 0.123 | 0.175 | 27/607 |
@@ -35,7 +35,7 @@ Eleven recordings have multiple queries. Rows 12 and 31 share a video and refere
 
 | Method | Queries with results | Query p50 ms | First frame p50 ms | First frame p95 ms |
 | --- | --- | --- | --- | --- |
-| Event Lens · visual ranking | 150/150 | 5.8 | 89.2 | 287.1 |
+| Event Lens · original scene peaks | 150/150 | 5.8 | 89.2 | 287.1 |
 | CLIP · one frame/s | 150/150 | 5.7 | 90.7 | 290.0 |
 | Whisper · word overlap | 27/150 | 0.8 | 64.4 | 334.5 |
 | Frame + transcript | 150/150 | 5.8 | 90.4 | 298.3 |
@@ -50,7 +50,7 @@ We added this diagnostic after seeing the VidXP action results. Mean time shown 
 
 | System | Returned | Mean time shown | All hits | First hits | Random first | Top 1 IoU |
 | --- | --- | --- | --- | --- | --- | --- |
-| Event Lens · visual ranking | 610 | 27.8% | 27 | 21 | 10.1 | 0.174 |
+| Event Lens · original scene peaks | 610 | 27.8% | 27 | 21 | 10.1 | 0.174 |
 | CLIP · one frame/s | 610 | 27.8% | 28 | 21 | 10.3 | 0.174 |
 | Whisper · word overlap | 34 | 3.5% | 1 | 1 | 1.0 | 0.024 |
 | Frame + transcript | 607 | 28.5% | 28 | 21 | 10.3 | 0.175 |
@@ -86,6 +86,39 @@ The first comparison prompted a [separate CPU experiment](https://github.com/naz
 | [SigLIP2 INT8](results/paired-siglip2.json) | 12/533 | 0.023 | 0.094 | 0.130 | 0.671 | 0.021 | 111.5 | 262.2 | 804.5 |
 
 We kept CLIP. The tested quantized SigLIP2 variant missed the [selection criteria](../bench/PROTOCOL.md#follow-up-visual-encoder-test) on hits, precision and top-one overlap. This result applies to the tested export and preprocessing. VidXP uses a different implementation and pipeline.
+
+## The first suggested moment
+
+We tested whether the first visual suggestion can show a more useful part of a recording. We used 192 new recordings for selection and a further 192 to [check the selection unchanged](../bench/PROTOCOL.md#independent-confirmation). Each query has one external label on its own recording. All methods share indexed CLIP observations. Only the interval choice differs.
+
+| Set | Choice | Hits / results | Precision | Recall | Hit IoU | Top 1 IoU | Cited hits | Shown s |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Selection | First original peak | 21/192 | 0.109 | 0.109 | 0.694 | 0.152 | 20 | 672.4 |
+| Selection | Same duration from zero | 56/192 | 0.292 | 0.292 | 0.743 | 0.267 | — | 1,376.0 |
+| Selection | Highest mean | 55/192 | 0.286 | 0.286 | 0.671 | 0.281 | 50 | 1,376.0 |
+| Selection | Centered on strong frame | 60/192 | 0.312 | 0.312 | 0.691 | 0.285 | 57 | 1,376.0 |
+| Confirmation | First original peak | 22/192 | 0.115 | 0.115 | 0.675 | 0.167 | 22 | 586.1 |
+| Confirmation | Same duration from zero | 56/192 | 0.292 | 0.292 | 0.729 | 0.267 | — | 1,367.0 |
+| Confirmation | Highest mean | 57/192 | 0.297 | 0.297 | 0.684 | 0.305 | 51 | 1,367.0 |
+| Confirmation | Centered on strong frame | 62/192 | 0.323 | 0.323 | 0.696 | 0.302 | 58 | 1,367.0 |
+
+The centered window was the only method to pass all selection criteria, and it passed again on the confirmation set. The app offers it as the first review suggestion. It keeps the original clusters under **Show all peaks**. Neither method changes event counts or live rules.
+
+The centered first interval is longer than the original first result. It uses no more time than the original list combined and is capped at eight seconds. Much of the increase in hit count also occurs with a window of the same length always placed at zero. The paired counts below compare the two equal-duration methods, one query at a time.
+
+| Set | Both hit | Centered only | From zero only | Both miss |
+| --- | --- | --- | --- | --- |
+| Selection | 24 | 36 | 32 | 100 |
+| Confirmation | 27 | 35 | 29 | 101 |
+
+The small net increase over the start control is specific to these sets. Predictions often disagree on individual queries. These observations do not establish superiority on other footage.
+
+| Set · data | Media s | Index s | Rate | Query p50 ms | Frame p50 ms | Tree MiB | All original peaks s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Selection](results/review.json) | 5,871.0 | 330.1 | 17.78× | 6.5 | 81.6 | 452.4 | 1,644.3 |
+| [Confirmation](results/review-confirmation.json) | 5,603.4 | 322.3 | 17.38× | 6.5 | 84.8 | 445.8 | 1,585.0 |
+
+Time to query includes the text encoder, loading the stored observations, and computing all four interval choices together. Frame latency adds the decode of the centered interval's first frame. The procedures share the index and do not compare indexing speed.
 
 ## Two-action rules on held-out video
 
@@ -129,7 +162,7 @@ The [Moment-DETR example](https://github.com/jayleicn/moment_detr/tree/b7e553ac3
 
 | Method | Hits / results | Precision | Recall | Hit IoU | IoU / ref | Top 1 IoU | Cited hits / results |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Event Lens · visual ranking | 1/5 | 0.200 | 1.000 | 0.882 | 0.882 | 0.882 | 1/5 |
+| Event Lens · original scene peaks | 1/5 | 0.200 | 1.000 | 0.882 | 0.882 | 0.882 | 1/5 |
 | CLIP · one frame/s | 1/5 | 0.200 | 1.000 | 0.938 | 0.938 | 0.938 | 1/5 |
 | Whisper · word overlap | 0/5 | 0.000 | 0.000 | — | 0.000 | 0.067 | — |
 | Frame + transcript | 0/5 | 0.000 | 0.000 | — | 0.000 | 0.400 | 0/5 |
@@ -140,7 +173,7 @@ The [Moment-DETR example](https://github.com/jayleicn/moment_detr/tree/b7e553ac3
 
 | Method | Queries with results | Query p50 ms | First frame p50 ms | First frame p95 ms |
 | --- | --- | --- | --- | --- |
-| Event Lens · visual ranking | 1/1 | 12.8 | 56.1 | 56.1 |
+| Event Lens · original scene peaks | 1/1 | 12.8 | 56.1 | 56.1 |
 | CLIP · one frame/s | 1/1 | 9.9 | 35.2 | 35.2 |
 | Whisper · word overlap | 1/1 | 1.4 | 68.9 | 68.9 |
 | Frame + transcript | 1/1 | 8.1 | 34.6 | 34.6 |
@@ -197,6 +230,24 @@ Six generated sources test the same two timing limits at 0.77×, 1×, 1.17×, 1.
 The nominal boundary grid splits 14 generated pairs and 12 detected pairs. In a [second pass on the same bytes](results/transactions.json), a separate SQLite reader observed the two cues in distinct commits for **12 of 18 pairs**. Indexed retrieval, uncached analysis and replay returned identical interval endpoints. The unordered control pairs a tone with the closest eligible flash on either side. Generated evidence support requires both specific modalities, each onset within 100 ms and each observation ready by the alert decision.
 
 On macOS arm64, 119.84 seconds of unique video took 146.20 seconds to index. The 12 warm searches together took 1.706 seconds, excluding playback. Two full uncached queries per recording took 248.98 seconds. Median warm search through first-frame decode was 1,282.3 ms. Peak sampled application RSS was 47.4 MiB. These wall times include unrelated host load.
+
+### Native audio and video
+
+A separate [paired control](results/av.json) uses the two acceptance trials and four further speed changes. The native model receives the soundtrack and video together. Its processor samples 32 frames, which can omit a brief flash. The signal methods see the full decoded stream. The difference between these model families cannot be attributed to indexing.
+
+| Condition | Hits / results | Precision | Recall | Hit IoU | IoU / ref | Supported fraction |
+| --- | --- | --- | --- | --- | --- | --- |
+| Indexed rule | 19/19 | 1.000 | 1.000 | 0.984 | 0.984 | 1.000 |
+| Uncached rule | 19/19 | 1.000 | 1.000 | 0.984 | 0.984 | 1.000 |
+| Simulated stream | 19/19 | 1.000 | 1.000 | 0.984 | 0.984 | 1.000 |
+| Order removed | 19/31 | 0.613 | 1.000 | 0.984 | 0.984 | — |
+| Gemma 4 E2B · direct | 0/4 | 0.000 | 0.000 | — | 0.000 | — |
+
+The four direct intervals were all 0–10 ms, before the first tone. The four new speeds are 0.87×, 1.19×, 1.77× and 2.49×. Signal scores concern known generated cues and cannot be extended to arbitrary audio or scene understanding.
+
+The [interrupted attempt](results/av-interrupted.json) completed 8 of 12 calls in the 130-minute job. Its median query time was 928,125.1 ms. The full rerun started from scratch on another CPU runner. All eight shared input hashes agreed. Only 6 raw responses were identical despite greedy decoding. The table uses only the full run. Runner differences prevent a general latency claim.
+
+The direct model's median query took 50,185.1 ms. First-frame p50 among nonempty responses was 50,175.1 ms. Peak process-tree RSS was 7,901.7 MiB. Each prompt starts with a fresh decode.
 
 ## Desktop playback
 

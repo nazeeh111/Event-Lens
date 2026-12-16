@@ -1,4 +1,6 @@
+import json
 import math
+import re
 
 from bench.report import ROOT, inspection_footprint, make_report, read
 
@@ -35,3 +37,12 @@ def test_retrieval_footprint_merges_overlaps_and_includes_empty_queries():
         "0.7",
         "0.500",
     ]
+
+
+def test_provenance_points_at_the_job_in_each_record():
+    folder = ROOT / "results"
+    index = (folder / "README.md").read_text(encoding="utf8")
+    entries = re.findall(r"\]\(([-a-z0-9]+)\.json\) \| \[([0-9]+)\]", index)
+    assert len(entries) >= 20
+    for key, job in entries:
+        assert json.loads((folder / (key + ".json")).read_text(encoding="utf8"))["job_id"] == int(job)

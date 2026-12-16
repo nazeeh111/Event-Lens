@@ -1,0 +1,1664 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+  "platform": "Linux",
+  "prompt": "This video and soundtrack start together and last {duration:g} seconds. Locate each brief high-pitched tone followed by a bright full-screen flash within {limit:g} seconds. Ignore speech describing the event, flashes before tones, and flashes outside the limit. Return only a JSON list of [tone onset, flash onset] pairs in decimal seconds. If absent return [].",
+  "resources": {
+    "peak_process_rss": 8285552640,
+    "sampled_tree_rss": 8285552640,
+    "elapsed_s": 719.6664
+  },
+  "setup_s": 72.61955,
+  "native": {
+    "groups": 12,
+    "gold": 19,
+    "reported": 4,
+    "tp": 0,
+    "fp": 4,
+    "fn": 19,
+    "precision": 0,
+    "recall": 0,
+    "matched_iou": null,
+    "iou_per_reference": 0,
+    "mean_best_iou_at_1": 0,
+    "supported_fraction": null
+  },
+  "signal": {
+    "stored": {
+      "groups": 12,
+      "gold": 19,
+      "reported": 19,
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "matched_iou": 0.984043,
+      "iou_per_reference": 0.984043,
+      "mean_best_iou_at_1": 0.979681,
+      "supported_fraction": 1
+    },
+    "direct": {
+      "groups": 12,
+      "gold": 19,
+      "reported": 19,
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "matched_iou": 0.984043,
+      "iou_per_reference": 0.984043,
+      "mean_best_iou_at_1": 0.979681,
+      "supported_fraction": 1
+    },
+    "replay": {
+      "groups": 12,
+      "gold": 19,
+      "reported": 19,
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "matched_iou": 0.984043,
+      "iou_per_reference": 0.984043,
+      "mean_best_iou_at_1": 0.979681,
+      "supported_fraction": 1
+    },
+    "unordered": {
+      "groups": 12,
+      "gold": 19,
+      "reported": 31,
+      "tp": 19,
+      "fp": 12,
+      "fn": 0,
+      "precision": 0.612903,
+      "recall": 1,
+      "matched_iou": 0.984043,
+      "iou_per_reference": 0.984043,
+      "mean_best_iou_at_1": 0.979681,
+      "supported_fraction": null
+    },
+    "unique_source_s": 120.7,
+    "index_s": 2.92036,
+    "index_x": 41.33052,
+    "warm_search_s": 0.018058,
+    "raw_two_rules_s": 2.26869,
+    "across_chunks": 15,
+    "uncached_and_stored_equal": true,
+    "stream_and_stored_equal": true
+  },
+  "versions": {
+    "transformers": "5.20.2",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.5.5",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "rows": [
+    {
+      "signal": {
+        "seed": 1,
+        "speed": 1,
+        "shift": 0,
+        "fps": 20,
+        "chunk_ms": 2100,
+        "window_ms": 2000,
+        "duration_ms": 24050,
+        "source": "63a8d5c1f3fa502b836877f2730dc5531566a3150524863c3be8494f66a9ff99",
+        "truth": [
+          [
+            1550,
+            2550
+          ]
+        ],
+        "index_s": 0.939,
+        "indexed_search_s": 0.001584,
+        "warm_first_frame_s": 0.01932,
+        "raw_s": 0.20054,
+        "memory": {
+          "peak_process_rss": 68435968,
+          "sampled_tree_rss": 180080640,
+          "elapsed_s": 0.9392
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            1550,
+            2550
+          ]
+        ],
+        "stored_support": [
+          true
+        ],
+        "direct": [
+          [
+            1550,
+            2550
+          ]
+        ],
+        "direct_support": [
+          true
+        ],
+        "replay": [
+          [
+            1550,
+            2550
+          ]
+        ],
+        "replay_support": [
+          true
+        ],
+        "unordered": [
+          [
+            1550,
+            2550
+          ],
+          [
+            7550,
+            8550
+          ]
+        ],
+        "alert_delay_media_ms": [
+          50
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [
+          [
+            0,
+            10
+          ]
+        ],
+        "response": "[0.0, 0.01]",
+        "shapes": {
+          "input_ids": [
+            1,
+            3086
+          ],
+          "attention_mask": [
+            1,
+            3086
+          ],
+          "mm_token_type_ids": [
+            1,
+            3086
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            2405,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            2405
+          ]
+        },
+        "query_s": 50.34917,
+        "first_frame_s": 50.36608
+      }
+    },
+    {
+      "signal": {
+        "seed": 1,
+        "speed": 1,
+        "shift": 0,
+        "fps": 20,
+        "chunk_ms": 2100,
+        "window_ms": 5000,
+        "duration_ms": 24050,
+        "source": "63a8d5c1f3fa502b836877f2730dc5531566a3150524863c3be8494f66a9ff99",
+        "truth": [
+          [
+            1550,
+            2550
+          ],
+          [
+            16050,
+            20050
+          ]
+        ],
+        "index_s": 0.939,
+        "indexed_search_s": 0.001715,
+        "warm_first_frame_s": 0.01862,
+        "raw_s": 0.20238,
+        "memory": {
+          "peak_process_rss": 68435968,
+          "sampled_tree_rss": 180080640,
+          "elapsed_s": 0.9392
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            1550,
+            2550
+          ],
+          [
+            16050,
+            20050
+          ]
+        ],
+        "stored_support": [
+          true,
+          true
+        ],
+        "direct": [
+          [
+            1550,
+            2550
+          ],
+          [
+            16050,
+            20050
+          ]
+        ],
+        "direct_support": [
+          true,
+          true
+        ],
+        "replay": [
+          [
+            1550,
+            2550
+          ],
+          [
+            16050,
+            20050
+          ]
+        ],
+        "replay_support": [
+          true,
+          true
+        ],
+        "unordered": [
+          [
+            1550,
+            2550
+          ],
+          [
+            7550,
+            8550
+          ],
+          [
+            16050,
+            20050
+          ]
+        ],
+        "alert_delay_media_ms": [
+          50,
+          50
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          true,
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [
+          [
+            0,
+            10
+          ]
+        ],
+        "response": "[0.0, 0.01]",
+        "shapes": {
+          "input_ids": [
+            1,
+            3086
+          ],
+          "attention_mask": [
+            1,
+            3086
+          ],
+          "mm_token_type_ids": [
+            1,
+            3086
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            2405,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            2405
+          ]
+        },
+        "query_s": 49.45979,
+        "first_frame_s": 49.47677
+      }
+    },
+    {
+      "signal": {
+        "seed": 4,
+        "speed": 1,
+        "shift": 0,
+        "fps": 20,
+        "chunk_ms": 2100,
+        "window_ms": 2000,
+        "duration_ms": 24200,
+        "source": "ee95eb5a157d845dcba551bf0aeb3b982fa2a168177108442aa9b9f8d36663d9",
+        "truth": [
+          [
+            1700,
+            2700
+          ]
+        ],
+        "index_s": 0.23786,
+        "indexed_search_s": 0.00117,
+        "warm_first_frame_s": 0.01822,
+        "raw_s": 0.2031,
+        "memory": {
+          "peak_process_rss": 69046272,
+          "sampled_tree_rss": 180973568,
+          "elapsed_s": 0.238
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            1700,
+            2700
+          ]
+        ],
+        "stored_support": [
+          true
+        ],
+        "direct": [
+          [
+            1700,
+            2700
+          ]
+        ],
+        "direct_support": [
+          true
+        ],
+        "replay": [
+          [
+            1700,
+            2700
+          ]
+        ],
+        "replay_support": [
+          true
+        ],
+        "unordered": [
+          [
+            1700,
+            2700
+          ],
+          [
+            7700,
+            8700
+          ]
+        ],
+        "alert_delay_media_ms": [
+          50
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [
+          [
+            0,
+            10
+          ]
+        ],
+        "response": "[0.0, 0.01]",
+        "shapes": {
+          "input_ids": [
+            1,
+            3089
+          ],
+          "attention_mask": [
+            1,
+            3089
+          ],
+          "mm_token_type_ids": [
+            1,
+            3089
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            2419,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            2419
+          ]
+        },
+        "query_s": 49.96724,
+        "first_frame_s": 49.98421
+      }
+    },
+    {
+      "signal": {
+        "seed": 4,
+        "speed": 1,
+        "shift": 0,
+        "fps": 20,
+        "chunk_ms": 2100,
+        "window_ms": 5000,
+        "duration_ms": 24200,
+        "source": "ee95eb5a157d845dcba551bf0aeb3b982fa2a168177108442aa9b9f8d36663d9",
+        "truth": [
+          [
+            1700,
+            2700
+          ],
+          [
+            16200,
+            20200
+          ]
+        ],
+        "index_s": 0.23786,
+        "indexed_search_s": 0.001944,
+        "warm_first_frame_s": 0.02011,
+        "raw_s": 0.20925,
+        "memory": {
+          "peak_process_rss": 69046272,
+          "sampled_tree_rss": 180973568,
+          "elapsed_s": 0.238
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            1700,
+            2700
+          ],
+          [
+            16200,
+            20200
+          ]
+        ],
+        "stored_support": [
+          true,
+          true
+        ],
+        "direct": [
+          [
+            1700,
+            2700
+          ],
+          [
+            16200,
+            20200
+          ]
+        ],
+        "direct_support": [
+          true,
+          true
+        ],
+        "replay": [
+          [
+            1700,
+            2700
+          ],
+          [
+            16200,
+            20200
+          ]
+        ],
+        "replay_support": [
+          true,
+          true
+        ],
+        "unordered": [
+          [
+            1700,
+            2700
+          ],
+          [
+            7700,
+            8700
+          ],
+          [
+            16200,
+            20200
+          ]
+        ],
+        "alert_delay_media_ms": [
+          50,
+          50
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          true,
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [
+          [
+            0,
+            10
+          ]
+        ],
+        "response": "[0.0, 0.01]",
+        "shapes": {
+          "input_ids": [
+            1,
+            3089
+          ],
+          "attention_mask": [
+            1,
+            3089
+          ],
+          "mm_token_type_ids": [
+            1,
+            3089
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            2419,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            2419
+          ]
+        },
+        "query_s": 51.60485,
+        "first_frame_s": 51.62274
+      }
+    },
+    {
+      "signal": {
+        "seed": 37,
+        "speed": 0.87,
+        "shift": 133,
+        "fps": 24,
+        "chunk_ms": 2750,
+        "window_ms": 2000,
+        "duration_ms": 27850,
+        "source": "ab37919f6b997c2ec6d7fa5c62cf30ef7199f8fa31ddc8fd8349f6c6d81be6f6",
+        "truth": [
+          [
+            1992,
+            3141
+          ]
+        ],
+        "index_s": 0.28766,
+        "indexed_search_s": 0.001153,
+        "warm_first_frame_s": 0.01937,
+        "raw_s": 0.28887,
+        "memory": {
+          "peak_process_rss": 69279744,
+          "sampled_tree_rss": 181592064,
+          "elapsed_s": 0.2878
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            2000,
+            3167
+          ]
+        ],
+        "stored_support": [
+          true
+        ],
+        "direct": [
+          [
+            2000,
+            3167
+          ]
+        ],
+        "direct_support": [
+          true
+        ],
+        "replay": [
+          [
+            2000,
+            3167
+          ]
+        ],
+        "replay_support": [
+          true
+        ],
+        "unordered": [
+          [
+            2000,
+            3167
+          ],
+          [
+            8917,
+            10050
+          ]
+        ],
+        "alert_delay_media_ms": [
+          33
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [],
+        "response": "[0.00, 0.00]",
+        "shapes": {
+          "input_ids": [
+            1,
+            3182
+          ],
+          "attention_mask": [
+            1,
+            3182
+          ],
+          "mm_token_type_ids": [
+            1,
+            3182
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            2785,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            2785
+          ]
+        },
+        "query_s": 51.71542,
+        "first_frame_s": null
+      }
+    },
+    {
+      "signal": {
+        "seed": 37,
+        "speed": 0.87,
+        "shift": 133,
+        "fps": 24,
+        "chunk_ms": 2750,
+        "window_ms": 5000,
+        "duration_ms": 27850,
+        "source": "ab37919f6b997c2ec6d7fa5c62cf30ef7199f8fa31ddc8fd8349f6c6d81be6f6",
+        "truth": [
+          [
+            1992,
+            3141
+          ],
+          [
+            18659,
+            23256
+          ]
+        ],
+        "index_s": 0.28766,
+        "indexed_search_s": 0.001559,
+        "warm_first_frame_s": 0.01984,
+        "raw_s": 0.2175,
+        "memory": {
+          "peak_process_rss": 69279744,
+          "sampled_tree_rss": 181592064,
+          "elapsed_s": 0.2878
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            2000,
+            3167
+          ],
+          [
+            18650,
+            23292
+          ]
+        ],
+        "stored_support": [
+          true,
+          true
+        ],
+        "direct": [
+          [
+            2000,
+            3167
+          ],
+          [
+            18650,
+            23292
+          ]
+        ],
+        "direct_support": [
+          true,
+          true
+        ],
+        "replay": [
+          [
+            2000,
+            3167
+          ],
+          [
+            18650,
+            23292
+          ]
+        ],
+        "replay_support": [
+          true,
+          true
+        ],
+        "unordered": [
+          [
+            2000,
+            3167
+          ],
+          [
+            8917,
+            10050
+          ],
+          [
+            18650,
+            23292
+          ]
+        ],
+        "alert_delay_media_ms": [
+          33,
+          8
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          true,
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [],
+        "response": "[0.00, 0.00]",
+        "shapes": {
+          "input_ids": [
+            1,
+            3182
+          ],
+          "attention_mask": [
+            1,
+            3182
+          ],
+          "mm_token_type_ids": [
+            1,
+            3182
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            2785,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            2785
+          ]
+        },
+        "query_s": 51.89629,
+        "first_frame_s": null
+      }
+    },
+    {
+      "signal": {
+        "seed": 41,
+        "speed": 1.19,
+        "shift": 611,
+        "fps": 30,
+        "chunk_ms": 1100,
+        "window_ms": 2000,
+        "duration_ms": 20930,
+        "source": "dbe7f7bd8621e7ed9d053c900351a63275840ec628cd6a22fc325ccdde7ff8ea",
+        "truth": [
+          [
+            2026,
+            2866
+          ]
+        ],
+        "index_s": 0.76401,
+        "indexed_search_s": 0.0012,
+        "warm_first_frame_s": 0.02,
+        "raw_s": 0.23012,
+        "memory": {
+          "peak_process_rss": 73596928,
+          "sampled_tree_rss": 185712640,
+          "elapsed_s": 0.7642
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            2000,
+            2867
+          ]
+        ],
+        "stored_support": [
+          true
+        ],
+        "direct": [
+          [
+            2000,
+            2867
+          ]
+        ],
+        "direct_support": [
+          true
+        ],
+        "replay": [
+          [
+            2000,
+            2867
+          ]
+        ],
+        "replay_support": [
+          true
+        ],
+        "unordered": [
+          [
+            2000,
+            2867
+          ],
+          [
+            7100,
+            7900
+          ]
+        ],
+        "alert_delay_media_ms": [
+          33
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [],
+        "response": "[0.00, 0.00], [0.01, 0.01], [0.02, 0.02], [0.03, 0.03], [0.04, 0.04], [0.05, 0.05], [0.06, 0.06], [0.07, 0.07],",
+        "shapes": {
+          "input_ids": [
+            1,
+            3009
+          ],
+          "attention_mask": [
+            1,
+            3009
+          ],
+          "mm_token_type_ids": [
+            1,
+            3009
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            2093,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            2093
+          ]
+        },
+        "query_s": 80.70312,
+        "first_frame_s": null
+      }
+    },
+    {
+      "signal": {
+        "seed": 41,
+        "speed": 1.19,
+        "shift": 611,
+        "fps": 30,
+        "chunk_ms": 1100,
+        "window_ms": 5000,
+        "duration_ms": 20930,
+        "source": "dbe7f7bd8621e7ed9d053c900351a63275840ec628cd6a22fc325ccdde7ff8ea",
+        "truth": [
+          [
+            2026,
+            2866
+          ],
+          [
+            14211,
+            17572
+          ]
+        ],
+        "index_s": 0.76401,
+        "indexed_search_s": 0.001689,
+        "warm_first_frame_s": 0.02013,
+        "raw_s": 0.23016,
+        "memory": {
+          "peak_process_rss": 73596928,
+          "sampled_tree_rss": 185712640,
+          "elapsed_s": 0.7642
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            2000,
+            2867
+          ],
+          [
+            14200,
+            17600
+          ]
+        ],
+        "stored_support": [
+          true,
+          true
+        ],
+        "direct": [
+          [
+            2000,
+            2867
+          ],
+          [
+            14200,
+            17600
+          ]
+        ],
+        "direct_support": [
+          true,
+          true
+        ],
+        "replay": [
+          [
+            2000,
+            2867
+          ],
+          [
+            14200,
+            17600
+          ]
+        ],
+        "replay_support": [
+          true,
+          true
+        ],
+        "unordered": [
+          [
+            2000,
+            2867
+          ],
+          [
+            7100,
+            7900
+          ],
+          [
+            14200,
+            17600
+          ]
+        ],
+        "alert_delay_media_ms": [
+          33,
+          50
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          true,
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [],
+        "response": "[0.00, 0.00]",
+        "shapes": {
+          "input_ids": [
+            1,
+            3009
+          ],
+          "attention_mask": [
+            1,
+            3009
+          ],
+          "mm_token_type_ids": [
+            1,
+            3009
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            2093,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            2093
+          ]
+        },
+        "query_s": 50.02096,
+        "first_frame_s": null
+      }
+    },
+    {
+      "signal": {
+        "seed": 43,
+        "speed": 1.77,
+        "shift": 57,
+        "fps": 25,
+        "chunk_ms": 900,
+        "window_ms": 2000,
+        "duration_ms": 13620,
+        "source": "a105dba76a8cf4053018d5b310471149b152e9f3abe7ec992bf921b877838a2e",
+        "truth": [
+          [
+            908,
+            1473
+          ]
+        ],
+        "index_s": 0.51749,
+        "indexed_search_s": 0.0011,
+        "warm_first_frame_s": 0.01728,
+        "raw_s": 0.13858,
+        "memory": {
+          "peak_process_rss": 73605120,
+          "sampled_tree_rss": 184569856,
+          "elapsed_s": 0.5177
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            900,
+            1480
+          ]
+        ],
+        "stored_support": [
+          true
+        ],
+        "direct": [
+          [
+            900,
+            1480
+          ]
+        ],
+        "direct_support": [
+          true
+        ],
+        "replay": [
+          [
+            900,
+            1480
+          ]
+        ],
+        "replay_support": [
+          true
+        ],
+        "unordered": [
+          [
+            900,
+            1480
+          ],
+          [
+            4320,
+            4850
+          ]
+        ],
+        "alert_delay_media_ms": [
+          20
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          false
+        ]
+      },
+      "direct": {
+        "predictions": [],
+        "response": "[\n  [0.0, 0.0],\n  [0.0, 0.0],\n  [0.0, 0.0],\n  [0.0, 0.0],\n  [0.0, 0.0],\n  [0.0, 0.0],\n  [0.0, 0.0],\n  [0.0, 0.0",
+        "shapes": {
+          "input_ids": [
+            1,
+            2826
+          ],
+          "attention_mask": [
+            1,
+            2826
+          ],
+          "mm_token_type_ids": [
+            1,
+            2826
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            1362,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            1362
+          ]
+        },
+        "query_s": 78.91848,
+        "first_frame_s": null
+      }
+    },
+    {
+      "signal": {
+        "seed": 43,
+        "speed": 1.77,
+        "shift": 57,
+        "fps": 25,
+        "chunk_ms": 900,
+        "window_ms": 5000,
+        "duration_ms": 13620,
+        "source": "a105dba76a8cf4053018d5b310471149b152e9f3abe7ec992bf921b877838a2e",
+        "truth": [
+          [
+            908,
+            1473
+          ],
+          [
+            9100,
+            11360
+          ]
+        ],
+        "index_s": 0.51749,
+        "indexed_search_s": 0.002254,
+        "warm_first_frame_s": 0.01895,
+        "raw_s": 0.13273,
+        "memory": {
+          "peak_process_rss": 73605120,
+          "sampled_tree_rss": 184569856,
+          "elapsed_s": 0.5177
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            900,
+            1480
+          ],
+          [
+            9100,
+            11360
+          ]
+        ],
+        "stored_support": [
+          true,
+          true
+        ],
+        "direct": [
+          [
+            900,
+            1480
+          ],
+          [
+            9100,
+            11360
+          ]
+        ],
+        "direct_support": [
+          true,
+          true
+        ],
+        "replay": [
+          [
+            900,
+            1480
+          ],
+          [
+            9100,
+            11360
+          ]
+        ],
+        "replay_support": [
+          true,
+          true
+        ],
+        "unordered": [
+          [
+            900,
+            1480
+          ],
+          [
+            4320,
+            4850
+          ],
+          [
+            9100,
+            11360
+          ]
+        ],
+        "alert_delay_media_ms": [
+          20,
+          40
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          false,
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [],
+        "response": "[]",
+        "shapes": {
+          "input_ids": [
+            1,
+            2826
+          ],
+          "attention_mask": [
+            1,
+            2826
+          ],
+          "mm_token_type_ids": [
+            1,
+            2826
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            1362,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            1362
+          ]
+        },
+        "query_s": 44.66773,
+        "first_frame_s": null
+      }
+    },
+    {
+      "signal": {
+        "seed": 47,
+        "speed": 2.49,
+        "shift": 770,
+        "fps": 24,
+        "chunk_ms": 735,
+        "window_ms": 2000,
+        "duration_ms": 10050,
+        "source": "7763f56e3792cec12c3251b9106c58acea908be4cd94b048432bcf5a11a57eef",
+        "truth": [
+          [
+            1012,
+            1414
+          ],
+          [
+            6835,
+            8442
+          ]
+        ],
+        "index_s": 0.17434,
+        "indexed_search_s": 0.001149,
+        "warm_first_frame_s": 0.01699,
+        "raw_s": 0.11108,
+        "memory": {
+          "peak_process_rss": 0,
+          "sampled_tree_rss": null,
+          "elapsed_s": 0.1745
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            1000,
+            1417
+          ],
+          [
+            6850,
+            8458
+          ]
+        ],
+        "stored_support": [
+          true,
+          true
+        ],
+        "direct": [
+          [
+            1000,
+            1417
+          ],
+          [
+            6850,
+            8458
+          ]
+        ],
+        "direct_support": [
+          true,
+          true
+        ],
+        "replay": [
+          [
+            1000,
+            1417
+          ],
+          [
+            6850,
+            8458
+          ]
+        ],
+        "replay_support": [
+          true,
+          true
+        ],
+        "unordered": [
+          [
+            1000,
+            1417
+          ],
+          [
+            3458,
+            3800
+          ],
+          [
+            6850,
+            8458
+          ]
+        ],
+        "alert_delay_media_ms": [
+          33,
+          42
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          false,
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [],
+        "response": "[]",
+        "shapes": {
+          "input_ids": [
+            1,
+            2736
+          ],
+          "attention_mask": [
+            1,
+            2736
+          ],
+          "mm_token_type_ids": [
+            1,
+            2736
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            1004,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            1004
+          ]
+        },
+        "query_s": 43.70853,
+        "first_frame_s": null
+      }
+    },
+    {
+      "signal": {
+        "seed": 47,
+        "speed": 2.49,
+        "shift": 770,
+        "fps": 24,
+        "chunk_ms": 735,
+        "window_ms": 5000,
+        "duration_ms": 10050,
+        "source": "7763f56e3792cec12c3251b9106c58acea908be4cd94b048432bcf5a11a57eef",
+        "truth": [
+          [
+            1012,
+            1414
+          ],
+          [
+            6835,
+            8442
+          ]
+        ],
+        "index_s": 0.17434,
+        "indexed_search_s": 0.001541,
+        "warm_first_frame_s": 0.01704,
+        "raw_s": 0.10438,
+        "memory": {
+          "peak_process_rss": 0,
+          "sampled_tree_rss": null,
+          "elapsed_s": 0.1745
+        },
+        "coverage": 1,
+        "stored": [
+          [
+            1000,
+            1417
+          ],
+          [
+            6850,
+            8458
+          ]
+        ],
+        "stored_support": [
+          true,
+          true
+        ],
+        "direct": [
+          [
+            1000,
+            1417
+          ],
+          [
+            6850,
+            8458
+          ]
+        ],
+        "direct_support": [
+          true,
+          true
+        ],
+        "replay": [
+          [
+            1000,
+            1417
+          ],
+          [
+            6850,
+            8458
+          ]
+        ],
+        "replay_support": [
+          true,
+          true
+        ],
+        "unordered": [
+          [
+            1000,
+            1417
+          ],
+          [
+            3458,
+            3800
+          ],
+          [
+            6850,
+            8458
+          ]
+        ],
+        "alert_delay_media_ms": [
+          33,
+          42
+        ],
+        "dropped_ms": 0,
+        "boundary_crossing": [
+          false,
+          true
+        ]
+      },
+      "direct": {
+        "predictions": [],
+        "response": "[]",
+        "shapes": {
+          "input_ids": [
+            1,
+            2736
+          ],
+          "attention_mask": [
+            1,
+            2736
+          ],
+          "mm_token_type_ids": [
+            1,
+            2736
+          ],
+          "pixel_values_videos": [
+            32,
+            630,
+            768
+          ],
+          "video_position_ids": [
+            32,
+            630,
+            2
+          ],
+          "num_frames_per_video": [
+            1
+          ],
+          "input_features": [
+            1,
+            1004,
+            128
+          ],
+          "input_features_mask": [
+            1,
+            1004
+          ]
+        },
+        "query_s": 43.95969,
+        "first_frame_s": null
+      }
+    }
+  ],
+  "job_id": 153564452386
+}

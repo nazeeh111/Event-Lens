@@ -16,7 +16,7 @@ from .transactions import verify as verify_commits
 ROOT = Path(__file__).resolve().parents[1] / "docs"
 REPO = "https://github.com/nazeeh111/Event-Lens"
 LABEL = {
-    "lens_rank": "Event Lens · visual ranking",
+    "lens_rank": "Event Lens · original scene peaks",
     "lens_motion": "Event Lens · motion rule",
     "frame": "CLIP · one frame/s",
     "transcript": "Whisper · word overlap",
@@ -588,6 +588,131 @@ def rule_tables():
     ]
 
 
+def window_tables():
+    from .review_windows import verify, windows
+
+    methods = (
+        ("cluster", "First original peak"),
+        ("start", "Same duration from zero"),
+        ("mean", "Highest mean"),
+        ("peak", "Centered on strong frame"),
+    )
+    scores, timings, paired = [], [], []
+    for source, title in (("review", "Selection"), ("review-confirmation", "Confirmation")):
+        d = read(source)
+        verify(d)
+        cases = d["cases"]
+        totals = d["results"]
+        counts = {}
+        for method, label in methods:
+            row = totals["methods"][method]
+            item = row["metrics"]
+            count = item["reported"]
+            cited = (
+                "—"
+                if item["supported_fraction"] is None
+                else str(round(count * item["supported_fraction"]))
+            )
+            scores.append(
+                [
+                    title,
+                    label,
+                    f"{item['tp']}/{count}",
+                    fmt(item["precision"]),
+                    fmt(item["recall"]),
+                    fmt(item["matched_iou"]),
+                    fmt(item["mean_best_iou_at_1"]),
+                    cited,
+                    f"{row['seconds']:,.1f}",
+                ]
+            )
+            counts[method] = item
+        chosen = counts["peak"]
+        for baseline in ("cluster", "start"):
+            assert all(chosen[k] > counts[baseline][k] for k in ("tp", "mean_best_iou_at_1"))
+        assert (
+            chosen["supported_fraction"] * chosen["reported"]
+            >= counts["cluster"]["supported_fraction"] * counts["cluster"]["reported"]
+        )
+        seconds = sum(r["duration_ms"] for r in cases) / 1000
+        cost = sum(r["index_s"] for r in cases)
+        timings.append(
+            [
+                raw(source, title),
+                f"{seconds:,.1f}",
+                f"{cost:.1f}",
+                f"{seconds / cost:.2f}×",
+                ms([r["query_s"] for r in cases]),
+                ms([r["query_s"] + r["frame_s"]["peak"] for r in cases if "peak" in r["frame_s"]]),
+                mib(d["resources"]["sampled_tree_rss"]),
+                f"{totals['full_list_seconds']:,.1f}",
+            ]
+        )
+        pairs = []
+        for r in cases:
+            spans, _ = windows(r["samples"], r["duration_ms"])
+            pairs.append(tuple(bool(match(r["truth"], spans[k])) for k in ("peak", "start")))
+        paired.append(
+            [
+                title,
+                pairs.count((True, True)),
+                pairs.count((True, False)),
+                pairs.count((False, True)),
+                pairs.count((False, False)),
+            ]
+        )
+    return [
+        "## The first suggested moment",
+        "We tested whether the first visual suggestion can show a more useful part of a recording. We used 192 new recordings for selection and a further 192 to [check the selection unchanged](../bench/PROTOCOL.md#independent-confirmation). Each query has one external label on its own recording. All methods share indexed CLIP observations. Only the interval choice differs.",
+        table(
+            [
+                "Set",
+                "Choice",
+                "Hits / results",
+                "Precision",
+                "Recall",
+                "Hit IoU",
+                "Top 1 IoU",
+                "Cited hits",
+                "Shown s",
+            ],
+            scores,
+        ),
+        "The centered window was the only method to pass all selection criteria, and it passed again on the confirmation set. The app offers it as the first review suggestion. It keeps the original clusters under **Show all peaks**. Neither method changes event counts or live rules.",
+        "The centered first interval is longer than the original first result. It uses no more time than the original list combined and is capped at eight seconds. Much of the increase in hit count also occurs with a window of the same length always placed at zero. The paired counts below compare the two equal-duration methods, one query at a time.",
+        table(["Set", "Both hit", "Centered only", "From zero only", "Both miss"], paired),
+        "The small net increase over the start control is specific to these sets. Predictions often disagree on individual queries. These observations do not establish superiority on other footage.",
+        table(
+            [
+                "Set · data",
+                "Media s",
+                "Index s",
+                "Rate",
+                "Query p50 ms",
+                "Frame p50 ms",
+                "Tree MiB",
+                "All original peaks s",
+            ],
+            timings,
+        ),
+        "Time to query includes the text encoder, loading the stored observations, and computing all four interval choices together. Frame latency adds the decode of the centered interval's first frame. The procedures share the index and do not compare indexing speed.",
+    ]
+
+
+def interrupted_av(complete):
+    from .systems import parse_native
+
+    trial = read("av-interrupted")
+    rows = trial["rows"]
+    assert len(rows) == 8 < trial["requested"] == len(complete["rows"])
+    same = 0
+    for a, b in zip(rows, complete["rows"]):
+        assert all(a[k] == b["signal"][k] for k in ("seed", "source", "window_ms"))
+        assert parse_native(a["response"], b["signal"]["duration_ms"]) == a["predictions"]
+        same += a["response"] == b["direct"]["response"]
+    return f"The [interrupted attempt](results/av-interrupted.json) completed {len(rows)} of 12 calls in the 130-minute job. Its median query time was {ms([r['query_s'] for r in rows])} ms. The full rerun started from scratch on another CPU runner. All eight shared input hashes agreed. Only {same} raw responses were identical despite greedy decoding. The table uses only the full run. Runner differences prevent a general latency claim."
+
+
 def make_report():
     pilot = resultsets("public")
     results = resultsets("charades")
@@ -613,14 +738,14 @@ def make_report():
         "# Event Lens measurements",
         "Rebuild these tables with `python -m bench.report` from the checked-in [numeric evidence](results). Read the [protocol](../bench/PROTOCOL.md) for inputs, model revisions, timing boundaries, failed attempts and label provenance. These are separate experiments. Do not pool their queries.",
         "## What changed the result",
-        "On 150 externally labeled description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28**, direct Qwen hit **45**, VidXP scene hit **50** and VidXP action hit **105**. The last system returned almost the entire recording on average. Check the [first result and duration](#how-much-footage-did-each-system-return) before interpreting those counts. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.",
+        "On 150 externally labeled description queries, the original Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28**, direct Qwen hit **45**, VidXP scene hit **50** and VidXP action hit **105**. The last system returned almost the entire recording on average. Check the [first result and duration](#how-much-footage-did-each-system-return) before interpreting those counts. The desktop now opens a [centered review interval](#the-first-suggested-moment) for a visual suggestion. A suggestion is never a confirmed event.",
         "On the generated signal sequences, enforcing order removed **12 false positives**. Indexing preserved all the same intervals as a fresh decode. The gain from persistence was avoiding repeat analysis when changing the rule.",
         "## How to read the tables",
         "A hit is a one-to-one assignment with temporal intersection over union (IoU) of at least 0.50. Extra results, including duplicates, count against precision. Missing results count against recall. Hit IoU averages matched pairs. IoU per reference assigns zero to misses. Top 1 IoU uses the first return, even below the threshold. A dash is undefined or unavailable.",
         "Public citation support requires a hit with an actual returned evidence timestamp inside its **assigned** reference. We show that count over all results. This tests temporal support only. It does not verify the content of a frame, the words in a transcript or human judgments of explanation quality. Methods without citation points receive no fabricated evidence score.",
         "The query median includes empty returns. First-frame latency includes search plus decoding the first proposed position as JPEG, among nonempty returns only. It is a proxy for access to a frame. The [desktop test](#desktop-playback) separately measures when a real player is ready. p50 and p95 denote the median and 95th percentile.",
         "## Held-out description test",
-        f"All 150 queries from a [published Charades-STA test subset](https://huggingface.co/datasets/jwnt4/charades-sta-test/tree/64f4545c5c6d15e0983ca50d7af0ec3282b79e33) cover 138 recordings and {sec:,.2f} seconds of unique video. The systems never receive the target times. The subset was held out from application development. Training exposure for pretrained models is unknown. Only the annotated target video is searched for each query.",
+        f"All 150 queries from a [published Charades-STA test subset](https://huggingface.co/datasets/jwnt4/charades-sta-test/tree/64f4545c5c6d15e0983ca50d7af0ec3282b79e33) cover 138 recordings and {sec:,.2f} seconds of unique video. The systems never receive the target times. The subset was held out from application development. Training exposure for pretrained models is unknown. Only the annotated target video is searched for each query. The Event Lens results in this table use the initial scene peaks method. It remains available under **Show all peaks**.",
         f"Eleven recordings have multiple queries. Rows 12 and 31 share a video and reference interval. The visual ranker and frame control returned identical lists on {identical} of 150 queries. Only row 38 changed hit status. These observations are correlated. Transcript-only scores use one-second bins, so point citation quality is unavailable for that method.",
         score_tables(results, "description"),
         "### How much footage did each system return?",
@@ -635,6 +760,7 @@ def make_report():
         "The first comparison prompted a [separate CPU experiment](https://github.com/nazeeh111/Event-Lens/actions/runs/49815887397) on one query per new recording. We fixed frame selection, indexing, search, clustering, scoring and the choice of videos before scoring either model. Only the visual encoder and its preprocessing changed. Both ran without network access on the same host. CLIP ran first, so disk cache conditions can differ. These 3,755.5 seconds were indexed without speech.",
         paired_table(results[0][1]),
         "We kept CLIP. The tested quantized SigLIP2 variant missed the [selection criteria](../bench/PROTOCOL.md#follow-up-visual-encoder-test) on hits, precision and top-one overlap. This result applies to the tested export and preprocessing. VidXP uses a different implementation and pipeline.",
+        *window_tables(),
         *rule_tables(),
         "## Initial public pilot",
         "Do not use this small pilot to select a winner. The first comparison used one QVHighlights description and six motion queries from a different source. The visual-only native video models receive the full video through their processors with a 32-frame sampling request, without a transcript or stored index.",
@@ -663,6 +789,8 @@ def make_report():
             "### Native audio and video",
             "A separate [paired control](results/av.json) uses the two acceptance trials and four further speed changes. The native model receives the soundtrack and video together. Its processor samples 32 frames, which can omit a brief flash. The signal methods see the full decoded stream. The difference between these model families cannot be attributed to indexing.",
             temporal_table(paired["signal"], paired["native"]),
+            "The four direct intervals were all 0–10 ms, before the first tone. The four new speeds are 0.87×, 1.19×, 1.77× and 2.49×. Signal scores concern known generated cues and cannot be extended to arbitrary audio or scene understanding.",
+            interrupted_av(paired),
             f"The direct model's median query took {ms([r['query_s'] for r in direct])} ms. First-frame p50 among nonempty responses was {ms([r['first_frame_s'] for r in direct if r['first_frame_s'] is not None])} ms. Peak process-tree RSS was {mib(paired['resources']['sampled_tree_rss'])} MiB. Each prompt starts with a fresh decode.",
         ]
     text += [
