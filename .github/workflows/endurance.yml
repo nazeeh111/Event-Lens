@@ -1,0 +1,32 @@
+name: Offline long video
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    env:
+      EVENT_LENS_HOME: ${{ github.workspace }}/.work/app
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Set up CPU inference and one public clip
+        run: |
+          python -m pip install uv
+          uv pip install --system ".[models]" psutil
+          python -m bench.long_video .work/long --stage
+      - name: Disconnect and index two hours through a restart
+        run: |
+          sudo unshare --net --setuid="$(id -u)" --setgid="$(id -g)" -- env EVENT_LENS_HOME="$EVENT_LENS_HOME" GITHUB_ACTIONS=true HOME="$HOME" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 "$(command -v python)" -m bench.long_video .work/long
+      - uses: actions/upload-artifact@v6
+        with:
+          name: offline-two-hours
+          path: .work/long/long-result.json
