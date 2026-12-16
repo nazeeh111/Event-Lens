@@ -3,6 +3,31 @@ import pytest
 from eventlens.rules import Fact, Matcher, Rule, Timeline
 
 
+@pytest.mark.parametrize(
+    ("text", "lo", "hi"),
+    [
+        ("flash within two seconds after a tone", 1, 2000),
+        ("a flash one second after a tone", 1000, 1000),
+        ("tone followed within five seconds by a flash", 1, 5000),
+        ("tone then flash between 500 ms and 2 seconds", 500, 2000),
+        ("a tone between one and five seconds before a flash", 1000, 5000),
+        ("tone then flash between 0.75 and 1.25 secs", 750, 1250),
+    ],
+)
+def test_typed_range(text, lo, hi):
+    rule = Rule.parse(text)
+    assert [s.text for s in rule.steps] == ["tone", "flash"]
+    assert (rule.min_ms, rule.within_ms) == (lo, hi)
+
+
+def test_conflicting_timing_rejected_and_quoted_text_preserved():
+    assert Rule.parse('"two seconds before a flash"').steps[0].text == "two seconds before a flash"
+    with pytest.raises(ValueError):
+        Rule.parse("tone then flash within two seconds within 5 seconds")
+    with pytest.raises(ValueError):
+        Rule.parse("flash between 3500 ms and 2 seconds after tone")
+
+
 def test_quoted_connectors_are_exact_speech_or_text():
     rule = Rule.parse('"one then two" then text:"before or after" within 7 seconds without "do not"')
     assert [(s.lane, s.text) for s in rule.steps] == [

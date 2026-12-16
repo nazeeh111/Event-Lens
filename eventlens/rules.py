@@ -246,6 +246,28 @@ class Rule:
         return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:16]
 
 
+_DURATIONS = {
+    word: i for i, word in enumerate("zero one two three four five six seven eight nine ten".split())
+}
+_VALUE = r"([0-9]+(?:\.[0-9]+)?|" + "|".join(_DURATIONS) + ")"
+_UNIT = r"(ms|milliseconds?|s|secs?|seconds?)\b"
+_TIMING = re.compile(
+    rf"\s+within\s+{_VALUE}\s*{_UNIT}"
+    rf"|\s+between\s+{_VALUE}(?:\s*{_UNIT})?\s+and\s+{_VALUE}\s*{_UNIT}"
+    rf"|\s+{_VALUE}\s*{_UNIT}(?=\s+(?:after|before)\b)",
+    re.I,
+)
+
+
+def _milliseconds(value, unit):
+    value = value.lower()
+    amount = _DURATIONS[value] if value in _DURATIONS else float(value)
+    milliseconds = amount * (1 if unit.lower().startswith("m") else 1000)
+    if milliseconds > 300000:
+        raise ValueError("Use a time limit up to 300 seconds")
+    return round(milliseconds)
+
+
 def parse_description(value):
     """Parse connectors outside quoted speech or OCR phrases."""
     if not isinstance(value, str) or len(value) > 500:
@@ -270,13 +292,18 @@ def parse_description(value):
         raise ValueError("Close the quoted phrase")
     limit = 2000
     lower = 1
-    timing = re.compile(r"\s+within\s+([0-9]+(?:\.[0-9]+)?)\s*(ms|s|sec|seconds?)\b", re.I)
-    moments = list(timing.finditer(masked))
+    moments = list(_TIMING.finditer(masked))
     if len(moments) > 1:
         raise ValueError("Use one first-to-last time limit")
     if moments:
         m = moments[0]
-        limit = round(float(m[1]) * (1 if m[2].lower() == "ms" else 1000))
+        if m[1]:
+            limit = _milliseconds(m[1], m[2])
+        elif m[3]:
+            lower = _milliseconds(m[3], m[4] or m[6])
+            limit = _milliseconds(m[5], m[6])
+        else:
+            lower = limit = _milliseconds(m[7], m[8])
         masked = masked[: m.start()] + masked[m.end() :]
     forbidden = re.split(r"\s+(?:without|except|excluding)\s+", masked, flags=re.I)
     head = forbidden.pop(0)

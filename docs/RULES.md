@@ -5,6 +5,8 @@ Start with the evidence you expect a person to check. A rule can have up to eigh
 | Description | What it asks for |
 | --- | --- |
 | `flash after tone within 2 seconds` | A narrow-band tone followed by a sudden rise to a bright frame |
+| `a flash between 800 ms and two seconds after a tone` | A delay of 0.8–2 seconds, including the endpoints |
+| `a flash one second after a tone` | Exactly 1,000 ms between measured onsets. Use a range to allow for sampling differences. |
 | `"ready then go"` | A whole phrase in one recognized speech window. Quoted connectors stay literal. |
 | `text:"gate open"` | Words in recognized on-screen text |
 | `object:dog then moves right within 5 seconds` | A dog detection followed by rightward image motion. The motion is not assigned to that dog. |
