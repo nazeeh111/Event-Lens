@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import shutil
 from pathlib import Path
 
 from eventlens import media
@@ -12,14 +13,26 @@ from eventlens.project import Project
 from eventlens.rules import Rule
 
 
-def check(root, path, pace=False):
+def check(root, path, pace=False, fixtures=None):
     root.mkdir(parents=True, exist_ok=False)
     db = Project(root / "review")
     base = json.loads(path.read_text())
+    supplied = {}
+    if fixtures:
+        metadata = json.loads((fixtures / "trials.json").read_text())
+        supplied = {item["file"]: item for item in metadata["trials"]}
+        assert set(supplied) == {"trial-1.mp4", "trial-4.mp4"}
+        assert json.loads((fixtures / "tone-flash.json").read_text()) == base
     results = []
     for seed in (1, 4):
         video = root / f"trial-{seed}.mp4"
-        labels = trial(video, seed=seed)
+        if fixtures:
+            reference = supplied[video.name]
+            shutil.copyfile(fixtures / video.name, video)
+            labels = reference["labels"]
+            assert media.digest(video) == reference["sha256"]
+        else:
+            labels = trial(video, seed=seed)
         sid = db.index(video, chunk_ms=2100)
         assert labels["speech"]
         per_trial = {"trial": seed, "labels": labels, "sha256": sid, "runs": []}
@@ -31,6 +44,8 @@ def check(root, path, pace=False):
             sent = []
             live = replay(video, definition, pace=pace, notify=sent.append, source=sid, evidence=clips)
             points = [[labels["tone"][i], labels["flash"][i]] for i in expected]
+            if fixtures:
+                assert reference["expected_ms"][str(window)] == points
             assert saved["complete"]
             assert len(sent) == saved["count"] == live["alerts"] == len(points)
             assert [e["id"] for e in sent] == [e["id"] for e in saved["matches"]]
@@ -66,7 +81,8 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("--rule", type=Path, default=Path("examples/tone-flash.json"))
     p.add_argument("--pace", action="store_true")
+    p.add_argument("--fixtures", type=Path, help="Use the extracted Event-Lens-trials.zip files")
     args = p.parse_args()
-    payload = check(args.folder, args.rule, args.pace)
+    payload = check(args.folder, args.rule, args.pace, args.fixtures)
     (args.folder / "acceptance.json").write_text(json.dumps(payload, indent=2) + "\n")
     print("Both saved/live trials passed at 2 and 5 seconds")

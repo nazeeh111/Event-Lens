@@ -1,0 +1,5219 @@
+{
+  "versions": {
+    "torch": "2.8.0+cpu",
+    "tokenizers": "0.22.2",
+    "imageio-ffmpeg": "0.8.2",
+    "pillow": "13.0.0",
+    "av": "16.1.0",
+    "transformers": "4.57.6",
+    "numpy": "2.5.5"
+  },
+  "system": "native",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "setup_s": 16.120342,
+  "indexes": [
+    {
+      "file": "WM2J7.mp4",
+      "seconds": null,
+      "duration_ms": 30510,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "FAO7J.mp4",
+      "seconds": null,
+      "duration_ms": 45200,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "KCRQU.mp4",
+      "seconds": null,
+      "duration_ms": 30700,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "SW5TC.mp4",
+      "seconds": null,
+      "duration_ms": 29070,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "4BEZX.mp4",
+      "seconds": null,
+      "duration_ms": 43380,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "VU996.mp4",
+      "seconds": null,
+      "duration_ms": 30280,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "JVLAZ.mp4",
+      "seconds": null,
+      "duration_ms": 31440,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "NBKCK.mp4",
+      "seconds": null,
+      "duration_ms": 8240,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "F66WG.mp4",
+      "seconds": null,
+      "duration_ms": 36040,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "SVIXG.mp4",
+      "seconds": null,
+      "duration_ms": 29880,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "CG83G.mp4",
+      "seconds": null,
+      "duration_ms": 27070,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "A3XXB.mp4",
+      "seconds": null,
+      "duration_ms": 11380,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "P8G8V.mp4",
+      "seconds": null,
+      "duration_ms": 30280,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "K8OB6.mp4",
+      "seconds": null,
+      "duration_ms": 31700,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "874F1.mp4",
+      "seconds": null,
+      "duration_ms": 32670,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "E002I.mp4",
+      "seconds": null,
+      "duration_ms": 23780,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "LFPWI.mp4",
+      "seconds": null,
+      "duration_ms": 31490,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "BFH78.mp4",
+      "seconds": null,
+      "duration_ms": 31100,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "RKJ0C.mp4",
+      "seconds": null,
+      "duration_ms": 30950,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "PAW5E.mp4",
+      "seconds": null,
+      "duration_ms": 17480,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "QQMY8.mp4",
+      "seconds": null,
+      "duration_ms": 13440,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "C1DK7.mp4",
+      "seconds": null,
+      "duration_ms": 27420,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "OZ02A.mp4",
+      "seconds": null,
+      "duration_ms": 40820,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "DCRI5.mp4",
+      "seconds": null,
+      "duration_ms": 30420,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "XRG9K.mp4",
+      "seconds": null,
+      "duration_ms": 19090,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "UOZES.mp4",
+      "seconds": null,
+      "duration_ms": 36530,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "HXUI5.mp4",
+      "seconds": null,
+      "duration_ms": 48040,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "PXY5Q.mp4",
+      "seconds": null,
+      "duration_ms": 32280,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "WM6RQ.mp4",
+      "seconds": null,
+      "duration_ms": 22240,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "XSVLL.mp4",
+      "seconds": null,
+      "duration_ms": 31900,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "V1WN7.mp4",
+      "seconds": null,
+      "duration_ms": 36040,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "TZ9FE.mp4",
+      "seconds": null,
+      "duration_ms": 30630,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "MA6GY.mp4",
+      "seconds": null,
+      "duration_ms": 33390,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "BZ5N5.mp4",
+      "seconds": null,
+      "duration_ms": 33580,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "ZPRJH.mp4",
+      "seconds": null,
+      "duration_ms": 30950,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "C46TD.mp4",
+      "seconds": null,
+      "duration_ms": 31720,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "3YQE2.mp4",
+      "seconds": null,
+      "duration_ms": 30000,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "UQJ5W.mp4",
+      "seconds": null,
+      "duration_ms": 27050,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "CIUVA.mp4",
+      "seconds": null,
+      "duration_ms": 54150,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "T63X2.mp4",
+      "seconds": null,
+      "duration_ms": 35390,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "UMTLM.mp4",
+      "seconds": null,
+      "duration_ms": 18880,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "TFWNO.mp4",
+      "seconds": null,
+      "duration_ms": 29840,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "WD35N.mp4",
+      "seconds": null,
+      "duration_ms": 30330,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "J6JNK.mp4",
+      "seconds": null,
+      "duration_ms": 30770,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "BYP85.mp4",
+      "seconds": null,
+      "duration_ms": 33950,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "BI6Y4.mp4",
+      "seconds": null,
+      "duration_ms": 34510,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "X8JVY.mp4",
+      "seconds": null,
+      "duration_ms": 29300,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "G30NS.mp4",
+      "seconds": null,
+      "duration_ms": 37480,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "120YL.mp4",
+      "seconds": null,
+      "duration_ms": 42640,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "0WYBK.mp4",
+      "seconds": null,
+      "duration_ms": 15580,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "OWRDE.mp4",
+      "seconds": null,
+      "duration_ms": 43860,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "30K2N.mp4",
+      "seconds": null,
+      "duration_ms": 22830,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "3LN8C.mp4",
+      "seconds": null,
+      "duration_ms": 35160,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "VXJS4.mp4",
+      "seconds": null,
+      "duration_ms": 30280,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "0O6RK.mp4",
+      "seconds": null,
+      "duration_ms": 30230,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "UR5TU.mp4",
+      "seconds": null,
+      "duration_ms": 32620,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "URK3G.mp4",
+      "seconds": null,
+      "duration_ms": 31070,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "7V4NJ.mp4",
+      "seconds": null,
+      "duration_ms": 30740,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "LLE9B.mp4",
+      "seconds": null,
+      "duration_ms": 25800,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "C6INR.mp4",
+      "seconds": null,
+      "duration_ms": 35250,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "O1LMX.mp4",
+      "seconds": null,
+      "duration_ms": 30050,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "BO12I.mp4",
+      "seconds": null,
+      "duration_ms": 31000,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "12XD3.mp4",
+      "seconds": null,
+      "duration_ms": 19950,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "TESF6.mp4",
+      "seconds": null,
+      "duration_ms": 30440,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "YMJ6E.mp4",
+      "seconds": null,
+      "duration_ms": 26030,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "ZNQVC.mp4",
+      "seconds": null,
+      "duration_ms": 31250,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "ATV2F.mp4",
+      "seconds": null,
+      "duration_ms": 30600,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "YOCRB.mp4",
+      "seconds": null,
+      "duration_ms": 34670,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "1F706.mp4",
+      "seconds": null,
+      "duration_ms": 30090,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "UKSCV.mp4",
+      "seconds": null,
+      "duration_ms": 34200,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "BEAAA.mp4",
+      "seconds": null,
+      "duration_ms": 28100,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "U502L.mp4",
+      "seconds": null,
+      "duration_ms": 35600,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "VXZBA.mp4",
+      "seconds": null,
+      "duration_ms": 31630,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "DUSJO.mp4",
+      "seconds": null,
+      "duration_ms": 27260,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "NB0IB.mp4",
+      "seconds": null,
+      "duration_ms": 38500,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "RVVDR.mp4",
+      "seconds": null,
+      "duration_ms": 29910,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "7IPW7.mp4",
+      "seconds": null,
+      "duration_ms": 28440,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "1FIGA.mp4",
+      "seconds": null,
+      "duration_ms": 35810,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "WKVWF.mp4",
+      "seconds": null,
+      "duration_ms": 29190,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "TNDT2.mp4",
+      "seconds": null,
+      "duration_ms": 21250,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "QMHK8.mp4",
+      "seconds": null,
+      "duration_ms": 58840,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "EZRQW.mp4",
+      "seconds": null,
+      "duration_ms": 28440,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "14HG1.mp4",
+      "seconds": null,
+      "duration_ms": 30370,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "X817Z.mp4",
+      "seconds": null,
+      "duration_ms": 32370,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "VFAE3.mp4",
+      "seconds": null,
+      "duration_ms": 39780,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "3VH9O.mp4",
+      "seconds": null,
+      "duration_ms": 30300,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "DAA3F.mp4",
+      "seconds": null,
+      "duration_ms": 32090,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "MZ3X9.mp4",
+      "seconds": null,
+      "duration_ms": 31490,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "RX7TC.mp4",
+      "seconds": null,
+      "duration_ms": 30230,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "OB660.mp4",
+      "seconds": null,
+      "duration_ms": 14540,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "URAIM.mp4",
+      "seconds": null,
+      "duration_ms": 31230,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "PTAZ9.mp4",
+      "seconds": null,
+      "duration_ms": 30140,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "H608V.mp4",
+      "seconds": null,
+      "duration_ms": 20780,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "D01MJ.mp4",
+      "seconds": null,
+      "duration_ms": 37500,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "1NJOQ.mp4",
+      "seconds": null,
+      "duration_ms": 35020,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "KJRR9.mp4",
+      "seconds": null,
+      "duration_ms": 24940,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "48XER.mp4",
+      "seconds": null,
+      "duration_ms": 31790,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "51N2C.mp4",
+      "seconds": null,
+      "duration_ms": 30700,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "OQ54Y.mp4",
+      "seconds": null,
+      "duration_ms": 33810,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "Y44TV.mp4",
+      "seconds": null,
+      "duration_ms": 23590,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "4BIMI.mp4",
+      "seconds": null,
+      "duration_ms": 37450,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "8SXHK.mp4",
+      "seconds": null,
+      "duration_ms": 29740,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "36T5X.mp4",
+      "seconds": null,
+      "duration_ms": 33140,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "9O0NP.mp4",
+      "seconds": null,
+      "duration_ms": 30910,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "F3M1Q.mp4",
+      "seconds": null,
+      "duration_ms": 16160,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "NBMH9.mp4",
+      "seconds": null,
+      "duration_ms": 37710,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "ZX37G.mp4",
+      "seconds": null,
+      "duration_ms": 17370,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "GH19N.mp4",
+      "seconds": null,
+      "duration_ms": 27770,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "ZF7YA.mp4",
+      "seconds": null,
+      "duration_ms": 37250,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "VAV4C.mp4",
+      "seconds": null,
+      "duration_ms": 47180,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "735W9.mp4",
+      "seconds": null,
+      "duration_ms": 31140,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "OPSF8.mp4",
+      "seconds": null,
+      "duration_ms": 30530,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "F1LTO.mp4",
+      "seconds": null,
+      "duration_ms": 29160,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "KWHPI.mp4",
+      "seconds": null,
+      "duration_ms": 23710,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "YLEEO.mp4",
+      "seconds": null,
+      "duration_ms": 14140,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "U2AO1.mp4",
+      "seconds": null,
+      "duration_ms": 16280,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "OE243.mp4",
+      "seconds": null,
+      "duration_ms": 29790,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "S444Y.mp4",
+      "seconds": null,
+      "duration_ms": 35900,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "2AG8W.mp4",
+      "seconds": null,
+      "duration_ms": 11030,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "GG3K5.mp4",
+      "seconds": null,
+      "duration_ms": 32040,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "95GB4.mp4",
+      "seconds": null,
+      "duration_ms": 30120,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "AFCDN.mp4",
+      "seconds": null,
+      "duration_ms": 29510,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "X9M5B.mp4",
+      "seconds": null,
+      "duration_ms": 32370,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "OHOFG.mp4",
+      "seconds": null,
+      "duration_ms": 35200,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "X37P1.mp4",
+      "seconds": null,
+      "duration_ms": 30880,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "LLQBB.mp4",
+      "seconds": null,
+      "duration_ms": 32250,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "ZZ4GP.mp4",
+      "seconds": null,
+      "duration_ms": 31580,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "CQ435.mp4",
+      "seconds": null,
+      "duration_ms": 25330,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "4PEL7.mp4",
+      "seconds": null,
+      "duration_ms": 23990,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "17P5V.mp4",
+      "seconds": null,
+      "duration_ms": 30650,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "FQS7O.mp4",
+      "seconds": null,
+      "duration_ms": 24590,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "JDZV7.mp4",
+      "seconds": null,
+      "duration_ms": 31070,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "YQT32.mp4",
+      "seconds": null,
+      "duration_ms": 26630,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "PC7H2.mp4",
+      "seconds": null,
+      "duration_ms": 31180,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "6TC5G.mp4",
+      "seconds": null,
+      "duration_ms": 17530,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "OVFR0.mp4",
+      "seconds": null,
+      "duration_ms": 21830,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "4CAB5.mp4",
+      "seconds": null,
+      "duration_ms": 30580,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "W8CWW.mp4",
+      "seconds": null,
+      "duration_ms": 30560,
+      "audio": true,
+      "details": null
+    }
+  ],
+  "resources": {
+    "peak_process_rss": 15925334016,
+    "sampled_tree_rss": 15925334016,
+    "elapsed_s": 9850.3076
+  },
+  "cases": [
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-000",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.137036,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          9000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-001",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 75.259931,
+      "first_frame_s": null,
+      "truth": [
+        [
+          37300,
+          43600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-002",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.87668,
+      "first_frame_s": null,
+      "truth": [
+        [
+          17200,
+          24300
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            29,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-003",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 62.89795,
+      "first_frame_s": null,
+      "truth": [
+        [
+          13100,
+          18900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 1, 2, 3, 4, 5]. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-004",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 72.059336,
+      "first_frame_s": null,
+      "truth": [
+        [
+          39600,
+          44000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-130",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.383639,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          4000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-005",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 66.330054,
+      "first_frame_s": null,
+      "truth": [
+        [
+          17200,
+          24300
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-046",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 66.825092,
+      "first_frame_s": null,
+      "truth": [
+        [
+          400,
+          7000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-059",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.397218,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          4000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-006",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.577989,
+      "first_frame_s": null,
+      "truth": [
+        [
+          19400,
+          29500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            8,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-007",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 17.94324,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          3200
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0:00, 0:00]\n\nThe video starts with a person standing in a bathroom. The person is wearing a blue and white checkered shirt and is holding a camera. The camera is pointed towards the person, who is standing in front of a door. The door has",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-008",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 99.155854,
+      "first_frame_s": null,
+      "truth": [
+        [
+          9000,
+          19000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-009",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 66.073429,
+      "first_frame_s": null,
+      "truth": [
+        [
+          1400,
+          13100
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            27,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-010",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 65.435421,
+      "first_frame_s": null,
+      "truth": [
+        [
+          16500,
+          22600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds is:\n\n{\n  \"start\": 0,\n  \"end\": 5,\n  \"start_time\": 0,\n  \"end_time\": 5,\n  \"start_date\": \"2023-01-01\",\n  \"end_date\": \"20",
+        "pixels": {
+          "pixel_values": [
+            1,
+            11,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-011",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 30.052646,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          5600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-012",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 66.350462,
+      "first_frame_s": null,
+      "truth": [
+        [
+          3800,
+          11400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-031",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 70.798539,
+      "first_frame_s": null,
+      "truth": [
+        [
+          3800,
+          11400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-013",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.662547,
+      "first_frame_s": null,
+      "truth": [
+        [
+          19700,
+          33000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-014",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 70.569744,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          3600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            24,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-015",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 50.889943,
+      "first_frame_s": null,
+      "truth": [
+        [
+          4100,
+          13400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            24,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-071",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 50.852085,
+      "first_frame_s": null,
+      "truth": [
+        [
+          12900,
+          19700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-016",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 73.842327,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          7200
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-108",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 73.827685,
+      "first_frame_s": null,
+      "truth": [
+        [
+          4000,
+          18400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-017",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.095912,
+      "first_frame_s": null,
+      "truth": [
+        [
+          23800,
+          30700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-018",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.64353,
+      "first_frame_s": null,
+      "truth": [
+        [
+          8400,
+          14400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-061",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.431765,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          14400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            17,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-019",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 37.178306,
+      "first_frame_s": null,
+      "truth": [
+        [
+          10500,
+          15100
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            13,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-020",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 28.648879,
+      "first_frame_s": null,
+      "truth": [
+        [
+          9800,
+          14000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            27,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-021",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 60.554983,
+      "first_frame_s": null,
+      "truth": [
+        [
+          22500,
+          28000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-022",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.828066,
+      "first_frame_s": null,
+      "truth": [
+        [
+          2900,
+          11800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-023",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 65.547692,
+      "first_frame_s": null,
+      "truth": [
+        [
+          400,
+          5500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            19,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-024",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 41.881766,
+      "first_frame_s": null,
+      "truth": [
+        [
+          200,
+          6400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds is:\n\n{\n  \"start\": 0,\n  \"end\": 1,\n  \"start_time\": 0,\n  \"end_time\": 1,\n  \"start_time_unit\": \"hour\",\n  \"end_time_unit\": \"minute\",\n  \"start_time",
+        "pixels": {
+          "pixel_values": [
+            1,
+            19,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-044",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 44.96189,
+      "first_frame_s": null,
+      "truth": [
+        [
+          1700,
+          9400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-025",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 73.935568,
+      "first_frame_s": null,
+      "truth": [
+        [
+          31200,
+          37000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00, 00:00, 00:00, 00:00, 00:00, 00:00, 00:00, 00:00, 00:00, 00:00, 00:00, 00:00, 00:00, 00:0",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-075",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 77.303577,
+      "first_frame_s": null,
+      "truth": [
+        [
+          13300,
+          25700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-026",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.679855,
+      "first_frame_s": null,
+      "truth": [
+        [
+          29200,
+          36100
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-027",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 70.354768,
+      "first_frame_s": null,
+      "truth": [
+        [
+          23000,
+          33000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            22,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-028",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 48.28412,
+      "first_frame_s": null,
+      "truth": [
+        [
+          11300,
+          16800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-029",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 76.038315,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          10800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-030",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 73.608764,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          15900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-032",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 67.960481,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          8000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-033",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 73.008944,
+      "first_frame_s": null,
+      "truth": [
+        [
+          9500,
+          16000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-034",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 70.656262,
+      "first_frame_s": null,
+      "truth": [
+        [
+          2200,
+          16800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-035",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 67.379951,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          4500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-036",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 72.818093,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          15000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-037",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.76667,
+      "first_frame_s": null,
+      "truth": [
+        [
+          24700,
+          31000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds is:\n\n{\n  \"start\": 0,\n  \"end\": 5,\n  \"start_time\": 0,\n  \"end_time\": 5,\n  \"start_time_in_seconds\": 0,\n  \"end_time_in_seconds\": 5,\n ",
+        "pixels": {
+          "pixel_values": [
+            1,
+            27,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-038",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 62.947386,
+      "first_frame_s": null,
+      "truth": [
+        [
+          5600,
+          13200
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-039",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 72.579804,
+      "first_frame_s": null,
+      "truth": [
+        [
+          46500,
+          55000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-040",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.207431,
+      "first_frame_s": null,
+      "truth": [
+        [
+          22200,
+          36000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0], which is the start of the sequence. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            19,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-041",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 42.243915,
+      "first_frame_s": null,
+      "truth": [
+        [
+          14500,
+          20000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-042",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 65.470957,
+      "first_frame_s": null,
+      "truth": [
+        [
+          11700,
+          22600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-043",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 65.299716,
+      "first_frame_s": null,
+      "truth": [
+        [
+          8900,
+          14300
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-045",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 72.12112,
+      "first_frame_s": null,
+      "truth": [
+        [
+          24000,
+          32000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-047",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 74.403107,
+      "first_frame_s": null,
+      "truth": [
+        [
+          24800,
+          29700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-048",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 72.2984,
+      "first_frame_s": null,
+      "truth": [
+        [
+          4600,
+          9800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            29,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-049",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 66.624047,
+      "first_frame_s": null,
+      "truth": [
+        [
+          3000,
+          8900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-050",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.851744,
+      "first_frame_s": null,
+      "truth": [
+        [
+          2500,
+          10600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-051",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 70.50485,
+      "first_frame_s": null,
+      "truth": [
+        [
+          4800,
+          9700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 1, 2, 3, 4, 5]. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            16,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-052",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 36.135703,
+      "first_frame_s": null,
+      "truth": [
+        [
+          1900,
+          7400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-053",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.752321,
+      "first_frame_s": null,
+      "truth": [
+        [
+          20800,
+          36900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            23,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-054",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 54.090225,
+      "first_frame_s": null,
+      "truth": [
+        [
+          5200,
+          10600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-055",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.016669,
+      "first_frame_s": null,
+      "truth": [
+        [
+          23000,
+          31900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-056",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.094433,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          3400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-057",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 67.121682,
+      "first_frame_s": null,
+      "truth": [
+        [
+          22900,
+          31000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-058",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 75.704286,
+      "first_frame_s": null,
+      "truth": [
+        [
+          400,
+          7400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-060",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 74.406456,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          7100
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-062",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 73.804999,
+      "first_frame_s": null,
+      "truth": [
+        [
+          17100,
+          22300
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            26,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-063",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 60.575848,
+      "first_frame_s": null,
+      "truth": [
+        [
+          19700,
+          26000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-064",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 76.267664,
+      "first_frame_s": null,
+      "truth": [
+        [
+          14200,
+          19400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-065",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 67.37519,
+      "first_frame_s": null,
+      "truth": [
+        [
+          1900,
+          14300
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-122",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.553056,
+      "first_frame_s": null,
+      "truth": [
+        [
+          11500,
+          18800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-066",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 75.098563,
+      "first_frame_s": null,
+      "truth": [
+        [
+          3100,
+          17700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            20,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-067",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 44.091553,
+      "first_frame_s": null,
+      "truth": [
+        [
+          4100,
+          11900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-068",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.6754,
+      "first_frame_s": null,
+      "truth": [
+        [
+          3200,
+          10800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 0.000166666666666666666666666666666666666666666666666666666666666666666666666666666666666666666",
+        "pixels": {
+          "pixel_values": [
+            1,
+            26,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-069",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 63.788509,
+      "first_frame_s": null,
+      "truth": [
+        [
+          1400,
+          9400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-070",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.606131,
+      "first_frame_s": null,
+      "truth": [
+        [
+          8900,
+          15900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-103",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.555418,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          15400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-072",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 65.797404,
+      "first_frame_s": null,
+      "truth": [
+        [
+          12700,
+          20700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-073",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 73.943559,
+      "first_frame_s": null,
+      "truth": [
+        [
+          26400,
+          36000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-074",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.043466,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          3400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-076",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.076923,
+      "first_frame_s": null,
+      "truth": [
+        [
+          7700,
+          23500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0:00:00, 0:00:00]\n\nThe video starts with a person sitting in a black office chair in a room with a white wall, a wooden door, and a brown carpet on the floor. The person is wearing a green jacket, black pants, and black shoes. They are ho",
+        "pixels": {
+          "pixel_values": [
+            1,
+            28,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-077",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 67.116486,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          3500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-078",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 70.47891,
+      "first_frame_s": null,
+      "truth": [
+        [
+          20400,
+          26900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-079",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 78.89262,
+      "first_frame_s": null,
+      "truth": [
+        [
+          20300,
+          25900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            27,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-080",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 63.59543,
+      "first_frame_s": null,
+      "truth": [
+        [
+          6900,
+          12600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-081",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 78.842882,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          5500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-082",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 70.319969,
+      "first_frame_s": null,
+      "truth": [
+        [
+          500,
+          11000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            28,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-083",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 66.910942,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          6300
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-084",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.528709,
+      "first_frame_s": null,
+      "truth": [
+        [
+          15500,
+          23700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            29,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-085",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 65.338909,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          4300
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds is:\n\n{\n  \"start\": 0,\n  \"end\": 5,\n  \"start_time\": 0,\n  \"end_time\": 5,\n  \"start_date\": \"2023-01-01\",\n  \"end_date\":",
+        "pixels": {
+          "pixel_values": [
+            1,
+            21,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-086",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 49.426119,
+      "first_frame_s": null,
+      "truth": [
+        [
+          16000,
+          22000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-087",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 77.490686,
+      "first_frame_s": null,
+      "truth": [
+        [
+          20100,
+          44400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            28,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-088",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 65.075146,
+      "first_frame_s": null,
+      "truth": [
+        [
+          11700,
+          22100
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-089",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 65.558138,
+      "first_frame_s": null,
+      "truth": [
+        [
+          16100,
+          21700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-090",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.271346,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          14100
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-091",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 77.297659,
+      "first_frame_s": null,
+      "truth": [
+        [
+          600,
+          7000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-092",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.612371,
+      "first_frame_s": null,
+      "truth": [
+        [
+          5700,
+          14700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-093",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 77.259047,
+      "first_frame_s": null,
+      "truth": [
+        [
+          18100,
+          27200
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-094",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 75.441721,
+      "first_frame_s": null,
+      "truth": [
+        [
+          17700,
+          27700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-095",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 67.106674,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          6400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-104",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 66.899337,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          11500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [1, 1, 1, 1, 1]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [1, 1, 1, 1, 1].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            14,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-096",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 31.299365,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          5600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-097",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 75.145161,
+      "first_frame_s": null,
+      "truth": [
+        [
+          13700,
+          20400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-098",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.994653,
+      "first_frame_s": null,
+      "truth": [
+        [
+          13400,
+          19500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 1, 2, 3, 4, 5]. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            21,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-099",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 47.764681,
+      "first_frame_s": null,
+      "truth": [
+        [
+          1000,
+          6400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-100",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 77.9303,
+      "first_frame_s": null,
+      "truth": [
+        [
+          28900,
+          35800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-101",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.038214,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          5900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            25,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-102",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 57.979586,
+      "first_frame_s": null,
+      "truth": [
+        [
+          2400,
+          9200
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-105",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 77.826091,
+      "first_frame_s": null,
+      "truth": [
+        [
+          9800,
+          15700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 0, 0, 0, 0].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-106",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.401722,
+      "first_frame_s": null,
+      "truth": [
+        [
+          15700,
+          20400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [1, 1, 1, 1, 1]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-107",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 73.747191,
+      "first_frame_s": null,
+      "truth": [
+        [
+          31600,
+          35000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds is:\n\n{\n  \"start\": 0,\n  \"end\": 5,\n  \"start_time\": 0,\n  \"end_time\": 5,\n  \"start_date\": \"2023-01-01\",\n  \"end_date\": \"20",
+        "pixels": {
+          "pixel_values": [
+            1,
+            24,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-109",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 57.595429,
+      "first_frame_s": null,
+      "truth": [
+        [
+          8900,
+          20300
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds is:\n\n{\n  \"start\": 0,\n  \"end\": 5,\n  \"start_time\": 0,\n  \"end_time\": 5,\n  \"start_time_unit\": \"hour\",\n  \"end_time_unit\": \"minute\",\n  \"start_time",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-110",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 77.505304,
+      "first_frame_s": null,
+      "truth": [
+        [
+          18800,
+          23700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-111",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 63.025595,
+      "first_frame_s": null,
+      "truth": [
+        [
+          13800,
+          19800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-112",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.28183,
+      "first_frame_s": null,
+      "truth": [
+        [
+          24000,
+          34000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-113",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 73.151777,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          8300
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [1, 1, 1, 1, 1]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [1, 1, 1, 1, 1].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            16,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-114",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 35.647134,
+      "first_frame_s": null,
+      "truth": [
+        [
+          9400,
+          16400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-115",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.260098,
+      "first_frame_s": null,
+      "truth": [
+        [
+          21400,
+          37600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            17,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-116",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 36.741485,
+      "first_frame_s": null,
+      "truth": [
+        [
+          1800,
+          7800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            28,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-117",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 61.689732,
+      "first_frame_s": null,
+      "truth": [
+        [
+          1700,
+          9500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-118",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 77.139362,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          6500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-119",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.223832,
+      "first_frame_s": null,
+      "truth": [
+        [
+          9300,
+          17600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-120",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 75.750065,
+      "first_frame_s": null,
+      "truth": [
+        [
+          16800,
+          23800
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-121",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.610228,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          10100
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            29,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-123",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 64.65169,
+      "first_frame_s": null,
+      "truth": [
+        [
+          20600,
+          26900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            24,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-124",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 50.960622,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          4500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            14,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-125",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 33.497141,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          6400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            16,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-126",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 35.249417,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          4600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-127",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 66.580302,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          3900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-128",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 88.723318,
+      "first_frame_s": null,
+      "truth": [
+        [
+          6300,
+          11700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first is [0, 1, 2, 3, 4, 5]. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            11,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-129",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 26.687813,
+      "first_frame_s": null,
+      "truth": [
+        [
+          7200,
+          12000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-131",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 71.881397,
+      "first_frame_s": null,
+      "truth": [
+        [
+          15300,
+          24600
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            30,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-132",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.481218,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          11200
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            29,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-133",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 64.003243,
+      "first_frame_s": null,
+      "truth": [
+        [
+          24900,
+          30000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-134",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 80.251834,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          15900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-135",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 72.677249,
+      "first_frame_s": null,
+      "truth": [
+        [
+          22300,
+          33000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-136",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 74.381279,
+      "first_frame_s": null,
+      "truth": [
+        [
+          14100,
+          20700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-137",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 74.495224,
+      "first_frame_s": null,
+      "truth": [
+        [
+          17000,
+          30700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [1, 1, 1, 1, 1]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-138",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 72.282712,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          11900
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            25,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-139",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 54.615148,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          5200
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds is:\n\n{\n  \"start\": 0,\n  \"end\": 5,\n  \"start_time\": 0,\n  \"end_time\": 5,\n  \"start_date\": \"2023-01-01\",\n  \"end_date\": \"20",
+        "pixels": {
+          "pixel_values": [
+            1,
+            24,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-140",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 57.68884,
+      "first_frame_s": null,
+      "truth": [
+        [
+          18600,
+          23700
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds is:\n\n{\n  \"start\": 0,\n  \"end\": 5,\n  \"start_time\": 0,\n  \"end_time\": 5,\n  \"start_time_unit\": \"hour\",\n  \"end_time_unit\": \"minute\",\n  \"",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-141",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 76.436101,
+      "first_frame_s": null,
+      "truth": [
+        [
+          6700,
+          16400
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            25,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-142",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 59.466999,
+      "first_frame_s": null,
+      "truth": [
+        [
+          6900,
+          11500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-143",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 76.689254,
+      "first_frame_s": null,
+      "truth": [
+        [
+          22700,
+          32000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            27,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-144",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 61.527863,
+      "first_frame_s": null,
+      "truth": [
+        [
+          17800,
+          27200
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-145",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 76.135349,
+      "first_frame_s": null,
+      "truth": [
+        [
+          4700,
+          18200
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            17,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-146",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 37.172906,
+      "first_frame_s": null,
+      "truth": [
+        [
+          14000,
+          18000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            22,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-147",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 52.234997,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          8500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-148",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.443707,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          14500
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            31,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "sta-149",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.743495,
+      "first_frame_s": null,
+      "truth": [
+        [
+          16800,
+          30400
+        ]
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "metrics": {
+        "groups": 150,
+        "gold": 150,
+        "reported": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 150,
+        "precision": null,
+        "recall": 0.0,
+        "matched_iou": null,
+        "iou_per_reference": 0.0,
+        "mean_best_iou_at_1": 0.0,
+        "supported_fraction": null
+      }
+    }
+  ],
+  "corpus": {
+    "split": "charades-sta-test-small",
+    "revision": "64f4545c5c6d15e0983ca50d7af0ec3282b79e33",
+    "labels_sha256": "1ad4fbe39e819761c7b456fb30650ed8a2f3cd64b38e1043fdf2066e1ca8911e",
+    "videos_sha256": "434b2388e356342c3cda766bdda810d48413fadd2235ff63cd65a9a54d025808",
+    "videos": {
+      "sta-000": "WM2J7.mp4",
+      "sta-001": "FAO7J.mp4",
+      "sta-002": "KCRQU.mp4",
+      "sta-003": "SW5TC.mp4",
+      "sta-004": "4BEZX.mp4",
+      "sta-005": "VU996.mp4",
+      "sta-006": "JVLAZ.mp4",
+      "sta-007": "NBKCK.mp4",
+      "sta-008": "F66WG.mp4",
+      "sta-009": "SVIXG.mp4",
+      "sta-010": "CG83G.mp4",
+      "sta-011": "A3XXB.mp4",
+      "sta-012": "P8G8V.mp4",
+      "sta-013": "K8OB6.mp4",
+      "sta-014": "874F1.mp4",
+      "sta-015": "E002I.mp4",
+      "sta-016": "LFPWI.mp4",
+      "sta-017": "BFH78.mp4",
+      "sta-018": "RKJ0C.mp4",
+      "sta-019": "PAW5E.mp4",
+      "sta-020": "QQMY8.mp4",
+      "sta-021": "C1DK7.mp4",
+      "sta-022": "OZ02A.mp4",
+      "sta-023": "DCRI5.mp4",
+      "sta-024": "XRG9K.mp4",
+      "sta-025": "UOZES.mp4",
+      "sta-026": "HXUI5.mp4",
+      "sta-027": "PXY5Q.mp4",
+      "sta-028": "WM6RQ.mp4",
+      "sta-029": "XSVLL.mp4",
+      "sta-030": "V1WN7.mp4",
+      "sta-031": "P8G8V.mp4",
+      "sta-032": "TZ9FE.mp4",
+      "sta-033": "MA6GY.mp4",
+      "sta-034": "BZ5N5.mp4",
+      "sta-035": "ZPRJH.mp4",
+      "sta-036": "C46TD.mp4",
+      "sta-037": "3YQE2.mp4",
+      "sta-038": "UQJ5W.mp4",
+      "sta-039": "CIUVA.mp4",
+      "sta-040": "T63X2.mp4",
+      "sta-041": "UMTLM.mp4",
+      "sta-042": "TFWNO.mp4",
+      "sta-043": "WD35N.mp4",
+      "sta-044": "XRG9K.mp4",
+      "sta-045": "J6JNK.mp4",
+      "sta-046": "VU996.mp4",
+      "sta-047": "BYP85.mp4",
+      "sta-048": "BI6Y4.mp4",
+      "sta-049": "X8JVY.mp4",
+      "sta-050": "G30NS.mp4",
+      "sta-051": "120YL.mp4",
+      "sta-052": "0WYBK.mp4",
+      "sta-053": "OWRDE.mp4",
+      "sta-054": "30K2N.mp4",
+      "sta-055": "3LN8C.mp4",
+      "sta-056": "VXJS4.mp4",
+      "sta-057": "0O6RK.mp4",
+      "sta-058": "UR5TU.mp4",
+      "sta-059": "VU996.mp4",
+      "sta-060": "URK3G.mp4",
+      "sta-061": "RKJ0C.mp4",
+      "sta-062": "7V4NJ.mp4",
+      "sta-063": "LLE9B.mp4",
+      "sta-064": "C6INR.mp4",
+      "sta-065": "O1LMX.mp4",
+      "sta-066": "BO12I.mp4",
+      "sta-067": "12XD3.mp4",
+      "sta-068": "TESF6.mp4",
+      "sta-069": "YMJ6E.mp4",
+      "sta-070": "ZNQVC.mp4",
+      "sta-071": "E002I.mp4",
+      "sta-072": "ATV2F.mp4",
+      "sta-073": "YOCRB.mp4",
+      "sta-074": "1F706.mp4",
+      "sta-075": "UOZES.mp4",
+      "sta-076": "UKSCV.mp4",
+      "sta-077": "BEAAA.mp4",
+      "sta-078": "U502L.mp4",
+      "sta-079": "VXZBA.mp4",
+      "sta-080": "DUSJO.mp4",
+      "sta-081": "NB0IB.mp4",
+      "sta-082": "RVVDR.mp4",
+      "sta-083": "7IPW7.mp4",
+      "sta-084": "1FIGA.mp4",
+      "sta-085": "WKVWF.mp4",
+      "sta-086": "TNDT2.mp4",
+      "sta-087": "QMHK8.mp4",
+      "sta-088": "EZRQW.mp4",
+      "sta-089": "14HG1.mp4",
+      "sta-090": "X817Z.mp4",
+      "sta-091": "VFAE3.mp4",
+      "sta-092": "3VH9O.mp4",
+      "sta-093": "DAA3F.mp4",
+      "sta-094": "MZ3X9.mp4",
+      "sta-095": "RX7TC.mp4",
+      "sta-096": "OB660.mp4",
+      "sta-097": "URAIM.mp4",
+      "sta-098": "PTAZ9.mp4",
+      "sta-099": "H608V.mp4",
+      "sta-100": "D01MJ.mp4",
+      "sta-101": "1NJOQ.mp4",
+      "sta-102": "KJRR9.mp4",
+      "sta-103": "ZNQVC.mp4",
+      "sta-104": "RX7TC.mp4",
+      "sta-105": "48XER.mp4",
+      "sta-106": "51N2C.mp4",
+      "sta-107": "OQ54Y.mp4",
+      "sta-108": "LFPWI.mp4",
+      "sta-109": "Y44TV.mp4",
+      "sta-110": "4BIMI.mp4",
+      "sta-111": "8SXHK.mp4",
+      "sta-112": "36T5X.mp4",
+      "sta-113": "9O0NP.mp4",
+      "sta-114": "F3M1Q.mp4",
+      "sta-115": "NBMH9.mp4",
+      "sta-116": "ZX37G.mp4",
+      "sta-117": "GH19N.mp4",
+      "sta-118": "ZF7YA.mp4",
+      "sta-119": "VAV4C.mp4",
+      "sta-120": "735W9.mp4",
+      "sta-121": "OPSF8.mp4",
+      "sta-122": "O1LMX.mp4",
+      "sta-123": "F1LTO.mp4",
+      "sta-124": "KWHPI.mp4",
+      "sta-125": "YLEEO.mp4",
+      "sta-126": "U2AO1.mp4",
+      "sta-127": "OE243.mp4",
+      "sta-128": "S444Y.mp4",
+      "sta-129": "2AG8W.mp4",
+      "sta-130": "4BEZX.mp4",
+      "sta-131": "GG3K5.mp4",
+      "sta-132": "95GB4.mp4",
+      "sta-133": "AFCDN.mp4",
+      "sta-134": "X9M5B.mp4",
+      "sta-135": "OHOFG.mp4",
+      "sta-136": "X37P1.mp4",
+      "sta-137": "LLQBB.mp4",
+      "sta-138": "ZZ4GP.mp4",
+      "sta-139": "CQ435.mp4",
+      "sta-140": "4PEL7.mp4",
+      "sta-141": "17P5V.mp4",
+      "sta-142": "FQS7O.mp4",
+      "sta-143": "JDZV7.mp4",
+      "sta-144": "YQT32.mp4",
+      "sta-145": "PC7H2.mp4",
+      "sta-146": "6TC5G.mp4",
+      "sta-147": "OVFR0.mp4",
+      "sta-148": "4CAB5.mp4",
+      "sta-149": "W8CWW.mp4"
+    }
+  },
+  "job_id": 153435389134
+}

@@ -1,0 +1,81 @@
+name: Verify published desktop downloads
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: SHA-256 of the locally checked SHA256SUMS
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.ref_type == 'tag'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      EVENT_LENS_HOME: ${{ github.workspace }}/.work/runtime
+      EVENT_LENS_MANAGED: '1'
+      UV_NO_PROGRESS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download the release and verify every asset against the tag and local manifest
+        shell: bash
+        env:
+          EXPECTED: ${{ inputs.manifest }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --dir .work/release --repo "$GITHUB_REPOSITORY"
+          python -m scripts.check_release .work/release "$EXPECTED"
+          python -m zipfile -e .work/release/Event-Lens-trials.zip .work/trials
+          root='.work/Published build'
+          mkdir -p "$root"
+          case "$RUNNER_OS" in
+            Windows) python -m zipfile -e .work/release/Event-Lens-Windows.zip "$root" ;;
+            Linux) tar -xzf .work/release/Event-Lens-Linux.tar.gz -C "$root" ;;
+            macOS) ditto -x -k .work/release/Event-Lens-macOS.zip "$root" ;;
+          esac
+      - name: Install the Windows download
+        if: runner.os == 'Windows'
+        shell: cmd
+        working-directory: .work/Published build/Event-Lens
+        run: call Install.cmd
+      - name: Install the Linux download
+        if: runner.os == 'Linux'
+        working-directory: .work/Published build/Event-Lens
+        run: sh install.sh
+      - name: Install the Mac download then launch without outbound network access
+        if: runner.os == 'macOS'
+        run: |
+          app="$PWD/.work/Published build/Event Lens.app"
+          codesign --verify --strict "$app"
+          exe="$app/Contents/MacOS/EventLens"
+          lipo "$exe" -verify_arch arm64 x86_64
+          export EVENT_LENS_VERIFICATION_DIRECTORY="$EVENT_LENS_HOME"
+          "$exe" --verify-bundle
+          sandbox-exec -p '(version 1)(allow default)(deny network-outbound)' "$exe" --verify-bundle
+      - name: Use the installed engine and the exact published MP4s and rule
+        shell: bash
+        run: |
+          root="$PWD/.work/Published build/Event-Lens/.runtime/app"
+          case "$RUNNER_OS" in
+            Windows) exe="$root/Scripts/python.exe" ;;
+            Linux) exe="$root/bin/python" ;;
+            macOS) exe=$(find "$EVENT_LENS_HOME" -name python -path '*/.runtime/app/bin/python' -print -quit) ;;
+          esac
+          test -x "$exe"
+          accept="$PWD/scripts/accept.py"
+          supplied="$PWD/.work/trials"
+          cd "$RUNNER_TEMP"
+          "$exe" -c 'from eventlens import models; assert "site-packages" in models.__file__; assert set(models.available()) == set(models.ARTIFACTS)'
+          "$exe" "$accept" published --rule "$supplied/tone-flash.json" --fixtures "$supplied" --pace
+          echo "::notice title=Release replay::All five models installed and both published trials passed in saved and paced replay modes"

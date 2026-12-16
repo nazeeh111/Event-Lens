@@ -157,7 +157,7 @@ function edit(part,group,idx) {
   if(part.lane==='frame'){
     const label=el('label','',part.positive.length+' positive · '+(part.negative?.length||0)+' negative')
     const threshold=el('input')
-    Object.assign(threshold,{type:'number',step:'.01',min:'0',max:'1',value:part.threshold??.91})
+    Object.assign(threshold,{type:'number',step:'.0001',min:'0',max:'1',value:part.threshold??.91})
     threshold.setAttribute('aria-label','Minimum similarity')
     threshold.oninput=()=>{part.threshold=Number(threshold.value);invalidate()}
     label.append(el('div','hint','Minimum similarity'),threshold)

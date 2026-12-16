@@ -4,7 +4,7 @@ Rebuild these tables with `python -m bench.report` from the checked-in [numeric 
 
 ## What changed the result
 
-On 150 externally labeled description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28** and VidXP scene hit **50**. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.
+On 150 externally labeled description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28**, direct Qwen hit **45**, VidXP scene hit **50** and VidXP action hit **105**. The last system returned almost the entire recording on average. Check the [first result and duration](#how-much-footage-did-each-system-return) before interpreting those counts. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.
 
 On the generated signal sequences, enforcing order removed **12 false positives**. Indexing preserved all the same intervals as a fresh decode. The gain from persistence was avoiding repeat analysis when changing the rule.
 
@@ -29,7 +29,9 @@ Eleven recordings have multiple queries. Rows 12 and 31 share a video and refere
 | Whisper · word overlap | 1/34 | 0.029 | 0.007 | 0.753 | 0.005 | 0.024 | — |
 | Frame + transcript | 28/607 | 0.046 | 0.187 | 0.660 | 0.123 | 0.175 | 27/607 |
 | VidXP · scene | 50/500 | 0.100 | 0.333 | 0.703 | 0.234 | 0.309 | 49/500 |
+| VidXP · action | 105/611 | 0.172 | 0.700 | 0.690 | 0.483 | 0.420 | — |
 | Qwen3-VL-2B · direct | 45/119 | 0.378 | 0.300 | 0.699 | 0.210 | 0.311 | — |
+| SmolVLM2-256M · direct | 0/0 | — | 0.000 | — | 0.000 | 0.000 | — |
 
 | Method | Queries with results | Query p50 ms | First frame p50 ms | First frame p95 ms |
 | --- | --- | --- | --- | --- |
@@ -38,7 +40,27 @@ Eleven recordings have multiple queries. Rows 12 and 31 share a video and refere
 | Whisper · word overlap | 27/150 | 0.8 | 64.4 | 334.5 |
 | Frame + transcript | 150/150 | 5.8 | 90.4 | 298.3 |
 | VidXP · scene | 150/150 | 123.3 | 215.9 | 490.7 |
+| VidXP · action | 150/150 | 123.5 | 199.5 | 481.1 |
 | Qwen3-VL-2B · direct | 119/150 | 42,001.3 | 42,422.2 | 45,809.7 |
+| SmolVLM2-256M · direct | 0/150 | 69,057.6 | — | — |
+
+### How much footage did each system return?
+
+We added this diagnostic after seeing the VidXP action results. Mean time shown averages the union of returned intervals divided by each video's duration, clipped to the recording. The hit columns count queries out of 150. Random first is the expected hit count from uniformly choosing one interval among that method's returns for each query, with empty responses counted as misses.
+
+| System | Returned | Mean time shown | All hits | First hits | Random first | Top 1 IoU |
+| --- | --- | --- | --- | --- | --- | --- |
+| Event Lens · visual ranking | 610 | 27.8% | 27 | 21 | 10.1 | 0.174 |
+| CLIP · one frame/s | 610 | 27.8% | 28 | 21 | 10.3 | 0.174 |
+| Whisper · word overlap | 34 | 3.5% | 1 | 1 | 1.0 | 0.024 |
+| Frame + transcript | 607 | 28.5% | 28 | 21 | 10.3 | 0.175 |
+| VidXP · scene | 500 | 30.0% | 50 | 45 | 26.5 | 0.309 |
+| VidXP · action | 611 | 98.6% | 105 | 63 | 27.5 | 0.420 |
+| Qwen3-VL-2B · direct | 119 | 22.2% | 45 | 45 | 45.0 | 0.311 |
+| SmolVLM2-256M · direct | 0 | 0.0% | 0 | 0 | 0.0 | 0.000 |
+| First five 8 s blocks · no query | 612 | 99.1% | 106 | 49 | 27.8 | 0.279 |
+
+A control returning up to five consecutive eight-second blocks from time zero gets 106 hits without language or pixels. VidXP action gets 105 with its native proposals. The order matters. VidXP action places a correct interval first on 63 queries, compared with 49 for the chronological control and about 28 expected from its own proposals in random order. Qwen returns at most one usable interval on this test. SmolVLM2 produced no valid intervals under the fixed parser. A failed output format cannot establish whether the model understood the recording.
 
 ### Resource cost on the description set
 
@@ -46,7 +68,9 @@ Eleven recordings have multiple queries. Rows 12 and 31 share a video and refere
 | --- | --- | --- | --- | --- | --- |
 | [Event Lens + frame and speech controls](results/charades-lens.json) | 12.1 | 403.19 | 10.33× | 545.5 | 688.3 |
 | [VidXP scene](results/charades-vidxp.json) | 22.1 | 2393.60 | 1.74× | 1,984.7 | 2,260.4 |
+| [VidXP action](results/charades-vidxp-action.json) | 18.9 | 9599.91 | 0.43× | 3,636.9 | 3,636.9 |
 | [Qwen3-VL-2B](results/charades-qwen.json) | 27.6 | — | — | 15,117.0 | 15,117.0 |
+| [SmolVLM2-256M](results/charades-smolvlm2.json) | 16.1 | — | — | 15,187.6 | 15,187.6 |
 
 Event Lens reported 387 ms of uncovered time in 4,165.01 seconds. Decode coverage describes availability to the detector. It is not recall. Other systems do not expose a comparable gap ledger. [First pass and timestamp repair](../bench/PROTOCOL.md#held-out-descriptions).
 
@@ -62,6 +86,38 @@ The first comparison prompted a [separate CPU experiment](https://github.com/naz
 | [SigLIP2 INT8](results/paired-siglip2.json) | 12/533 | 0.023 | 0.094 | 0.130 | 0.671 | 0.021 | 111.5 | 262.2 | 804.5 |
 
 We kept CLIP. The tested quantized SigLIP2 variant missed the [selection criteria](../bench/PROTOCOL.md#follow-up-visual-encoder-test) on hits, precision and top-one overlap. This result applies to the tested export and preprocessing. VidXP uses a different implementation and pipeline.
+
+## Two-action rules on held-out video
+
+Each set uses 64 new recordings, disjoint from each other and both earlier tests. The [selection procedure](../bench/PROTOCOL.md#held-out-event-rules-and-example-clips) pairs two externally labeled actions per recording. The interval between their onsets is a derived target. Each rule orders the two descriptions within 20 seconds. It searches the target video, then processes the same bytes in order without seeing the index. The action match threshold was 0.24 in both tests, fixed before scoring.
+
+| Set · path | Hits / results | Precision | Recall | Hit IoU | IoU / ref | Both cues / results | Identical IDs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [A · stored](results/events.json) | 8/46 | 0.174 | 0.125 | 0.662 | 0.083 | 3/46 | 64/64 |
+| [A · replay](results/events.json) | 8/46 | 0.174 | 0.125 | 0.662 | 0.083 | 3/46 | 64/64 |
+| [B · stored](results/events-paired.json) | 9/49 | 0.184 | 0.141 | 0.714 | 0.100 | 3/49 | 64/64 |
+| [B · replay](results/events-paired.json) | 9/49 | 0.184 | 0.141 | 0.714 | 0.100 | 3/49 | 64/64 |
+
+The evidence column counts one-to-one interval hits with each cited observation inside its corresponding annotated action. Repeated but unannotated actions may count as false positives. The last column counts videos with identical ordered event lists, including empty lists. Agreement alone says little about accuracy.
+
+| Set | Media s | Index s | Rate | Query p50 ms | Frame p50 ms | Replay s | Index gap ms | Replay gap ms | Tree MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | 1,872.8 | 142.2 | 13.17× | 20.7 | 81.4 | 138.7 | 555 | 448 | 621.7 |
+| B | 1,881.0 | 147.7 | 12.73× | 20.4 | 70.4 | 145.0 | 701 | 601 | 620.6 |
+
+Index and replay use the CPU scene encoder and built-in signal path. Replay time is for unpaced inference with no evidence writer. The medians are warm queries on a single recording. The process tree includes the clip tests.
+
+## Example clips across the collection
+
+Each MP4 query is a four-second excerpt exported at 30% of its source's duration. Search all 64 recordings. Score source identity once per returned file per query. The separate localization column requires at least one match on the correct source with **all** its observed landmarks inside the original excerpt. A single frame can identify a source even if it fails to locate the excerpt.
+
+| Set · builder | Correct / files | File precision | File recall | Localized | Single cue queries | Search p50 ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| [A · original](results/events.json) | 48/50 | 0.960 | 0.750 | 2/64 | 24 | 577.8 |
+| [B · original](results/events-paired.json) | 44/54 | 0.815 | 0.688 | 2/64 | 28 | 519.0 |
+| [B · centered](results/events-paired.json) | 44/44 | 1.000 | 0.688 | 20/64 | 11 | 589.6 |
+
+In set A, the app often identified the right recording at an unrelated time. In the [paired follow-up](../bench/PROTOCOL.md#paired-clip-follow-up), both builders query the same bytes and the same index. Search time includes constructing the example, excluding export and playback. The original builder runs first. In set B the centered landmarks met the selection criteria. The same number of correct files were found, localization improved from 2 to 20 of 64, and ten wrong-file returns were eliminated. These results concern excerpts of indexed recordings. They cannot establish recognition across unrelated camera views.
 
 ## Initial public pilot
 
@@ -148,11 +204,11 @@ The [installer measurements](results/desktop.json) come from fresh source instal
 
 | Window and job | Sample to playable ms | Second match seek ms | Playback |
 | --- | --- | --- | --- |
-| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49820988179/job/153503006967) | 6157 | 111 | MP4 |
-| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49820988179/job/153503006212) | 2636 | 16 | WebM |
-| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49820988179/job/153503006701) | 2334 | 34 | MP4 |
+| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539559664) | 6310 | 121 | MP4 |
+| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539559539) | 2694 | 14 | WebM |
+| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539558970) | 2240 | 59 | MP4 |
 
-The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49817992100/job/153492375525) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.
+The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539558970) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.
 
 ## Two-hour indexing
 

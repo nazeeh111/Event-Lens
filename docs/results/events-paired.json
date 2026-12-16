@@ -1,0 +1,4678 @@
+{
+  "offset": 64,
+  "archive_sha256": "86857f45f73792d5d313680ddbe95608d510b3dc2316cddb8eeca95adbe8e950",
+  "labels_sha256": "fab341679c20b0917173dcffffde367a71113fe63f3a645558cef2ebfbfefb55",
+  "rows": [
+    {
+      "file": "WZDXS.mp4",
+      "source": "a3336fb19aa734b38464a9cc034dc86002bbfb18535dfd6eb99a5a1c6f3fdb19",
+      "duration_ms": 36080,
+      "index_s": 2.222602,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020425,
+        "first_frame_s": null,
+        "stream_s": 2.020521,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10824,
+          14824
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            0,
+            9006,
+            10026
+          ],
+          [
+            0,
+            10507,
+            12008
+          ],
+          [
+            0,
+            19032,
+            23055
+          ]
+        ],
+        "example_s": 0.222241,
+        "query_s": 0.250033
+      },
+      "clip": {
+        "excerpt": [
+          10824,
+          14824
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            0,
+            9006,
+            14049
+          ]
+        ],
+        "example_s": 0.211681,
+        "query_s": 0.325363
+      },
+      "annotation_rows": [
+        3567,
+        3568
+      ],
+      "cues": [
+        [
+          0,
+          10300
+        ],
+        [
+          13500,
+          20200
+        ]
+      ]
+    },
+    {
+      "file": "AKO6M.mp4",
+      "source": "188c347e24bbb60403fe6d66770115228ba5e0939df0b59117cb3b5b8fb9e0a9",
+      "duration_ms": 18650,
+      "index_s": 1.854,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.017524,
+        "first_frame_s": null,
+        "stream_s": 1.833046,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          5595,
+          9595
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            1,
+            1500,
+            1500
+          ]
+        ],
+        "example_s": 0.4778,
+        "query_s": 0.207287
+      },
+      "clip": {
+        "excerpt": [
+          5595,
+          9595
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            1,
+            3000,
+            8500
+          ]
+        ],
+        "example_s": 0.571637,
+        "query_s": 0.250132
+      },
+      "annotation_rows": [
+        18,
+        19
+      ],
+      "cues": [
+        [
+          0,
+          8800
+        ],
+        [
+          12700,
+          19900
+        ]
+      ]
+    },
+    {
+      "file": "AHBE8.mp4",
+      "source": "6b426d481b58a979d3ef8258596e09749e60970e1e2d5b5d8440d89931bbcb8f",
+      "duration_ms": 28510,
+      "index_s": 2.469509,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.025446,
+        "first_frame_s": null,
+        "stream_s": 2.391288,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          8553,
+          12553
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            2,
+            2007,
+            2007
+          ],
+          [
+            2,
+            22010,
+            22010
+          ],
+          [
+            2,
+            25523,
+            25523
+          ],
+          [
+            12,
+            5506,
+            5506
+          ],
+          [
+            12,
+            10010,
+            10010
+          ]
+        ],
+        "example_s": 0.345303,
+        "query_s": 0.203356
+      },
+      "clip": {
+        "excerpt": [
+          8553,
+          12553
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            2,
+            9032,
+            11507
+          ]
+        ],
+        "example_s": 0.441581,
+        "query_s": 0.334807
+      },
+      "annotation_rows": [
+        2431,
+        2427
+      ],
+      "cues": [
+        [
+          12700,
+          17800
+        ],
+        [
+          18100,
+          23500
+        ]
+      ]
+    },
+    {
+      "file": "6E8GP.mp4",
+      "source": "686d7a6383321640b7a1374978a2d58c0691bc7e8124645227a8dd4ef74c9847",
+      "duration_ms": 32900,
+      "index_s": 1.780678,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.025278,
+        "first_frame_s": null,
+        "stream_s": 1.714056,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9870,
+          13870
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            3,
+            9655,
+            12600
+          ]
+        ],
+        "example_s": 0.192119,
+        "query_s": 0.283327
+      },
+      "clip": {
+        "excerpt": [
+          9870,
+          13870
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.204262,
+        "query_s": 0.319596
+      },
+      "annotation_rows": [
+        3224,
+        3223
+      ],
+      "cues": [
+        [
+          1600,
+          8400
+        ],
+        [
+          10800,
+          18300
+        ]
+      ]
+    },
+    {
+      "file": "RAGOI.mp4",
+      "source": "b316de3321d85e1c11762506a051ffa9cfca4fa6a4bdc9e26ad265d2e3f07f6e",
+      "duration_ms": 10980,
+      "index_s": 0.813395,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.016776,
+        "first_frame_s": null,
+        "stream_s": 0.840326,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          3294,
+          7294
+        ],
+        "landmarks": 2,
+        "observations": [],
+        "example_s": 0.39885,
+        "query_s": 0.25786
+      },
+      "clip": {
+        "excerpt": [
+          3294,
+          7294
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.439012,
+        "query_s": 0.325767
+      },
+      "annotation_rows": [
+        2020,
+        2019
+      ],
+      "cues": [
+        [
+          2700,
+          7200
+        ],
+        [
+          7400,
+          12000
+        ]
+      ]
+    },
+    {
+      "file": "XGS3K.mp4",
+      "source": "e75fd04b52aca3eb61059f9c33f1097d09e3b6531358bf9db58b8f425dff8578",
+      "duration_ms": 22130,
+      "index_s": 1.454801,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.024439,
+        "first_frame_s": null,
+        "stream_s": 1.416995,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          6639,
+          10639
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.130658,
+        "query_s": 0.321139
+      },
+      "clip": {
+        "excerpt": [
+          6639,
+          10639
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.144159,
+        "query_s": 0.325337
+      },
+      "annotation_rows": [
+        1036,
+        1035
+      ],
+      "cues": [
+        [
+          1300,
+          9300
+        ],
+        [
+          12600,
+          20500
+        ]
+      ]
+    },
+    {
+      "file": "6OQYV.mp4",
+      "source": "4814943cc86f0e3e38f53f2263150b4979ff67f664bdd9d9be7d98141578b170",
+      "duration_ms": 15560,
+      "index_s": 1.449629,
+      "action": {
+        "saved": [
+          [
+            1000,
+            2000
+          ],
+          [
+            3000,
+            5000
+          ],
+          [
+            6000,
+            7000
+          ],
+          [
+            8000,
+            12000
+          ]
+        ],
+        "replay": [
+          [
+            1000,
+            2000
+          ],
+          [
+            3000,
+            5000
+          ],
+          [
+            6000,
+            7000
+          ],
+          [
+            8000,
+            12000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.018001,
+        "first_frame_s": 0.096955,
+        "stream_s": 1.404953,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          4668,
+          8668
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            6,
+            3000,
+            4000
+          ]
+        ],
+        "example_s": 0.413383,
+        "query_s": 0.246315
+      },
+      "clip": {
+        "excerpt": [
+          4668,
+          8668
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            6,
+            4500,
+            8000
+          ]
+        ],
+        "example_s": 0.488874,
+        "query_s": 0.286575
+      },
+      "annotation_rows": [
+        3017,
+        3016
+      ],
+      "cues": [
+        [
+          0,
+          4300
+        ],
+        [
+          10800,
+          16000
+        ]
+      ]
+    },
+    {
+      "file": "9U82D.mp4",
+      "source": "bf79803a803f99eff492593ab1d2fb6d4d369eb4cfaaf46bf7ecc07cb604f5bb",
+      "duration_ms": 34640,
+      "index_s": 2.240197,
+      "action": {
+        "saved": [
+          [
+            1000,
+            4000
+          ],
+          [
+            5000,
+            6000
+          ],
+          [
+            7000,
+            17000
+          ],
+          [
+            18000,
+            29000
+          ],
+          [
+            30000,
+            34000
+          ]
+        ],
+        "replay": [
+          [
+            1000,
+            4000
+          ],
+          [
+            5000,
+            6000
+          ],
+          [
+            7000,
+            17000
+          ],
+          [
+            18000,
+            29000
+          ],
+          [
+            30000,
+            34000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.024578,
+        "first_frame_s": 0.056246,
+        "stream_s": 2.165602,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10392,
+          14392
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.138212,
+        "query_s": 0.283062
+      },
+      "clip": {
+        "excerpt": [
+          10392,
+          14392
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            7,
+            11000,
+            13500
+          ]
+        ],
+        "example_s": 0.162072,
+        "query_s": 0.318347
+      },
+      "annotation_rows": [
+        1058,
+        1059
+      ],
+      "cues": [
+        [
+          13800,
+          19700
+        ],
+        [
+          24500,
+          36000
+        ]
+      ]
+    },
+    {
+      "file": "ZZ3HT.mp4",
+      "source": "854d828eb66fc1f0fed2b4a6e5404bc484891199ae37841d0e9fbf0e291877f6",
+      "duration_ms": 35130,
+      "index_s": 2.912174,
+      "action": {
+        "saved": [
+          [
+            1001,
+            6006
+          ]
+        ],
+        "replay": [
+          [
+            1001,
+            6006
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.019935,
+        "first_frame_s": 0.045309,
+        "stream_s": 2.421192,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10539,
+          14539
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            8,
+            2502,
+            4004
+          ],
+          [
+            8,
+            26026,
+            28528
+          ]
+        ],
+        "example_s": 0.202173,
+        "query_s": 0.244328
+      },
+      "clip": {
+        "excerpt": [
+          10539,
+          14539
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            8,
+            11011,
+            12512
+          ]
+        ],
+        "example_s": 0.225669,
+        "query_s": 0.277996
+      },
+      "annotation_rows": [
+        1236,
+        1237
+      ],
+      "cues": [
+        [
+          2400,
+          8000
+        ],
+        [
+          8200,
+          16400
+        ]
+      ]
+    },
+    {
+      "file": "Y2EID.mp4",
+      "source": "b1612f4fa85308ae100f0184804eb1c3b409b4fad2fd24e2fb8f5f6b10892abc",
+      "duration_ms": 21970,
+      "index_s": 1.483761,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.017221,
+        "first_frame_s": null,
+        "stream_s": 1.447493,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          6591,
+          10591
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            9,
+            6520,
+            9520
+          ]
+        ],
+        "example_s": 0.266237,
+        "query_s": 0.31816
+      },
+      "clip": {
+        "excerpt": [
+          6591,
+          10591
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            9,
+            7000,
+            10000
+          ]
+        ],
+        "example_s": 0.309981,
+        "query_s": 0.321654
+      },
+      "annotation_rows": [
+        2225,
+        2227
+      ],
+      "cues": [
+        [
+          4800,
+          10500
+        ],
+        [
+          14000,
+          19800
+        ]
+      ]
+    },
+    {
+      "file": "UUF84.mp4",
+      "source": "6539c4166c11942efbfad3460b9907f4367a5b8f892286fe8a0eb9f25dab8f33",
+      "duration_ms": 31950,
+      "index_s": 2.175188,
+      "action": {
+        "saved": [
+          [
+            1000,
+            10000
+          ]
+        ],
+        "replay": [
+          [
+            1000,
+            10000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.024915,
+        "first_frame_s": 0.067949,
+        "stream_s": 2.075691,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9585,
+          13585
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.179028,
+        "query_s": 0.320873
+      },
+      "clip": {
+        "excerpt": [
+          9585,
+          13585
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.204349,
+        "query_s": 0.331755
+      },
+      "annotation_rows": [
+        2161,
+        2162
+      ],
+      "cues": [
+        [
+          12200,
+          22800
+        ],
+        [
+          24500,
+          33000
+        ]
+      ]
+    },
+    {
+      "file": "D4D2T.mp4",
+      "source": "37556f943abea82095548e14ebe405588cade58fd91165277d55a2ee9170b048",
+      "duration_ms": 23750,
+      "index_s": 1.495616,
+      "action": {
+        "saved": [
+          [
+            1022,
+            7030
+          ],
+          [
+            10035,
+            11056
+          ],
+          [
+            14001,
+            15022
+          ]
+        ],
+        "replay": [
+          [
+            1022,
+            7030
+          ],
+          [
+            10035,
+            11056
+          ],
+          [
+            14001,
+            15022
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.020319,
+        "first_frame_s": 0.06925,
+        "stream_s": 1.451841,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          7125,
+          11125
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            11,
+            541,
+            1022
+          ],
+          [
+            11,
+            2043,
+            2524
+          ],
+          [
+            11,
+            6009,
+            6550
+          ],
+          [
+            11,
+            16044,
+            17005
+          ],
+          [
+            11,
+            18027,
+            19048
+          ]
+        ],
+        "example_s": 0.217147,
+        "query_s": 0.243998
+      },
+      "clip": {
+        "excerpt": [
+          7125,
+          11125
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            11,
+            6550,
+            10516
+          ]
+        ],
+        "example_s": 0.243788,
+        "query_s": 0.279855
+      },
+      "annotation_rows": [
+        1106,
+        1103
+      ],
+      "cues": [
+        [
+          2800,
+          12900
+        ],
+        [
+          13900,
+          25000
+        ]
+      ]
+    },
+    {
+      "file": "9RRED.mp4",
+      "source": "a7798a56835ccd7f60d6d288dc3108b3a7281b2955f5675f8b0df8a159086a7d",
+      "duration_ms": 30720,
+      "index_s": 2.667576,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020914,
+        "first_frame_s": null,
+        "stream_s": 3.07721,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9216,
+          13216
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            12,
+            3003,
+            3504
+          ]
+        ],
+        "example_s": 0.390245,
+        "query_s": 0.249521
+      },
+      "clip": {
+        "excerpt": [
+          9216,
+          13216
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            12,
+            9510,
+            12512
+          ]
+        ],
+        "example_s": 0.450659,
+        "query_s": 0.318294
+      },
+      "annotation_rows": [
+        558,
+        557
+      ],
+      "cues": [
+        [
+          18300,
+          25300
+        ],
+        [
+          25500,
+          32000
+        ]
+      ]
+    },
+    {
+      "file": "ULD0T.mp4",
+      "source": "bd27203d017e379aa2f0b3820b929a1c59a486cc43b1f45b8162b70f24e4e751",
+      "duration_ms": 30370,
+      "index_s": 2.639499,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.022574,
+        "first_frame_s": null,
+        "stream_s": 2.637813,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9111,
+          13111
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.398599,
+        "query_s": 0.326216
+      },
+      "clip": {
+        "excerpt": [
+          9111,
+          13111
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.479271,
+        "query_s": 0.325006
+      },
+      "annotation_rows": [
+        921,
+        920
+      ],
+      "cues": [
+        [
+          0,
+          2800
+        ],
+        [
+          5000,
+          14300
+        ]
+      ]
+    },
+    {
+      "file": "JEB7V.mp4",
+      "source": "1c77f0bfb37e12dc348a00a8a3b3ec0104f9cbbb99d67b0859b1b7458d837c63",
+      "duration_ms": 31020,
+      "index_s": 2.668353,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020936,
+        "first_frame_s": null,
+        "stream_s": 2.651401,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9306,
+          13306
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            14,
+            0,
+            0
+          ]
+        ],
+        "example_s": 0.362559,
+        "query_s": 0.201813
+      },
+      "clip": {
+        "excerpt": [
+          9306,
+          13306
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            14,
+            0,
+            0
+          ],
+          [
+            14,
+            14000,
+            14000
+          ],
+          [
+            14,
+            15500,
+            15500
+          ],
+          [
+            14,
+            21500,
+            21500
+          ],
+          [
+            14,
+            26500,
+            26500
+          ]
+        ],
+        "example_s": 0.407052,
+        "query_s": 0.204143
+      },
+      "annotation_rows": [
+        1555,
+        1557
+      ],
+      "cues": [
+        [
+          4200,
+          11500
+        ],
+        [
+          23100,
+          28200
+        ]
+      ]
+    },
+    {
+      "file": "ALJ7B.mp4",
+      "source": "dcd1ba6497a1aa5ad14d1c00278776da98cb44383c8d4f48371032040cc2ea99",
+      "duration_ms": 30440,
+      "index_s": 2.939865,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.02318,
+        "first_frame_s": null,
+        "stream_s": 2.961186,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9132,
+          13132
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.496022,
+        "query_s": 0.323196
+      },
+      "clip": {
+        "excerpt": [
+          9132,
+          13132
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.59591,
+        "query_s": 0.32652
+      },
+      "annotation_rows": [
+        3482,
+        3480
+      ],
+      "cues": [
+        [
+          2100,
+          9800
+        ],
+        [
+          17500,
+          31000
+        ]
+      ]
+    },
+    {
+      "file": "DOYQE.mp4",
+      "source": "8096ae3eb4771c7b6fe749e035f30f96f84cabbbbe010d66c296f40d17670b8a",
+      "duration_ms": 35620,
+      "index_s": 3.155951,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.02209,
+        "first_frame_s": null,
+        "stream_s": 3.147933,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10686,
+          14686
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            16,
+            0,
+            0
+          ],
+          [
+            16,
+            20500,
+            20500
+          ]
+        ],
+        "example_s": 0.436817,
+        "query_s": 0.208158
+      },
+      "clip": {
+        "excerpt": [
+          10686,
+          14686
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            16,
+            11000,
+            11000
+          ]
+        ],
+        "example_s": 0.513663,
+        "query_s": 0.21022
+      },
+      "annotation_rows": [
+        3187,
+        3186
+      ],
+      "cues": [
+        [
+          16900,
+          22300
+        ],
+        [
+          22800,
+          37000
+        ]
+      ]
+    },
+    {
+      "file": "MFGLZ.mp4",
+      "source": "89b36312d7b7d500d6431007a353b395e531b0d81dbda95c5df4df3b1cecba14",
+      "duration_ms": 36660,
+      "index_s": 3.198201,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020292,
+        "first_frame_s": null,
+        "stream_s": 3.228828,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10998,
+          14998
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            17,
+            0,
+            0
+          ],
+          [
+            17,
+            33501,
+            33501
+          ]
+        ],
+        "example_s": 0.3838,
+        "query_s": 0.203655
+      },
+      "clip": {
+        "excerpt": [
+          10998,
+          14998
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            17,
+            6017,
+            6017
+          ],
+          [
+            17,
+            8012,
+            8012
+          ]
+        ],
+        "example_s": 0.435674,
+        "query_s": 0.202579
+      },
+      "annotation_rows": [
+        3005,
+        3004
+      ],
+      "cues": [
+        [
+          0,
+          8600
+        ],
+        [
+          18700,
+          30400
+        ]
+      ]
+    },
+    {
+      "file": "AX46Z.mp4",
+      "source": "c28ca0461322dafb830022220c58f32bf0fe3659f9c4020332ccbd73e2671344",
+      "duration_ms": 31790,
+      "index_s": 2.95946,
+      "action": {
+        "saved": [
+          [
+            1006,
+            8011
+          ]
+        ],
+        "replay": [
+          [
+            1006,
+            8011
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.021703,
+        "first_frame_s": 0.118153,
+        "stream_s": 2.896554,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9537,
+          13537
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            18,
+            2011,
+            2514
+          ]
+        ],
+        "example_s": 0.485793,
+        "query_s": 0.24479
+      },
+      "clip": {
+        "excerpt": [
+          9537,
+          13537
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            18,
+            10022,
+            12000
+          ]
+        ],
+        "example_s": 0.608102,
+        "query_s": 0.280534
+      },
+      "annotation_rows": [
+        466,
+        464
+      ],
+      "cues": [
+        [
+          0,
+          8200
+        ],
+        [
+          12800,
+          28700
+        ]
+      ]
+    },
+    {
+      "file": "3JCEI.mp4",
+      "source": "c7b92c45ba82a907aafce05a423a84a17ec1d7043f12d72c6078572468dfc4f3",
+      "duration_ms": 19850,
+      "index_s": 1.363537,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.021526,
+        "first_frame_s": null,
+        "stream_s": 1.335452,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          5955,
+          9955
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            19,
+            0,
+            0
+          ]
+        ],
+        "example_s": 0.223254,
+        "query_s": 0.204219
+      },
+      "clip": {
+        "excerpt": [
+          5955,
+          9955
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.252218,
+        "query_s": 0.280969
+      },
+      "annotation_rows": [
+        3389,
+        3391
+      ],
+      "cues": [
+        [
+          300,
+          9400
+        ],
+        [
+          9600,
+          17800
+        ]
+      ]
+    },
+    {
+      "file": "6ZWSU.mp4",
+      "source": "1dd40857f5690dd81c5270a71b6620d0bb13c4ea3020e006896e5abf69a0162b",
+      "duration_ms": 30630,
+      "index_s": 2.667797,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020222,
+        "first_frame_s": null,
+        "stream_s": 2.700423,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9189,
+          13189
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            20,
+            1505,
+            3512
+          ],
+          [
+            20,
+            4014,
+            5519
+          ]
+        ],
+        "example_s": 0.4159,
+        "query_s": 0.244078
+      },
+      "clip": {
+        "excerpt": [
+          9189,
+          13189
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            20,
+            6020,
+            12509
+          ]
+        ],
+        "example_s": 0.495017,
+        "query_s": 0.3195
+      },
+      "annotation_rows": [
+        143,
+        145
+      ],
+      "cues": [
+        [
+          1400,
+          7200
+        ],
+        [
+          16200,
+          21800
+        ]
+      ]
+    },
+    {
+      "file": "DJ87X.mp4",
+      "source": "8143db79898f1871b65a4a56001ed2bc64c51db9dd0cf4065562dcce7c0c0ae6",
+      "duration_ms": 32180,
+      "index_s": 2.859362,
+      "action": {
+        "saved": [
+          [
+            13032,
+            16013
+          ],
+          [
+            17018,
+            30017
+          ]
+        ],
+        "replay": [
+          [
+            13032,
+            16013
+          ],
+          [
+            17018,
+            30017
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.017963,
+        "first_frame_s": 0.239515,
+        "stream_s": 2.938888,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9654,
+          13654
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            21,
+            8509,
+            10017
+          ]
+        ],
+        "example_s": 0.418221,
+        "query_s": 0.24324
+      },
+      "clip": {
+        "excerpt": [
+          9654,
+          13654
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.479537,
+        "query_s": 0.285372
+      },
+      "annotation_rows": [
+        313,
+        315
+      ],
+      "cues": [
+        [
+          0,
+          9600
+        ],
+        [
+          19200,
+          26800
+        ]
+      ]
+    },
+    {
+      "file": "SLAH4.mp4",
+      "source": "5c0413538f9700dac007bf661485b92e051c2628c8bc4fa903b76c5e250ce937",
+      "duration_ms": 15600,
+      "index_s": 1.114325,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.015484,
+        "first_frame_s": null,
+        "stream_s": 1.073472,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          4680,
+          8680
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            22,
+            0,
+            0
+          ]
+        ],
+        "example_s": 0.352503,
+        "query_s": 0.205353
+      },
+      "clip": {
+        "excerpt": [
+          4680,
+          8680
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            22,
+            4559,
+            7508
+          ]
+        ],
+        "example_s": 0.405906,
+        "query_s": 0.28404
+      },
+      "annotation_rows": [
+        2890,
+        2891
+      ],
+      "cues": [
+        [
+          0,
+          3900
+        ],
+        [
+          10000,
+          15300
+        ]
+      ]
+    },
+    {
+      "file": "KZS5M.mp4",
+      "source": "3a9c63805063a9afc3afcc6efdfb7e1b882ee601daca3e62b44c05897c64bf6c",
+      "duration_ms": 35880,
+      "index_s": 2.257582,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.017384,
+        "first_frame_s": null,
+        "stream_s": 2.215194,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10764,
+          14764
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.191141,
+        "query_s": 0.322715
+      },
+      "clip": {
+        "excerpt": [
+          10764,
+          14764
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.224508,
+        "query_s": 0.316782
+      },
+      "annotation_rows": [
+        958,
+        955
+      ],
+      "cues": [
+        [
+          2100,
+          8500
+        ],
+        [
+          22000,
+          36800
+        ]
+      ]
+    },
+    {
+      "file": "IBWAW.mp4",
+      "source": "6a86e18f947825efa9bea9b12f09025669cd80651862e271927d360fd05bd3c9",
+      "duration_ms": 30790,
+      "index_s": 2.353663,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.018546,
+        "first_frame_s": null,
+        "stream_s": 2.193051,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9237,
+          13237
+        ],
+        "landmarks": 2,
+        "observations": [],
+        "example_s": 0.251759,
+        "query_s": 0.247502
+      },
+      "clip": {
+        "excerpt": [
+          9237,
+          13237
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.286231,
+        "query_s": 0.32084
+      },
+      "annotation_rows": [
+        2999,
+        2996
+      ],
+      "cues": [
+        [
+          1400,
+          9400
+        ],
+        [
+          17500,
+          23300
+        ]
+      ]
+    },
+    {
+      "file": "VINM0.mp4",
+      "source": "f783dd899de0d4c1d06e6e0d80fc165925ac9f873a0623a5e96967959fbd2cc5",
+      "duration_ms": 35180,
+      "index_s": 2.420605,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.015805,
+        "first_frame_s": null,
+        "stream_s": 2.384195,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10554,
+          14554
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            25,
+            0,
+            0
+          ]
+        ],
+        "example_s": 0.223207,
+        "query_s": 0.206853
+      },
+      "clip": {
+        "excerpt": [
+          10554,
+          14554
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            25,
+            10010,
+            10010
+          ],
+          [
+            25,
+            13514,
+            13514
+          ],
+          [
+            25,
+            20020,
+            20020
+          ]
+        ],
+        "example_s": 0.231387,
+        "query_s": 0.207875
+      },
+      "annotation_rows": [
+        3599,
+        3603
+      ],
+      "cues": [
+        [
+          0,
+          8500
+        ],
+        [
+          15200,
+          31700
+        ]
+      ]
+    },
+    {
+      "file": "G2DIN.mp4",
+      "source": "2f9b2bc3750cbd5378ac8152862ee668a2dc32f61eb713a69ef0f25dab4120b5",
+      "duration_ms": 31790,
+      "index_s": 2.839296,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.022013,
+        "first_frame_s": null,
+        "stream_s": 2.902554,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9537,
+          13537
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            26,
+            8003,
+            8003
+          ]
+        ],
+        "example_s": 0.442638,
+        "query_s": 0.205891
+      },
+      "clip": {
+        "excerpt": [
+          9537,
+          13537
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            26,
+            10012,
+            13026
+          ]
+        ],
+        "example_s": 0.527593,
+        "query_s": 0.250362
+      },
+      "annotation_rows": [
+        1005,
+        1006
+      ],
+      "cues": [
+        [
+          6600,
+          15500
+        ],
+        [
+          23100,
+          33000
+        ]
+      ]
+    },
+    {
+      "file": "ODM20.mp4",
+      "source": "93c5fa8af22ab73546e10250cb5217a6d41addfb3593388ebde3101579459548",
+      "duration_ms": 29000,
+      "index_s": 1.933997,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.015257,
+        "first_frame_s": null,
+        "stream_s": 1.888103,
+        "gap_ms": 158,
+        "stream_gap_ms": 125
+      },
+      "original_clip": {
+        "excerpt": [
+          8700,
+          12700
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            27,
+            0,
+            0
+          ]
+        ],
+        "example_s": 0.188716,
+        "query_s": 0.208224
+      },
+      "clip": {
+        "excerpt": [
+          8700,
+          12700
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            27,
+            5000,
+            5000
+          ],
+          [
+            27,
+            15500,
+            15500
+          ]
+        ],
+        "example_s": 0.207475,
+        "query_s": 0.213864
+      },
+      "annotation_rows": [
+        1078,
+        1075
+      ],
+      "cues": [
+        [
+          5500,
+          13600
+        ],
+        [
+          21500,
+          30000
+        ]
+      ]
+    },
+    {
+      "file": "BIQGN.mp4",
+      "source": "40513133c93e11b85726a3cf5b01379fd216b87583c752cea86a8626bb3444ed",
+      "duration_ms": 30460,
+      "index_s": 2.194136,
+      "action": {
+        "saved": [
+          [
+            1001,
+            6006
+          ],
+          [
+            7007,
+            14014
+          ]
+        ],
+        "replay": [
+          [
+            1001,
+            6006
+          ],
+          [
+            7007,
+            14014
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.023686,
+        "first_frame_s": 0.069759,
+        "stream_s": 2.140478,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9138,
+          13138
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.154779,
+        "query_s": 0.285664
+      },
+      "clip": {
+        "excerpt": [
+          9138,
+          13138
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.13876,
+        "query_s": 0.289407
+      },
+      "annotation_rows": [
+        1027,
+        1028
+      ],
+      "cues": [
+        [
+          0,
+          5400
+        ],
+        [
+          12500,
+          17800
+        ]
+      ]
+    },
+    {
+      "file": "EF7Q9.mp4",
+      "source": "58e2b2646654ec6844e62ab8f10ba6bd3702ac3981049d1cbf3837b006429a26",
+      "duration_ms": 28490,
+      "index_s": 2.386746,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020887,
+        "first_frame_s": null,
+        "stream_s": 2.338609,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          8547,
+          12547
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            29,
+            8023,
+            11512
+          ]
+        ],
+        "example_s": 0.353959,
+        "query_s": 0.321638
+      },
+      "clip": {
+        "excerpt": [
+          8547,
+          12547
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            29,
+            9000,
+            12000
+          ]
+        ],
+        "example_s": 0.422513,
+        "query_s": 0.323664
+      },
+      "annotation_rows": [
+        1338,
+        1340
+      ],
+      "cues": [
+        [
+          6800,
+          13400
+        ],
+        [
+          14000,
+          20500
+        ]
+      ]
+    },
+    {
+      "file": "W292V.mp4",
+      "source": "e66d6c01dfff1a21e4db217e0316ef36d336c737b71f8e2269880e7d707ace46",
+      "duration_ms": 21290,
+      "index_s": 2.090314,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.017559,
+        "first_frame_s": null,
+        "stream_s": 2.0338,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          6387,
+          10387
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            30,
+            0,
+            6522
+          ],
+          [
+            30,
+            7027,
+            8002
+          ]
+        ],
+        "example_s": 0.457422,
+        "query_s": 0.245123
+      },
+      "clip": {
+        "excerpt": [
+          6387,
+          10387
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            30,
+            7027,
+            10019
+          ]
+        ],
+        "example_s": 0.546535,
+        "query_s": 0.333704
+      },
+      "annotation_rows": [
+        2223,
+        2220
+      ],
+      "cues": [
+        [
+          0,
+          10600
+        ],
+        [
+          12200,
+          19800
+        ]
+      ]
+    },
+    {
+      "file": "XXS99.mp4",
+      "source": "0426b3259361ff81c91d788150e2919ffe6e0c0945a732d8a9f7f5b0bfac9279",
+      "duration_ms": 29030,
+      "index_s": 1.930962,
+      "action": {
+        "saved": [
+          [
+            10020,
+            13034
+          ]
+        ],
+        "replay": [
+          [
+            10020,
+            13034
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.017244,
+        "first_frame_s": 0.049397,
+        "stream_s": 1.856761,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          8709,
+          12709
+        ],
+        "landmarks": 2,
+        "observations": [],
+        "example_s": 0.200612,
+        "query_s": 0.244548
+      },
+      "clip": {
+        "excerpt": [
+          8709,
+          12709
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.230272,
+        "query_s": 0.289977
+      },
+      "annotation_rows": [
+        1131,
+        1129
+      ],
+      "cues": [
+        [
+          13400,
+          18700
+        ],
+        [
+          19000,
+          30000
+        ]
+      ]
+    },
+    {
+      "file": "NBSPH.mp4",
+      "source": "bcf281dd3b9c0b8a34b6867f493555532a09ec6419c8fc70d50aa912c668688c",
+      "duration_ms": 30770,
+      "index_s": 2.062047,
+      "action": {
+        "saved": [
+          [
+            13000,
+            16000
+          ]
+        ],
+        "replay": [
+          [
+            13000,
+            16000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.025029,
+        "first_frame_s": 0.106703,
+        "stream_s": 2.017084,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9231,
+          13231
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            32,
+            9000,
+            12000
+          ]
+        ],
+        "example_s": 0.18225,
+        "query_s": 0.316311
+      },
+      "clip": {
+        "excerpt": [
+          9231,
+          13231
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.21068,
+        "query_s": 0.326447
+      },
+      "annotation_rows": [
+        103,
+        102
+      ],
+      "cues": [
+        [
+          11700,
+          17800
+        ],
+        [
+          26800,
+          32000
+        ]
+      ]
+    },
+    {
+      "file": "50E06.mp4",
+      "source": "ba107877395ade98089962733eae2aa79a53dcc792d2d0257dc6a0a2bbdcc520",
+      "duration_ms": 32230,
+      "index_s": 3.041766,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.017173,
+        "first_frame_s": null,
+        "stream_s": 2.94011,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9669,
+          13669
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            33,
+            0,
+            0
+          ],
+          [
+            33,
+            8522,
+            8522
+          ],
+          [
+            33,
+            25029,
+            25029
+          ]
+        ],
+        "example_s": 0.43068,
+        "query_s": 0.203981
+      },
+      "clip": {
+        "excerpt": [
+          9669,
+          13669
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            33,
+            10032,
+            12011
+          ]
+        ],
+        "example_s": 0.522092,
+        "query_s": 0.282231
+      },
+      "annotation_rows": [
+        3510,
+        3509
+      ],
+      "cues": [
+        [
+          0,
+          5100
+        ],
+        [
+          15900,
+          24900
+        ]
+      ]
+    },
+    {
+      "file": "4TX4N.mp4",
+      "source": "7754ac3258a0a3112507af52cb8fa8c18826f7343c4f620f6a7080f0286c25cb",
+      "duration_ms": 32810,
+      "index_s": 2.166023,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.02531,
+        "first_frame_s": null,
+        "stream_s": 2.10916,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9843,
+          13843
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            28,
+            500,
+            500
+          ],
+          [
+            28,
+            3003,
+            3003
+          ],
+          [
+            28,
+            11011,
+            11011
+          ],
+          [
+            28,
+            29029,
+            29029
+          ],
+          [
+            34,
+            0,
+            0
+          ],
+          [
+            53,
+            1630,
+            1630
+          ],
+          [
+            53,
+            7662,
+            7662
+          ],
+          [
+            53,
+            15161,
+            15161
+          ],
+          [
+            53,
+            16629,
+            16629
+          ],
+          [
+            53,
+            20052,
+            20052
+          ],
+          [
+            53,
+            22661,
+            22661
+          ],
+          [
+            53,
+            30160,
+            30160
+          ],
+          [
+            59,
+            4000,
+            4000
+          ]
+        ],
+        "example_s": 0.208074,
+        "query_s": 0.203909
+      },
+      "clip": {
+        "excerpt": [
+          9843,
+          13843
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            34,
+            1000,
+            1000
+          ],
+          [
+            34,
+            3000,
+            3000
+          ],
+          [
+            34,
+            8000,
+            8000
+          ]
+        ],
+        "example_s": 0.254006,
+        "query_s": 0.207954
+      },
+      "annotation_rows": [
+        3165,
+        3168
+      ],
+      "cues": [
+        [
+          0,
+          6800
+        ],
+        [
+          14400,
+          28200
+        ]
+      ]
+    },
+    {
+      "file": "79VVK.mp4",
+      "source": "16b5d0ca4458d023287054b59fd39de8ea842680efee72b648a65bf3baabdfba",
+      "duration_ms": 40330,
+      "index_s": 6.292872,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.017444,
+        "first_frame_s": null,
+        "stream_s": 6.377531,
+        "gap_ms": 185,
+        "stream_gap_ms": 185
+      },
+      "original_clip": {
+        "excerpt": [
+          12099,
+          16099
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            35,
+            2502,
+            2502
+          ],
+          [
+            35,
+            23023,
+            23023
+          ],
+          [
+            35,
+            35502,
+            35502
+          ],
+          [
+            35,
+            38005,
+            38005
+          ]
+        ],
+        "example_s": 0.862616,
+        "query_s": 0.204469
+      },
+      "clip": {
+        "excerpt": [
+          12099,
+          16099
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            35,
+            3504,
+            3504
+          ],
+          [
+            35,
+            10510,
+            10510
+          ]
+        ],
+        "example_s": 1.02041,
+        "query_s": 0.200472
+      },
+      "annotation_rows": [
+        849,
+        848
+      ],
+      "cues": [
+        [
+          15100,
+          20400
+        ],
+        [
+          30900,
+          37500
+        ]
+      ]
+    },
+    {
+      "file": "VJG6E.mp4",
+      "source": "2fb7f6ee8f52460b0a63afa1c126ad82fe9ac568307f045abec178a4361c0b2d",
+      "duration_ms": 17370,
+      "index_s": 1.321545,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.022212,
+        "first_frame_s": null,
+        "stream_s": 1.225312,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          5211,
+          9211
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            36,
+            0,
+            0
+          ],
+          [
+            36,
+            3000,
+            3000
+          ]
+        ],
+        "example_s": 0.392821,
+        "query_s": 0.20216
+      },
+      "clip": {
+        "excerpt": [
+          5211,
+          9211
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            36,
+            7000,
+            8533
+          ]
+        ],
+        "example_s": 0.454442,
+        "query_s": 0.245074
+      },
+      "annotation_rows": [
+        2741,
+        2743
+      ],
+      "cues": [
+        [
+          3000,
+          10000
+        ],
+        [
+          13100,
+          18000
+        ]
+      ]
+    },
+    {
+      "file": "DR7K0.mp4",
+      "source": "27f00537c14bfb793b709eb92e1327ce5bfe1db266ef96aa8d9acc02b769bb06",
+      "duration_ms": 31420,
+      "index_s": 2.031381,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.022915,
+        "first_frame_s": null,
+        "stream_s": 1.970579,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9426,
+          13426
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            37,
+            0,
+            0
+          ],
+          [
+            37,
+            3529,
+            3529
+          ],
+          [
+            37,
+            7000,
+            7000
+          ]
+        ],
+        "example_s": 0.293427,
+        "query_s": 0.207625
+      },
+      "clip": {
+        "excerpt": [
+          9426,
+          13426
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            37,
+            8529,
+            12529
+          ]
+        ],
+        "example_s": 0.341896,
+        "query_s": 0.292293
+      },
+      "annotation_rows": [
+        2423,
+        2421
+      ],
+      "cues": [
+        [
+          0,
+          9400
+        ],
+        [
+          17300,
+          32000
+        ]
+      ]
+    },
+    {
+      "file": "MBAA5.mp4",
+      "source": "2292c5f8cea87936d58e04650c7b262fd656244c270bc1267d4ad7ef6a9e088e",
+      "duration_ms": 25640,
+      "index_s": 1.846063,
+      "action": {
+        "saved": [
+          [
+            1001,
+            3003
+          ],
+          [
+            4004,
+            9009
+          ],
+          [
+            10010,
+            12012
+          ],
+          [
+            13013,
+            14014
+          ]
+        ],
+        "replay": [
+          [
+            1001,
+            3003
+          ],
+          [
+            4004,
+            9009
+          ],
+          [
+            10010,
+            12012
+          ],
+          [
+            13013,
+            14014
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.018827,
+        "first_frame_s": 0.066204,
+        "stream_s": 1.781709,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          7692,
+          11692
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.222743,
+        "query_s": 0.295398
+      },
+      "clip": {
+        "excerpt": [
+          7692,
+          11692
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            38,
+            7508,
+            11011
+          ]
+        ],
+        "example_s": 0.266801,
+        "query_s": 0.318975
+      },
+      "annotation_rows": [
+        605,
+        604
+      ],
+      "cues": [
+        [
+          2700,
+          13000
+        ],
+        [
+          14900,
+          24200
+        ]
+      ]
+    },
+    {
+      "file": "EYZXC.mp4",
+      "source": "2b066ef79863981471557e1ae4941efed6cecf1fb9cb4017278991dc42c42252",
+      "duration_ms": 41220,
+      "index_s": 3.435401,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020109,
+        "first_frame_s": null,
+        "stream_s": 3.551749,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          12366,
+          16366
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            39,
+            9500,
+            9500
+          ],
+          [
+            39,
+            24500,
+            24500
+          ]
+        ],
+        "example_s": 0.299301,
+        "query_s": 0.204188
+      },
+      "clip": {
+        "excerpt": [
+          12366,
+          16366
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            39,
+            12000,
+            12000
+          ]
+        ],
+        "example_s": 0.347663,
+        "query_s": 0.206186
+      },
+      "annotation_rows": [
+        3234,
+        3235
+      ],
+      "cues": [
+        [
+          6400,
+          11100
+        ],
+        [
+          20300,
+          32300
+        ]
+      ]
+    },
+    {
+      "file": "M014B.mp4",
+      "source": "3cd5a22670cc4286d1ee8f9a8bbbff87966263ee85219e682e72f02921351dff",
+      "duration_ms": 30300,
+      "index_s": 1.70182,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020496,
+        "first_frame_s": null,
+        "stream_s": 1.568847,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9090,
+          13090
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.19485,
+        "query_s": 0.280268
+      },
+      "clip": {
+        "excerpt": [
+          9090,
+          13090
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            40,
+            9505,
+            12566
+          ]
+        ],
+        "example_s": 0.20266,
+        "query_s": 0.318146
+      },
+      "annotation_rows": [
+        1984,
+        1982
+      ],
+      "cues": [
+        [
+          14500,
+          24400
+        ],
+        [
+          28300,
+          31000
+        ]
+      ]
+    },
+    {
+      "file": "ZXHCH.mp4",
+      "source": "b3296b066ec006d8423fd53b88f534d00568ae5fe04015e4cbbb9238686613ad",
+      "duration_ms": 25190,
+      "index_s": 1.56559,
+      "action": {
+        "saved": [
+          [
+            9013,
+            16044
+          ]
+        ],
+        "replay": [
+          [
+            9013,
+            16044
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.022422,
+        "first_frame_s": 0.186759,
+        "stream_s": 1.54188,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          7557,
+          11557
+        ],
+        "landmarks": 2,
+        "observations": [],
+        "example_s": 0.239648,
+        "query_s": 0.248991
+      },
+      "clip": {
+        "excerpt": [
+          7557,
+          11557
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            41,
+            8052,
+            10035
+          ]
+        ],
+        "example_s": 0.270729,
+        "query_s": 0.283217
+      },
+      "annotation_rows": [
+        1285,
+        1284
+      ],
+      "cues": [
+        [
+          3200,
+          7400
+        ],
+        [
+          19200,
+          23500
+        ]
+      ]
+    },
+    {
+      "file": "LKH9A.mp4",
+      "source": "f957c846d8b5e7b29d77c794acdd722fe76ffc8c841a01531973eafc61c6de22",
+      "duration_ms": 33110,
+      "index_s": 2.323009,
+      "action": {
+        "saved": [
+          [
+            1001,
+            10010
+          ]
+        ],
+        "replay": [
+          [
+            1001,
+            10010
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.02047,
+        "first_frame_s": 0.065003,
+        "stream_s": 2.308928,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9933,
+          13933
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            42,
+            5506,
+            5506
+          ]
+        ],
+        "example_s": 0.222309,
+        "query_s": 0.202906
+      },
+      "clip": {
+        "excerpt": [
+          9933,
+          13933
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            42,
+            8508,
+            12012
+          ]
+        ],
+        "example_s": 0.250123,
+        "query_s": 0.249729
+      },
+      "annotation_rows": [
+        2826,
+        2829
+      ],
+      "cues": [
+        [
+          0,
+          6000
+        ],
+        [
+          6400,
+          11900
+        ]
+      ]
+    },
+    {
+      "file": "XPXWY.mp4",
+      "source": "7c9e10e508be7ebb829fee16b41b7001dab7b95f7318f7ebcc7f0725bc0c71e5",
+      "duration_ms": 33140,
+      "index_s": 2.393317,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.023579,
+        "first_frame_s": null,
+        "stream_s": 2.320326,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9942,
+          13942
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            43,
+            0,
+            0
+          ],
+          [
+            43,
+            20020,
+            20020
+          ],
+          [
+            43,
+            21522,
+            21522
+          ]
+        ],
+        "example_s": 0.215657,
+        "query_s": 0.202796
+      },
+      "clip": {
+        "excerpt": [
+          9942,
+          13942
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            43,
+            2002,
+            4004
+          ],
+          [
+            43,
+            9009,
+            13514
+          ]
+        ],
+        "example_s": 0.245043,
+        "query_s": 0.246923
+      },
+      "annotation_rows": [
+        1548,
+        1547
+      ],
+      "cues": [
+        [
+          4100,
+          15600
+        ],
+        [
+          21900,
+          28300
+        ]
+      ]
+    },
+    {
+      "file": "4KYZH.mp4",
+      "source": "5073bf3f595a0f33b83bbce19ecdb85696bf0edca9132fe65252fb4f03cb049c",
+      "duration_ms": 36640,
+      "index_s": 2.553421,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.018854,
+        "first_frame_s": null,
+        "stream_s": 2.537643,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10992,
+          14992
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.228226,
+        "query_s": 0.28745
+      },
+      "clip": {
+        "excerpt": [
+          10992,
+          14992
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            44,
+            8508,
+            14514
+          ]
+        ],
+        "example_s": 0.261826,
+        "query_s": 0.31436
+      },
+      "annotation_rows": [
+        2601,
+        2598
+      ],
+      "cues": [
+        [
+          0,
+          4200
+        ],
+        [
+          9400,
+          14800
+        ]
+      ]
+    },
+    {
+      "file": "N86ED.mp4",
+      "source": "d45dcf85051baaa533200203c200253686beaa0b6c184963442b5faa13ebd5cf",
+      "duration_ms": 31790,
+      "index_s": 2.161199,
+      "action": {
+        "saved": [
+          [
+            1001,
+            7007
+          ]
+        ],
+        "replay": [
+          [
+            1001,
+            7007
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.019463,
+        "first_frame_s": 0.110146,
+        "stream_s": 2.177392,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9537,
+          13537
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            45,
+            0,
+            0
+          ]
+        ],
+        "example_s": 0.380013,
+        "query_s": 0.203313
+      },
+      "clip": {
+        "excerpt": [
+          9537,
+          13537
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            45,
+            8542,
+            8542
+          ],
+          [
+            45,
+            10010,
+            10010
+          ],
+          [
+            45,
+            22022,
+            22022
+          ],
+          [
+            45,
+            24024,
+            24024
+          ]
+        ],
+        "example_s": 0.438862,
+        "query_s": 0.206517
+      },
+      "annotation_rows": [
+        1136,
+        1139
+      ],
+      "cues": [
+        [
+          0,
+          8500
+        ],
+        [
+          8500,
+          14400
+        ]
+      ]
+    },
+    {
+      "file": "UD0P0.mp4",
+      "source": "04cc67f91c0ba8c6c36eab101524e48781c04bef55b2dfb5728ea790ce616ab1",
+      "duration_ms": 33000,
+      "index_s": 5.581624,
+      "action": {
+        "saved": [
+          [
+            1020,
+            2006
+          ],
+          [
+            3025,
+            16011
+          ]
+        ],
+        "replay": [
+          [
+            1020,
+            2006
+          ],
+          [
+            3025,
+            16011
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.018136,
+        "first_frame_s": 0.226532,
+        "stream_s": 5.350294,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9900,
+          13900
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            46,
+            0,
+            0
+          ]
+        ],
+        "example_s": 1.035356,
+        "query_s": 0.202079
+      },
+      "clip": {
+        "excerpt": [
+          9900,
+          13900
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            46,
+            10028,
+            13530
+          ]
+        ],
+        "example_s": 1.266229,
+        "query_s": 0.283532
+      },
+      "annotation_rows": [
+        2900,
+        2901
+      ],
+      "cues": [
+        [
+          1100,
+          6100
+        ],
+        [
+          17500,
+          25800
+        ]
+      ]
+    },
+    {
+      "file": "NO1GJ.mp4",
+      "source": "5ca4d19e6281b65e2e9fe43e2ff5e6d40c2fb8f6f27daecdadce736588886199",
+      "duration_ms": 25330,
+      "index_s": 1.752145,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.018399,
+        "first_frame_s": null,
+        "stream_s": 1.755147,
+        "gap_ms": 178,
+        "stream_gap_ms": 148
+      },
+      "original_clip": {
+        "excerpt": [
+          7599,
+          11599
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            47,
+            0,
+            0
+          ],
+          [
+            47,
+            25000,
+            25000
+          ]
+        ],
+        "example_s": 0.20354,
+        "query_s": 0.201075
+      },
+      "clip": {
+        "excerpt": [
+          7599,
+          11599
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.229653,
+        "query_s": 0.319173
+      },
+      "annotation_rows": [
+        343,
+        341
+      ],
+      "cues": [
+        [
+          0,
+          10200
+        ],
+        [
+          15900,
+          25800
+        ]
+      ]
+    },
+    {
+      "file": "9J7EW.mp4",
+      "source": "c2d04e1318169e3f757f486035c76587f16cbfd34ab96a3335184bd66562a2b5",
+      "duration_ms": 30810,
+      "index_s": 1.797564,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.023444,
+        "first_frame_s": null,
+        "stream_s": 1.592608,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9243,
+          13243
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.181032,
+        "query_s": 0.322128
+      },
+      "clip": {
+        "excerpt": [
+          9243,
+          13243
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            48,
+            10108,
+            12553
+          ]
+        ],
+        "example_s": 0.204382,
+        "query_s": 0.317428
+      },
+      "annotation_rows": [
+        1256,
+        1259
+      ],
+      "cues": [
+        [
+          3900,
+          18200
+        ],
+        [
+          18200,
+          25400
+        ]
+      ]
+    },
+    {
+      "file": "9KDP0.mp4",
+      "source": "de6d65d60b79283f15de3b9308a25cefd7f86f01385b4eb567d09cc098edccc0",
+      "duration_ms": 31150,
+      "index_s": 2.945952,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.026115,
+        "first_frame_s": null,
+        "stream_s": 3.052171,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9345,
+          13345
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            49,
+            6018,
+            7531
+          ]
+        ],
+        "example_s": 0.478176,
+        "query_s": 0.247978
+      },
+      "clip": {
+        "excerpt": [
+          9345,
+          13345
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            49,
+            9010,
+            13000
+          ]
+        ],
+        "example_s": 0.552327,
+        "query_s": 0.323596
+      },
+      "annotation_rows": [
+        2515,
+        2513
+      ],
+      "cues": [
+        [
+          4500,
+          18300
+        ],
+        [
+          22900,
+          31000
+        ]
+      ]
+    },
+    {
+      "file": "TYWHY.mp4",
+      "source": "276f7589dfae790b42939802cb58ffea68e70e23a7f9ceeffd2255feaaf435e9",
+      "duration_ms": 32020,
+      "index_s": 2.265613,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.016566,
+        "first_frame_s": null,
+        "stream_s": 2.236826,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9606,
+          13606
+        ],
+        "landmarks": 2,
+        "observations": [
+          [
+            50,
+            0,
+            2002
+          ],
+          [
+            50,
+            2502,
+            4004
+          ]
+        ],
+        "example_s": 0.220929,
+        "query_s": 0.245985
+      },
+      "clip": {
+        "excerpt": [
+          9606,
+          13606
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            50,
+            9510,
+            12512
+          ]
+        ],
+        "example_s": 0.25988,
+        "query_s": 0.321373
+      },
+      "annotation_rows": [
+        3350,
+        3348
+      ],
+      "cues": [
+        [
+          0,
+          5000
+        ],
+        [
+          7600,
+          14200
+        ]
+      ]
+    },
+    {
+      "file": "86E2E.mp4",
+      "source": "0f80628833db0e08308c5562952017a17ea49f50136ce0e0aab9214fd84df04c",
+      "duration_ms": 19900,
+      "index_s": 1.301933,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020061,
+        "first_frame_s": null,
+        "stream_s": 1.22413,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          5970,
+          9970
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.243899,
+        "query_s": 0.319627
+      },
+      "clip": {
+        "excerpt": [
+          5970,
+          9970
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            51,
+            6550,
+            9554
+          ]
+        ],
+        "example_s": 0.286741,
+        "query_s": 0.323235
+      },
+      "annotation_rows": [
+        303,
+        305
+      ],
+      "cues": [
+        [
+          0,
+          8800
+        ],
+        [
+          15300,
+          20800
+        ]
+      ]
+    },
+    {
+      "file": "AFUBX.mp4",
+      "source": "e5d60e3eef30da0c7c9e3c241a4a378f3e21211687a7a1275705ca1578ab59fd",
+      "duration_ms": 24670,
+      "index_s": 1.684279,
+      "action": {
+        "saved": [
+          [
+            1000,
+            7000
+          ],
+          [
+            8000,
+            18000
+          ]
+        ],
+        "replay": [
+          [
+            1000,
+            7000
+          ],
+          [
+            8000,
+            18000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.020256,
+        "first_frame_s": 0.062378,
+        "stream_s": 1.695104,
+        "gap_ms": 180,
+        "stream_gap_ms": 143
+      },
+      "original_clip": {
+        "excerpt": [
+          7401,
+          11401
+        ],
+        "landmarks": 2,
+        "observations": [],
+        "example_s": 0.184969,
+        "query_s": 0.252116
+      },
+      "clip": {
+        "excerpt": [
+          7401,
+          11401
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.211067,
+        "query_s": 0.293164
+      },
+      "annotation_rows": [
+        3171,
+        3172
+      ],
+      "cues": [
+        [
+          7600,
+          14200
+        ],
+        [
+          18800,
+          23300
+        ]
+      ]
+    },
+    {
+      "file": "J0AMJ.mp4",
+      "source": "0365688663f0be79a470e9810a23350a7838d6df011962878b277bba6b5d509d",
+      "duration_ms": 30810,
+      "index_s": 1.720258,
+      "action": {
+        "saved": [
+          [
+            8151,
+            15161
+          ]
+        ],
+        "replay": [
+          [
+            8151,
+            15161
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.020985,
+        "first_frame_s": 0.057359,
+        "stream_s": 1.574856,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9243,
+          13243
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            28,
+            500,
+            500
+          ],
+          [
+            28,
+            3504,
+            3504
+          ],
+          [
+            28,
+            11011,
+            11011
+          ],
+          [
+            28,
+            29029,
+            29029
+          ],
+          [
+            34,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0
+          ],
+          [
+            53,
+            652,
+            652
+          ],
+          [
+            53,
+            7662,
+            7662
+          ],
+          [
+            53,
+            15161,
+            15161
+          ],
+          [
+            53,
+            19563,
+            19563
+          ],
+          [
+            53,
+            22661,
+            22661
+          ],
+          [
+            53,
+            30160,
+            30160
+          ],
+          [
+            59,
+            4000,
+            4000
+          ],
+          [
+            59,
+            7000,
+            7000
+          ],
+          [
+            59,
+            11500,
+            11500
+          ],
+          [
+            59,
+            20500,
+            20500
+          ]
+        ],
+        "example_s": 0.198471,
+        "query_s": 0.206375
+      },
+      "clip": {
+        "excerpt": [
+          9243,
+          13243
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            53,
+            9129,
+            12064
+          ]
+        ],
+        "example_s": 0.209643,
+        "query_s": 0.289864
+      },
+      "annotation_rows": [
+        2632,
+        2630
+      ],
+      "cues": [
+        [
+          4000,
+          8800
+        ],
+        [
+          10600,
+          20200
+        ]
+      ]
+    },
+    {
+      "file": "2B577.mp4",
+      "source": "259c8d2c283081d758a065da664d010303f84d95073059a85850e6ad5165e1c0",
+      "duration_ms": 30770,
+      "index_s": 1.867622,
+      "action": {
+        "saved": [
+          [
+            1000,
+            14000
+          ]
+        ],
+        "replay": [
+          [
+            1000,
+            14000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.021725,
+        "first_frame_s": 0.071026,
+        "stream_s": 1.82538,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9231,
+          13231
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.243493,
+        "query_s": 0.337316
+      },
+      "clip": {
+        "excerpt": [
+          9231,
+          13231
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            54,
+            9500,
+            12500
+          ]
+        ],
+        "example_s": 0.273188,
+        "query_s": 0.320207
+      },
+      "annotation_rows": [
+        974,
+        973
+      ],
+      "cues": [
+        [
+          0,
+          3700
+        ],
+        [
+          19400,
+          32000
+        ]
+      ]
+    },
+    {
+      "file": "H0P5D.mp4",
+      "source": "ece8a9c0aafaa43623ea1208d6d948ddb362890d7e20930892cab1596aba3ec9",
+      "duration_ms": 30930,
+      "index_s": 2.237865,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.022961,
+        "first_frame_s": null,
+        "stream_s": 2.18492,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9279,
+          13279
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            55,
+            9500,
+            11000
+          ]
+        ],
+        "example_s": 0.227138,
+        "query_s": 0.292741
+      },
+      "clip": {
+        "excerpt": [
+          9279,
+          13279
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.256986,
+        "query_s": 0.323115
+      },
+      "annotation_rows": [
+        255,
+        256
+      ],
+      "cues": [
+        [
+          11000,
+          18100
+        ],
+        [
+          23700,
+          32000
+        ]
+      ]
+    },
+    {
+      "file": "2KGV3.mp4",
+      "source": "d8eaa96dacedcdfb16fc1f88251fa937b35726eb7ec865be99ebb8da08a5b177",
+      "duration_ms": 30810,
+      "index_s": 2.624133,
+      "action": {
+        "saved": [
+          [
+            24000,
+            30000
+          ]
+        ],
+        "replay": [
+          [
+            24000,
+            30000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.021594,
+        "first_frame_s": 0.22561,
+        "stream_s": 2.692465,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9243,
+          13243
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            56,
+            4000,
+            4000
+          ],
+          [
+            56,
+            5000,
+            5000
+          ],
+          [
+            56,
+            23520,
+            23520
+          ]
+        ],
+        "example_s": 0.467531,
+        "query_s": 0.200913
+      },
+      "clip": {
+        "excerpt": [
+          9243,
+          13243
+        ],
+        "landmarks": 1,
+        "observations": [],
+        "example_s": 0.551082,
+        "query_s": 0.209363
+      },
+      "annotation_rows": [
+        1328,
+        1333
+      ],
+      "cues": [
+        [
+          2600,
+          7200
+        ],
+        [
+          18200,
+          23900
+        ]
+      ]
+    },
+    {
+      "file": "UL5X4.mp4",
+      "source": "c98736168dfc5b0c87316f598c6918ea9d5a72eb1047193e45bb728649c6f5f9",
+      "duration_ms": 31350,
+      "index_s": 2.068929,
+      "action": {
+        "saved": [
+          [
+            1000,
+            6000
+          ],
+          [
+            7000,
+            9000
+          ],
+          [
+            14000,
+            16000
+          ],
+          [
+            17000,
+            20000
+          ],
+          [
+            21000,
+            26000
+          ],
+          [
+            27000,
+            31000
+          ]
+        ],
+        "replay": [
+          [
+            1000,
+            6000
+          ],
+          [
+            7000,
+            9000
+          ],
+          [
+            14000,
+            16000
+          ],
+          [
+            17000,
+            20000
+          ],
+          [
+            21000,
+            26000
+          ],
+          [
+            27000,
+            31000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.019393,
+        "first_frame_s": 0.049456,
+        "stream_s": 1.958857,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9405,
+          13405
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            57,
+            7500,
+            7500
+          ]
+        ],
+        "example_s": 0.137341,
+        "query_s": 0.203978
+      },
+      "clip": {
+        "excerpt": [
+          9405,
+          13405
+        ],
+        "landmarks": 3,
+        "observations": [],
+        "example_s": 0.151891,
+        "query_s": 0.283562
+      },
+      "annotation_rows": [
+        2825,
+        2824
+      ],
+      "cues": [
+        [
+          0,
+          7000
+        ],
+        [
+          18400,
+          32000
+        ]
+      ]
+    },
+    {
+      "file": "MLWB5.mp4",
+      "source": "c519a41ae500f8523deaa40a4d7493bacffad7c8954f7d55e4d1d2e58170fa2b",
+      "duration_ms": 30840,
+      "index_s": 2.709751,
+      "action": {
+        "saved": [
+          [
+            1000,
+            13000
+          ],
+          [
+            14000,
+            20000
+          ],
+          [
+            21000,
+            28000
+          ]
+        ],
+        "replay": [
+          [
+            1000,
+            13000
+          ],
+          [
+            14000,
+            20000
+          ],
+          [
+            21000,
+            28000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.01687,
+        "first_frame_s": 0.098615,
+        "stream_s": 2.649968,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9252,
+          13252
+        ],
+        "landmarks": 2,
+        "observations": [],
+        "example_s": 0.40928,
+        "query_s": 0.24906
+      },
+      "clip": {
+        "excerpt": [
+          9252,
+          13252
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.493406,
+        "query_s": 0.320765
+      },
+      "annotation_rows": [
+        3539,
+        3540
+      ],
+      "cues": [
+        [
+          0,
+          10500
+        ],
+        [
+          11400,
+          21300
+        ]
+      ]
+    },
+    {
+      "file": "4YBN9.mp4",
+      "source": "bc6fc9f591ad057feaad229765c8234982c77e10cdc675787e668f803b29fac4",
+      "duration_ms": 33440,
+      "index_s": 2.226853,
+      "action": {
+        "saved": [
+          [
+            2000,
+            12000
+          ],
+          [
+            13000,
+            18000
+          ],
+          [
+            21000,
+            22000
+          ]
+        ],
+        "replay": [
+          [
+            2000,
+            12000
+          ],
+          [
+            13000,
+            18000
+          ],
+          [
+            21000,
+            22000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.029785,
+        "first_frame_s": 0.074913,
+        "stream_s": 2.173703,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10032,
+          14032
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            28,
+            3504,
+            3504
+          ],
+          [
+            28,
+            10510,
+            10510
+          ],
+          [
+            28,
+            29029,
+            29029
+          ],
+          [
+            34,
+            0,
+            0
+          ],
+          [
+            53,
+            7662,
+            7662
+          ],
+          [
+            53,
+            15161,
+            15161
+          ],
+          [
+            53,
+            16629,
+            16629
+          ],
+          [
+            53,
+            20541,
+            20541
+          ],
+          [
+            53,
+            22661,
+            22661
+          ],
+          [
+            53,
+            25106,
+            25106
+          ],
+          [
+            53,
+            30160,
+            30160
+          ],
+          [
+            59,
+            3500,
+            3500
+          ]
+        ],
+        "example_s": 0.164699,
+        "query_s": 0.204158
+      },
+      "clip": {
+        "excerpt": [
+          10032,
+          14032
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            59,
+            10000,
+            13000
+          ]
+        ],
+        "example_s": 0.185363,
+        "query_s": 0.32262
+      },
+      "annotation_rows": [
+        1203,
+        1204
+      ],
+      "cues": [
+        [
+          2700,
+          15700
+        ],
+        [
+          21700,
+          29400
+        ]
+      ]
+    },
+    {
+      "file": "SJJLG.mp4",
+      "source": "53868e47aeb77bbc40ef83f01788b1b567508fe9766d4e6b2b6ebd351b977ca9",
+      "duration_ms": 16740,
+      "index_s": 1.499257,
+      "action": {
+        "saved": [
+          [
+            1000,
+            11000
+          ]
+        ],
+        "replay": [
+          [
+            1000,
+            11000
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.024287,
+        "first_frame_s": 0.110638,
+        "stream_s": 1.556808,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          5022,
+          9022
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            60,
+            0,
+            0
+          ]
+        ],
+        "example_s": 0.407144,
+        "query_s": 0.20537
+      },
+      "clip": {
+        "excerpt": [
+          5022,
+          9022
+        ],
+        "landmarks": 2,
+        "observations": [],
+        "example_s": 0.47634,
+        "query_s": 0.244094
+      },
+      "annotation_rows": [
+        2843,
+        2842
+      ],
+      "cues": [
+        [
+          1000,
+          5600
+        ],
+        [
+          10800,
+          15800
+        ]
+      ]
+    },
+    {
+      "file": "F19VE.mp4",
+      "source": "2a46cdc44ccc5858d7cbf3b3cb816ed1d19b1a8156db3331f40dff81e5ae7257",
+      "duration_ms": 33650,
+      "index_s": 2.389979,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.020168,
+        "first_frame_s": null,
+        "stream_s": 2.312722,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          10095,
+          14095
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            61,
+            2502,
+            2502
+          ],
+          [
+            61,
+            9009,
+            9009
+          ],
+          [
+            61,
+            16516,
+            16516
+          ],
+          [
+            61,
+            17518,
+            17518
+          ],
+          [
+            61,
+            20520,
+            20520
+          ],
+          [
+            61,
+            26026,
+            26026
+          ],
+          [
+            61,
+            31031,
+            31031
+          ]
+        ],
+        "example_s": 0.220328,
+        "query_s": 0.204802
+      },
+      "clip": {
+        "excerpt": [
+          10095,
+          14095
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            61,
+            10010,
+            10010
+          ]
+        ],
+        "example_s": 0.240092,
+        "query_s": 0.202261
+      },
+      "annotation_rows": [
+        722,
+        721
+      ],
+      "cues": [
+        [
+          6700,
+          16100
+        ],
+        [
+          19500,
+          33800
+        ]
+      ]
+    },
+    {
+      "file": "AFIRW.mp4",
+      "source": "b3dfa2a49abc0eaf21e3ca3a0ded53f658e763ffc7ca6951446388f835e4bb30",
+      "duration_ms": 31950,
+      "index_s": 2.362515,
+      "action": {
+        "saved": [
+          [
+            1001,
+            7007
+          ]
+        ],
+        "replay": [
+          [
+            1001,
+            7007
+          ]
+        ],
+        "same_ids": true,
+        "query_s": 0.016062,
+        "first_frame_s": 0.064994,
+        "stream_s": 2.156518,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9585,
+          13585
+        ],
+        "landmarks": 4,
+        "observations": [],
+        "example_s": 0.230935,
+        "query_s": 0.318732
+      },
+      "clip": {
+        "excerpt": [
+          9585,
+          13585
+        ],
+        "landmarks": 4,
+        "observations": [
+          [
+            62,
+            9009,
+            13013
+          ]
+        ],
+        "example_s": 0.259388,
+        "query_s": 0.319412
+      },
+      "annotation_rows": [
+        2240,
+        2237
+      ],
+      "cues": [
+        [
+          0,
+          6600
+        ],
+        [
+          16400,
+          23600
+        ]
+      ]
+    },
+    {
+      "file": "F024X.mp4",
+      "source": "723c7638fee38da9cf998c90694ab98f5da2d701150734e5ae9cb97a9c66acf2",
+      "duration_ms": 31880,
+      "index_s": 2.795288,
+      "action": {
+        "saved": [],
+        "replay": [],
+        "same_ids": true,
+        "query_s": 0.017712,
+        "first_frame_s": null,
+        "stream_s": 2.77526,
+        "gap_ms": 0,
+        "stream_gap_ms": 0
+      },
+      "original_clip": {
+        "excerpt": [
+          9564,
+          13564
+        ],
+        "landmarks": 1,
+        "observations": [
+          [
+            63,
+            0,
+            0
+          ]
+        ],
+        "example_s": 0.391156,
+        "query_s": 0.207249
+      },
+      "clip": {
+        "excerpt": [
+          9564,
+          13564
+        ],
+        "landmarks": 3,
+        "observations": [
+          [
+            63,
+            6502,
+            11529
+          ]
+        ],
+        "example_s": 0.448982,
+        "query_s": 0.287352
+      },
+      "annotation_rows": [
+        1881,
+        1882
+      ],
+      "cues": [
+        [
+          0,
+          8900
+        ],
+        [
+          9000,
+          14000
+        ]
+      ]
+    }
+  ],
+  "scores": {
+    "saved": {
+      "groups": 64,
+      "gold": 64,
+      "reported": 49,
+      "tp": 9,
+      "fp": 40,
+      "fn": 55,
+      "precision": 0.183673,
+      "recall": 0.140625,
+      "matched_iou": 0.714323,
+      "iou_per_reference": 0.100452,
+      "mean_best_iou_at_1": 0.121333,
+      "supported_fraction": 0.061224
+    },
+    "replay": {
+      "groups": 64,
+      "gold": 64,
+      "reported": 49,
+      "tp": 9,
+      "fp": 40,
+      "fn": 55,
+      "precision": 0.183673,
+      "recall": 0.140625,
+      "matched_iou": 0.714323,
+      "iou_per_reference": 0.100452,
+      "mean_best_iou_at_1": 0.121333,
+      "supported_fraction": 0.061224
+    },
+    "identical_ids": 64,
+    "clip": {
+      "files_returned": 44,
+      "correct_file": 44,
+      "inside_excerpt": 20,
+      "precision": 1.0,
+      "recall": 0.6875
+    },
+    "original_clip": {
+      "files_returned": 54,
+      "correct_file": 44,
+      "inside_excerpt": 2,
+      "precision": 0.814815,
+      "recall": 0.6875
+    }
+  },
+  "setup_s": 0.636551,
+  "resources": {
+    "peak_process_rss": 328396800,
+    "sampled_tree_rss": 650715136,
+    "elapsed_s": 425.8064
+  },
+  "versions": {
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "job_id": 153539467404
+}

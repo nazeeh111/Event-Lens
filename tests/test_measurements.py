@@ -1,6 +1,6 @@
 import math
 
-from bench.report import ROOT, make_report, read
+from bench.report import ROOT, inspection_footprint, make_report, read
 
 
 def test_report_matches_source_data():
@@ -22,3 +22,16 @@ def test_disconnected_five_model_restart_measurement():
     assert all(data["counts"][lane] > 0 for lane in ("speech", "object", "sound", "text", "scene"))
     assert math.isclose(data["first_s"] + data["resumed_s"], data["index_s"], abs_tol=0.0002)
     assert math.isclose(media["duration"] / 1000 / data["index_s"], data["speed_x"], abs_tol=0.0001)
+
+
+def test_retrieval_footprint_merges_overlaps_and_includes_empty_queries():
+    repeated = dict(name="one", truth=[[0, 8]], predictions=[[0, 8], [0, 8], [8, 18]])
+    empty = dict(name="two", truth=[[10, 20]], predictions=[])
+    assert inspection_footprint([repeated, empty], {"one": 12, "two": 20}) == [
+        3,
+        "50.0%",
+        1,
+        1,
+        "0.7",
+        "0.500",
+    ]

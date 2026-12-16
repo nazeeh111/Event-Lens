@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from .collect import validate
-from .scoring import match, summary
+from .scoring import iou, match, summary
 from .temporal import aggregate
 from .transactions import verify as verify_commits
 
@@ -419,6 +419,175 @@ def paired_table(earlier):
     )
 
 
+def inspection_footprint(cases, durations):
+    """How much time was returned? Would selecting an interval at random also succeed?"""
+    covered = 0
+    best_first = 0
+    random_first = 0
+    for case in cases:
+        spans = case["predictions"]
+        duration = durations[case["name"]]
+        last, length = 0, 0
+        for start, end in sorted(spans):
+            end = min(end, duration)
+            length += max(0, end - max(last, start))
+            last = max(last, end)
+        covered += length / duration
+        supported = [max(iou(span, g) for g in case["truth"]) >= 0.5 for span in spans]
+        if supported:
+            best_first += int(supported[0])
+            random_first += sum(supported) / len(supported)
+    s = summary(cases)
+    return [
+        s["reported"],
+        f"{covered / len(cases):.1%}",
+        s["tp"],
+        best_first,
+        f"{random_first:.1f}",
+        fmt(s["mean_best_iou_at_1"]),
+    ]
+
+
+def retrieval_diagnostic(results):
+    first = results[0][1]
+    by_file = {r["file"]: r["duration_ms"] for r in first["indexes"]}
+    lengths = {k: by_file[f] for k, f in first["corpus"]["videos"].items()}
+    table_rows = []
+    for method, label in LABEL.items():
+        cases = [c for _, d in results for c in d["cases"] if c["method"] == method]
+        if cases:
+            table_rows.append([label, *inspection_footprint(cases, lengths)])
+    grid = []
+    for case in first["cases"]:
+        if case["method"] != "lens_rank":
+            continue
+        duration = lengths[case["name"]]
+        intervals = [[t, min(duration, t + 8000)] for t in range(0, min(40000, duration), 8000)]
+        grid.append(dict(name=case["name"], truth=case["truth"], predictions=intervals))
+    table_rows.append(["First five 8 s blocks · no query", *inspection_footprint(grid, lengths)])
+    return table(
+        ["System", "Returned", "Mean time shown", "All hits", "First hits", "Random first", "Top 1 IoU"],
+        table_rows,
+    )
+
+
+def rule_tables():
+    from .rule_eval import verify
+
+    actions, costs, clips, seen = [], [], [], set()
+    for name, title, offset in (
+        ("events", "A", 0),
+        ("events-paired", "B", 64),
+        ("events-third", "C", 128),
+    ):
+        if not (ROOT / "results" / (name + ".json")).exists():
+            continue
+        data = read(name)
+        verify(data)
+        assert data["offset"] == offset
+        rows, score = data["rows"], data["scores"]
+        files = {r["file"] for r in rows}
+        assert files.isdisjoint(seen)
+        seen.update(files)
+        for key, label in (("saved", "stored"), ("replay", "replay")):
+            a = score[key]
+            supported = round((a["supported_fraction"] or 0) * a["reported"])
+            actions.append(
+                [
+                    raw(name, title + " · " + label),
+                    f"{a['tp']}/{a['reported']}",
+                    fmt(a["precision"]),
+                    fmt(a["recall"]),
+                    fmt(a["matched_iou"]),
+                    fmt(a["iou_per_reference"]),
+                    f"{supported}/{a['reported']}",
+                    f"{score['identical_ids']}/{len(rows)}",
+                ]
+            )
+        duration = sum(r["duration_ms"] for r in rows) / 1000
+        elapsed = sum(r["index_s"] for r in rows)
+        calls = [r["action"] for r in rows]
+        costs.append(
+            [
+                title,
+                f"{duration:,.1f}",
+                f"{elapsed:,.1f}",
+                f"{duration / elapsed:.2f}×",
+                ms([a["query_s"] for a in calls]),
+                ms([a["first_frame_s"] for a in calls if a["first_frame_s"] is not None]),
+                f"{sum(a['stream_s'] for a in calls):.1f}",
+                sum(a["gap_ms"] for a in calls),
+                sum(a["stream_gap_ms"] for a in calls),
+                mib(data["resources"]["sampled_tree_rss"]),
+            ]
+        )
+        for key in ("original_clip", "clip"):
+            if key not in score:
+                continue
+            c = score[key]
+            style = "original" if key == "original_clip" or not offset else "centered"
+            clips.append(
+                [
+                    raw(name, title + " · " + style),
+                    f"{c['correct_file']}/{c['files_returned']}",
+                    fmt(c["precision"]),
+                    fmt(c["recall"]),
+                    f"{c['inside_excerpt']}/{len(rows)}",
+                    sum(r[key]["landmarks"] == 1 for r in rows),
+                    ms([r[key]["example_s"] + r[key]["query_s"] for r in rows]),
+                ]
+            )
+    return [
+        "## Two-action rules on held-out video",
+        "Each set uses 64 new recordings, disjoint from each other and both earlier tests. The [selection procedure](../bench/PROTOCOL.md#held-out-event-rules-and-example-clips) pairs two externally labeled actions per recording. The interval between their onsets is a derived target. Each rule orders the two descriptions within 20 seconds. It searches the target video, then processes the same bytes in order without seeing the index. The action match threshold was 0.24 in both tests, fixed before scoring.",
+        table(
+            [
+                "Set · path",
+                "Hits / results",
+                "Precision",
+                "Recall",
+                "Hit IoU",
+                "IoU / ref",
+                "Both cues / results",
+                "Identical IDs",
+            ],
+            actions,
+        ),
+        "The evidence column counts one-to-one interval hits with each cited observation inside its corresponding annotated action. Repeated but unannotated actions may count as false positives. The last column counts videos with identical ordered event lists, including empty lists. Agreement alone says little about accuracy.",
+        table(
+            [
+                "Set",
+                "Media s",
+                "Index s",
+                "Rate",
+                "Query p50 ms",
+                "Frame p50 ms",
+                "Replay s",
+                "Index gap ms",
+                "Replay gap ms",
+                "Tree MiB",
+            ],
+            costs,
+        ),
+        "Index and replay use the CPU scene encoder and built-in signal path. Replay time is for unpaced inference with no evidence writer. The medians are warm queries on a single recording. The process tree includes the clip tests.",
+        "## Example clips across the collection",
+        "Each MP4 query is a four-second excerpt exported at 30% of its source's duration. Search all 64 recordings. Score source identity once per returned file per query. The separate localization column requires at least one match on the correct source with **all** its observed landmarks inside the original excerpt. A single frame can identify a source even if it fails to locate the excerpt.",
+        table(
+            [
+                "Set · builder",
+                "Correct / files",
+                "File precision",
+                "File recall",
+                "Localized",
+                "Single cue queries",
+                "Search p50 ms",
+            ],
+            clips,
+        ),
+        "In set A, the app often identified the right recording at an unrelated time. In the [paired follow-up](../bench/PROTOCOL.md#paired-clip-follow-up), both builders query the same bytes and the same index. Search time includes constructing the example, excluding export and playback. The original builder runs first. In set B the centered landmarks met the selection criteria. The same number of correct files were found, localization improved from 2 to 20 of 64, and ten wrong-file returns were eliminated. These results concern excerpts of indexed recordings. They cannot establish recognition across unrelated camera views.",
+    ]
+
+
 def make_report():
     pilot = resultsets("public")
     results = resultsets("charades")
@@ -444,7 +613,7 @@ def make_report():
         "# Event Lens measurements",
         "Rebuild these tables with `python -m bench.report` from the checked-in [numeric evidence](results). Read the [protocol](../bench/PROTOCOL.md) for inputs, model revisions, timing boundaries, failed attempts and label provenance. These are separate experiments. Do not pool their queries.",
         "## What changed the result",
-        "On 150 externally labeled description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28** and VidXP scene hit **50**. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.",
+        "On 150 externally labeled description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28**, direct Qwen hit **45**, VidXP scene hit **50** and VidXP action hit **105**. The last system returned almost the entire recording on average. Check the [first result and duration](#how-much-footage-did-each-system-return) before interpreting those counts. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.",
         "On the generated signal sequences, enforcing order removed **12 false positives**. Indexing preserved all the same intervals as a fresh decode. The gain from persistence was avoiding repeat analysis when changing the rule.",
         "## How to read the tables",
         "A hit is a one-to-one assignment with temporal intersection over union (IoU) of at least 0.50. Extra results, including duplicates, count against precision. Missing results count against recall. Hit IoU averages matched pairs. IoU per reference assigns zero to misses. Top 1 IoU uses the first return, even below the threshold. A dash is undefined or unavailable.",
@@ -454,6 +623,10 @@ def make_report():
         f"All 150 queries from a [published Charades-STA test subset](https://huggingface.co/datasets/jwnt4/charades-sta-test/tree/64f4545c5c6d15e0983ca50d7af0ec3282b79e33) cover 138 recordings and {sec:,.2f} seconds of unique video. The systems never receive the target times. The subset was held out from application development. Training exposure for pretrained models is unknown. Only the annotated target video is searched for each query.",
         f"Eleven recordings have multiple queries. Rows 12 and 31 share a video and reference interval. The visual ranker and frame control returned identical lists on {identical} of 150 queries. Only row 38 changed hit status. These observations are correlated. Transcript-only scores use one-second bins, so point citation quality is unavailable for that method.",
         score_tables(results, "description"),
+        "### How much footage did each system return?",
+        "We added this diagnostic after seeing the VidXP action results. Mean time shown averages the union of returned intervals divided by each video's duration, clipped to the recording. The hit columns count queries out of 150. Random first is the expected hit count from uniformly choosing one interval among that method's returns for each query, with empty responses counted as misses.",
+        retrieval_diagnostic(results),
+        "A control returning up to five consecutive eight-second blocks from time zero gets 106 hits without language or pixels. VidXP action gets 105 with its native proposals. The order matters. VidXP action places a correct interval first on 63 queries, compared with 49 for the chronological control and about 28 expected from its own proposals in random order. Qwen returns at most one usable interval on this test. SmolVLM2 produced no valid intervals under the fixed parser. A failed output format cannot establish whether the model understood the recording.",
         "### Resource cost on the description set",
         timing(results),
         f"Event Lens reported {gaps} ms of uncovered time in {sec:,.2f} seconds. Decode coverage describes availability to the detector. It is not recall. Other systems do not expose a comparable gap ledger. [First pass and timestamp repair](../bench/PROTOCOL.md#held-out-descriptions).",
@@ -462,6 +635,7 @@ def make_report():
         "The first comparison prompted a [separate CPU experiment](https://github.com/nazeeh111/Event-Lens/actions/runs/49815887397) on one query per new recording. We fixed frame selection, indexing, search, clustering, scoring and the choice of videos before scoring either model. Only the visual encoder and its preprocessing changed. Both ran without network access on the same host. CLIP ran first, so disk cache conditions can differ. These 3,755.5 seconds were indexed without speech.",
         paired_table(results[0][1]),
         "We kept CLIP. The tested quantized SigLIP2 variant missed the [selection criteria](../bench/PROTOCOL.md#follow-up-visual-encoder-test) on hits, precision and top-one overlap. This result applies to the tested export and preprocessing. VidXP uses a different implementation and pipeline.",
+        *rule_tables(),
         "## Initial public pilot",
         "Do not use this small pilot to select a winner. The first comparison used one QVHighlights description and six motion queries from a different source. The visual-only native video models receive the full video through their processors with a 32-frame sampling request, without a transcript or stored index.",
         "### One QVHighlights description",
@@ -495,7 +669,7 @@ def make_report():
         "## Desktop playback",
         "The [installer measurements](results/desktop.json) come from fresh source installations. The first click generates and indexes the 24-second signal sample. The first timer stops on the player's `canplay` event. The second starts on the second result click and stops on `seeked` in the already-open recording. Both are single observations. They exclude the one-time software and model downloads.",
         desktop_table(),
-        "The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49817992100/job/153492375525) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.",
+        "The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539558970) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.",
         "## Two-hour indexing",
         index_table(),
         "Both Mac runs decoded the same repeated 4 fps signal fixture from scratch. Each found 300 short pairs and reported the 640 ms uncovered tail. The revised run overlapped simulated capture. The results are sensitive to machine load. Mac memory excludes FFmpeg and the webview because the process-tree sampler lacked access.",

@@ -46,7 +46,9 @@ The installers use a local Python 3.12 environment with FFmpeg, the desktop view
 
 The [measurements](docs/MEASUREMENTS.md) separate generated signal tests from real video retrieval. Across six speed fixtures, the indexed, uncached and simulated-live paths found the same 18 of 18 labeled intervals. Reading the data after each SQLite commit confirmed 12 matches across actual transaction boundaries. Removing order introduced 12 false positives.
 
-General descriptions were harder. On 150 externally labeled queries over 138 recordings, the default visual ranker matched 27 references at temporal IoU ≥ 0.50. The frame control matched 28, and VidXP scene matched 50. An index made repeated searches inexpensive. It did not improve localization by itself.
+General descriptions were harder. On 150 externally labeled queries over 138 recordings, the default visual ranker matched 27 references at temporal IoU ≥ 0.50. The frame control matched 28, direct Qwen video analysis matched 45, VidXP scene matched 50 and VidXP action matched 105. VidXP action returned 98.6% of the video on average. Its first interval was correct on 63 queries, compared with 21 for Event Lens. [A duration control](docs/MEASUREMENTS.md#how-much-footage-did-each-system-return) shows why both the interval count and the time shown matter. An index made repeated searches inexpensive. It did not improve localization by itself.
+
+In a [paired clip test](docs/MEASUREMENTS.md#example-clips-across-the-collection), centering the visual landmarks improved localization from 2 to 20 of 64 excerpts on the same index. Both methods found 44 correct source files. Ordered natural-language action rules had low recall on real recordings. Check the cited frames before relying on them.
 
 In separate one-hour simulations, the CPU engine on a MacBook Air caught all 149 scheduled events, and the Linux desktop caught all 180. Neither run reported a false alert or lost coverage. Concurrent load caused misses in other runs. Physical device performance remains unverified.
 
@@ -64,6 +66,8 @@ node --test tests/capture.test.mjs
 ```
 
 The [acceptance script](scripts/accept.py) generates two distinct videos, indexes them, delivers decoded packets in time order and checks the [same JSON rule](examples/tone-flash.json) at both limits. It checks event IDs, timestamps, pre-event and later context, notifications and the contents of all six MP4s. See `trial-output/acceptance.json`. Omit `--pace` for a faster replay.
+
+To replay the exact [published trials](https://github.com/nazeeh111/Event-Lens/releases/download/v0.1.0/Event-Lens-trials.zip), extract the ZIP to a folder named `examples-video` and run `python scripts/accept.py downloaded-output --fixtures examples-video --pace`.
 
 The CLI can run the steps individually.
 
