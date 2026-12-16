@@ -1,45 +1,69 @@
 # <img src="eventlens/ui/mark.svg" width="34" alt=""> Event Lens
 
-Search local videos for a sequence of events, open the evidence, then use the same rule for a live alert. Formerly Video Intelligence. Free, MIT-licensed desktop preview.
+Find a sequence across local videos. Open the exact interval, inspect the evidence, then reuse the same editable rule for live alerts.
 
-**Try a tone followed by a flash.** The sample has four cases. The two-second rule should find one. Change **Within** to five seconds and it should find two. The reversed pair and spoken description should never alert.
+**Desktop preview · MIT · macOS, Windows and Linux**
 
-[Install](#install) · [Replay both trials](#replay-both-trials) · [Local API](docs/API.md) · [Scope and evidence](docs/EVIDENCE.md) · [Model sources](docs/MODELS.md)
+Setup downloads the software and CPU models once. After that, videos, indexes, searches and alerts stay on the computer. No account, Docker, discrete GPU or analytics service is required. Formerly Video Intelligence.
+
+[Downloads](https://github.com/nazeeh111/Event-Lens/releases) · [Install](#install) · [Rule guide](docs/RULES.md) · [Local API](docs/API.md) · [Measured results](docs/MEASUREMENTS.md) · [Verification limits](docs/EVIDENCE.md)
+
+![The Event Lens desktop shows a tone at 1.55 seconds, a flash one second later and an editable two-step rule.](docs/images/workbench.png)
 
 ## Install
 
-Download the [source archive](https://github.com/nazeeh111/Event-Lens/archive/refs/heads/main.zip) and extract it into a writable folder. Keep that folder in place after setup.
+Get the matching archive from [Releases](https://github.com/nazeeh111/Event-Lens/releases). Extract it before opening. Setup needs an internet connection and a writable location. Keep the extracted Windows or Linux folder in place.
 
-| Platform | First setup | Next launch |
+| Platform | First use | Later |
 | --- | --- | --- |
-| macOS | From Terminal in the extracted folder, run `sh install.sh` | Open `Event Lens.command` or run `sh "Event Lens.command"` |
-| Windows | Run `Install.cmd` from the extracted folder | Open `Event Lens.cmd` |
-| Linux | From a terminal in the folder, run `sh install.sh` | Run `sh "Event Lens.command"` |
+| macOS 13 or later | Extract `Event-Lens-macOS.zip` and open **Event Lens.app**. Wait for first-run setup. | Open the app. The universal launcher is signed ad hoc and has no Apple notarization. If macOS blocks it, use the source installation below. |
+| Windows | Extract `Event-Lens-Windows.zip` and run **Install.cmd**. | Open **Event Lens.cmd**. |
+| Linux | Extract `Event-Lens-Linux.tar.gz`. In its folder run `sh install.sh`. | Run `sh "Event Lens.command"`. |
 
-The scripts install a local Python 3.12 environment, FFmpeg, the webview and CPU models. Internet access is needed for initial setup. No account, telemetry service, GPU or Docker is required. The runtime has no update check. Model repair is an explicit action. A failed download leaves its channel unavailable. See **Project & models** before relying on a negative search. These are source installers. OS-specific validation is tracked in [the evidence notes](docs/EVIDENCE.md).
+**From source** — [download the source](https://github.com/nazeeh111/Event-Lens/archive/refs/heads/main.zip) or clone this repository. On macOS or Linux run `sh install.sh`, then `sh "Event Lens.command"`. On Windows run `Install.cmd`, then `Event Lens.cmd`. For signal, motion, color and frame matching without model downloads, use `sh install.sh --signal` or `Install.cmd -Signal`.
 
-For a minimal installation, run `sh install.sh --signal` or `Install.cmd -Signal`. You can also use a Python 3.12 virtual environment and run `python -m pip install ".[desktop,models]"`, `python -m eventlens setup`, then `python -m eventlens`. On Linux install a WebKitGTK or Qt backend. If the native view cannot access a device, run `python -m eventlens serve` and open the printed local URL in your browser. Keep this URL private.
+The installers use a local Python 3.12 environment with FFmpeg, the desktop view and [five recognition channels](docs/MODELS.md). A failed model download leaves that channel unavailable. Check **Project & models** before trusting a negative result. [Troubleshooting](docs/SETUP.md) covers manual setup, webview support, models, storage and removal.
 
-## Use the workbench
+## Try a rule in a minute
 
-1. Choose **Try the sample** or **Add videos**. Select a source to limit the search. Importing keeps the original in place. A paused index resumes on the next import of the same bytes.
-2. Type `tone then flash within 2 seconds`, `flash after tone`, `"open the door"`, `text:ready` or `object:dog`. The editor shows the steps, channels and timing. Use **Frame or clip** to supply a reference, then add positive or negative frames.
-3. Select a match to play its interval. Select a citation to seek to the supporting observation. **Chapters** groups the current video's cues. **Coverage** lists gaps, missing channels and stale sources. Counts describe observed matches in the requested scope.
-4. Save the rule. Choose **Use for live alerts**, select a recorded replay, camera or screen and **Preview rule**. Check the microphone setting and clip retention. Start explicitly, then stop when finished. Camera and screen availability depend on the webview, browser and OS permissions.
-5. Use **Compare runs** for two complete indexes. A paired scrubber follows visual landmarks. The comparison can abstain when it lacks support. **Project & models** includes transfer, relinking and index deletion.
+1. Choose **Try the sample**. The rule `tone then flash within 2 seconds` finds one event. The timeline marks the sound and the light separately.
+2. Change **Within** to **5** and click **Search videos**. A four-second pair joins the results. The reversed pair and the spoken description stay out.
+3. Choose a match and **Replay**. Click either citation to seek, or choose **Export clip**. **Ask** explains the match using observations with times.
+4. Save the rule. Choose **Use for live alerts**, then **Preview rule**. Starting a recorded replay uses no camera or microphone. You can also select a camera or screen and explicitly start after reviewing audio and retention.
+5. Inspect the alert, backlog and any gaps. The initial clip includes available pre-event evidence. Later context extends the same record.
 
-## Replay both trials
+![Two observed matches after widening the rule, with video playback, the event timeline and two clickable citations.](docs/images/matches.png)
 
-With Python 3.12 in a fresh environment, from the repository root:
+## Use your own recordings
+
+- **Find events** searches all linked videos or a chosen source. Enter a description, `"open the door"` for recognized speech, `text:ready` for on-screen words, or `object:dog`. Try a frame or clip as a visual example. Adjust timing, order, negative examples and exclusions in the [rule editor](docs/RULES.md).
+- **Coverage** shows analyzed time, gaps and missing channels. **Similar** ranks visual suggestions separately from counted matches. **Chapters** groups observed cues. Review recognition results against the video.
+- **Compare runs** aligns visual sequences at different speeds. Scrub both recordings together and inspect the shared point, first supported change and confirming interval. The comparison can abstain.
+- **Project & models** resumes indexing, adds channels without discarding a working index, checks file identity, exports a path-free project and relinks identical copies. Removing an index keeps the original. Delete retained alert clips and saved rules separately.
+- **Use in a browser** moves the current rule to a local browser when a webview lacks device support. The private link grants project access. A fresh preview and Start are required.
+
+## What the tests show
+
+The [measurements](docs/MEASUREMENTS.md) separate generated signal tests from real video retrieval. Across six speed fixtures, the indexed, uncached and simulated-live paths found the same 18 of 18 labeled intervals. Reading the data after each SQLite commit confirmed 12 matches across actual transaction boundaries. Removing order introduced 12 false positives.
+
+General descriptions were harder. On 150 externally labeled queries over 138 recordings, the default visual ranker matched 27 references at temporal IoU ≥ 0.50. The frame control matched 28, and VidXP scene matched 50. An index made repeated searches inexpensive. It did not improve localization by itself.
+
+[Evaluation protocol](bench/PROTOCOL.md) · [CPU load and alert delay](docs/MEASUREMENTS.md#sustained-simulated-capture) · [NVIDIA workflow assessment](docs/NVIDIA.md) · [Model and data handling](docs/MODELS.md)
+
+## Reproduce both trials
+
+From a fresh checkout with Python 3.12 and a new virtual environment, run the following commands.
 
 ```sh
-python -m pip install .
-python scripts/accept.py trial-output
+python -m pip install ".[test]"
+python scripts/accept.py trial-output --pace
+python -m pytest -q
+node --test tests/capture.test.mjs
 ```
 
-The command creates two MP4s from pixels, tones and a synthesized sentence, indexes them, then presents decoded packets to the live engine in time order. It reopens the evidence clips and writes `trial-output/acceptance.json`. Use a new output folder each run. Add `--pace` for a wall-clock replay.
+The [acceptance script](scripts/accept.py) generates two distinct videos, indexes them, delivers decoded packets in time order and checks the [same JSON rule](examples/tone-flash.json) at both limits. It checks event IDs, timestamps, pre-event and later context, notifications and the contents of all six MP4s. See `trial-output/acceptance.json`. Omit `--pace` for a faster replay.
 
-For one recording and the same [JSON rule](examples/tone-flash.json):
+The CLI can run the steps individually.
 
 ```sh
 event-lens fixture sample.mp4
@@ -49,4 +73,4 @@ event-lens --project review preview @examples/tone-flash.json
 event-lens --project review replay sample.mp4 @examples/tone-flash.json --evidence clips
 ```
 
-Contributors can run `python -m pip install ".[test]"` and `python -m pytest -q`. Report reproducible failures through [GitHub issues](https://github.com/nazeeh111/Event-Lens/issues). Exclude private footage, paths, transcripts, model files and access tokens.
+To report a problem, open a [GitHub issue](https://github.com/nazeeh111/Event-Lens/issues) with the operating system, version, rule and smallest safe reproduction. Keep private footage, transcripts, projects, file paths, tokens and model downloads out of issues and commits.
