@@ -1,0 +1,382 @@
+"""Time-ordered, evidence-bearing event rules shared by search and monitoring."""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import re
+import unicodedata
+from collections import deque
+from dataclasses import asdict, dataclass
+from functools import lru_cache
+
+import numpy as np
+
+LANES = ("any", "sound", "visual", "speech", "text", "object", "action", "frame", "scene")
+FAST = {
+    "tone": "sound",
+    "beep": "sound",
+    "chime": "sound",
+    "clap": "sound",
+    "flash": "visual",
+    "bright flash": "visual",
+    "motion": "action",
+    "movement": "action",
+    "moves left": "action",
+    "moves right": "action",
+    "moves up": "action",
+    "moves down": "action",
+    "cut": "visual",
+    "red": "visual",
+    "green": "visual",
+    "blue": "visual",
+    "yellow": "visual",
+    "orange": "visual",
+    "purple": "visual",
+}
+ALIASES = {"beep": "tone", "chime": "tone", "bright flash": "flash", "movement": "motion"}
+
+
+def canonical(value):
+    return " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", value).casefold()))
+
+
+def number(value, lo, hi, field):
+    if type(value) is not int or not lo <= value <= hi:
+        raise ValueError(f"{field} must be an integer from {lo} to {hi}")
+    return value
+
+
+def pack_vector(arr):
+    return base64.b64encode(np.asarray(arr, dtype="<f2").tobytes()).decode("ascii")
+
+
+@lru_cache(maxsize=512)
+def unpack_vector(value):
+    if not isinstance(value, str) or not 1 <= len(value) <= 8192:
+        raise ValueError("Invalid example")
+    a = np.frombuffer(base64.b64decode(value, validate=True), dtype="<f2").astype(np.float32)
+    if not a.size or not np.isfinite(a).all():
+        raise ValueError("Invalid descriptor")
+    return a
+
+
+def similarity(a, b, lane):
+    x = unpack_vector(a)
+    y = unpack_vector(b)
+    if x.shape != y.shape:
+        return -1.0
+    if lane == "frame":
+        return 1.0 - float(np.sqrt(np.mean(np.square(x - y))))
+    return float(np.dot(x, y) / max(np.linalg.norm(x) * np.linalg.norm(y), 1e-9))
+
+
+@dataclass(frozen=True)
+class Fact:
+    lane: str
+    text: str
+    start: int
+    end: int
+    ready: int
+    score: float = 1.0
+    vector: str = ""
+
+    def __post_init__(self):
+        if (
+            self.lane not in (*LANES[1:], "gap")
+            or not isinstance(self.text, str)
+            or len(self.text) > 4096
+        ):
+            raise ValueError("Invalid evidence")
+        number(self.start, 0, 10**12, "start")
+        number(self.end, self.start, 10**12, "end")
+        number(self.ready, self.end, 10**12, "ready")
+        if not 0 <= self.score <= 1:
+            raise ValueError("Invalid evidence score")
+        if self.vector:
+            unpack_vector(self.vector)
+
+    def public(self):
+        return {k: v for k, v in asdict(self).items() if k != "vector"}
+
+
+@dataclass(frozen=True)
+class Term:
+    lane: str
+    text: str = ""
+    positive: tuple[str, ...] = ()
+    negative: tuple[str, ...] = ()
+    threshold: float | None = None
+
+    def __post_init__(self):
+        if self.lane not in LANES or not isinstance(self.text, str) or len(self.text) > 500:
+            raise ValueError("Unknown channel or invalid text")
+        if not canonical(self.text) and not self.positive:
+            raise ValueError("Enter words or attach an example")
+        if self.threshold is not None and not 0 <= self.threshold <= 1:
+            raise ValueError("Similarity must be between 0 and 1")
+        if self.positive or self.negative:
+            if (
+                self.lane not in ("scene", "frame", "action", "any")
+                or len(self.positive) + len(self.negative) > 24
+            ):
+                raise ValueError("Use up to 24 visual examples")
+            for value in self.positive + self.negative:
+                unpack_vector(value)
+        if self.lane == "frame" and not self.positive:
+            raise ValueError("Attach a frame example")
+
+    @classmethod
+    def parse(cls, obj):
+        if isinstance(obj, str):
+            return describe(obj)
+        if not isinstance(obj, dict):
+            raise ValueError("A step needs a channel and words or examples")
+        return cls(
+            obj["lane"],
+            obj.get("text", "").strip(),
+            tuple(obj.get("positive", [])),
+            tuple(obj.get("negative", [])),
+            obj.get("threshold"),
+        )
+
+    def match(self, fact):
+        if self.lane != "any" and fact.lane != self.lane:
+            return None
+        if fact.lane in ("scene", "frame") or (fact.lane == "action" and fact.vector):
+            if not fact.vector or not self.positive or (self.lane == "any" and fact.lane != "scene"):
+                return None
+            best = max(similarity(fact.vector, v, fact.lane) for v in self.positive)
+            limit = (
+                self.threshold
+                if self.threshold is not None
+                else (0.91 if self.lane == "frame" else 0.24)
+            )
+            if best < limit or any(
+                similarity(fact.vector, v, fact.lane) >= best - 0.01 for v in self.negative
+            ):
+                return None
+            return max(0.0, min(1.0, best))
+        if self.threshold is not None and fact.score < self.threshold:
+            return None
+        # Phrase matching is case and punctuation insensitive, but respects whole tokens.
+        needle = canonical(self.text)
+        if not needle or (" " + needle + " ") not in (" " + canonical(fact.text) + " "):
+            return None
+        return fact.score
+
+
+def describe(text):
+    text = text.strip()
+    if ":" in text and text.split(":", 1)[0].casefold() in LANES:
+        lane, value = text.split(":", 1)
+        return Term(lane.casefold(), value.strip().strip('"'))
+    if text.startswith('"') and text.endswith('"'):
+        return Term("speech", text[1:-1])
+    key = re.sub(r"^(?:a|the|an) ", "", canonical(text))
+    if key in FAST:
+        return Term(FAST[key], ALIASES.get(key, key))
+    return Term("any", text)
+
+
+@dataclass(frozen=True)
+class Rule:
+    name: str
+    steps: tuple[Term, ...]
+    min_ms: int = 1
+    within_ms: int = 2000
+    exclude: tuple[Term, ...] = ()
+    pre_ms: int = 1500
+    post_ms: int = 2000
+    cooldown_ms: int = 0
+
+    def __post_init__(self):
+        if not isinstance(self.name, str) or not 0 < len(self.name.strip()) <= 500:
+            raise ValueError("Give the rule a name")
+        if not 1 <= len(self.steps) <= 8 or len(self.exclude) > 8:
+            raise ValueError("Use 1–8 ordered steps and up to 8 exclusions")
+        number(self.within_ms, 1, 300000, "within_ms")
+        number(self.min_ms, 0, self.within_ms, "min_ms")
+        for key in ("pre_ms", "post_ms", "cooldown_ms"):
+            number(getattr(self, key), 0, 60000, key)
+
+    @classmethod
+    def parse(cls, obj):
+        if isinstance(obj, str):
+            return parse_description(obj)
+        if not isinstance(obj, dict):
+            raise ValueError("Expected a rule")
+        unknown = obj.keys() - cls.__dataclass_fields__.keys()
+        if unknown:
+            raise ValueError("Unknown rule fields " + ", ".join(sorted(unknown)))
+        return cls(
+            obj.get("name", "New event"),
+            tuple(map(Term.parse, obj["steps"])),
+            obj.get("min_ms", 1),
+            obj.get("within_ms", 2000),
+            tuple(map(Term.parse, obj.get("exclude", []))),
+            obj.get("pre_ms", 1500),
+            obj.get("post_ms", 2000),
+            obj.get("cooldown_ms", 0),
+        )
+
+    def json(self):
+        return json.loads(json.dumps(asdict(self)))
+
+    @property
+    def key(self):
+        d = self.json()
+        for k in ["name", "pre_ms", "post_ms"]:
+            d.pop(k)
+        return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def parse_description(value):
+    """Small explicit grammar. The editor displays the expansion before monitoring."""
+    title = value.strip()
+    parts = re.split(r"\s+(?:without|except|excluding)\s+", title, flags=re.I)
+    head = parts.pop(0)
+    m = re.search(r"\s+within\s+([\d.]+)\s*(?:s|sec|seconds?)\s*$", head, re.I)
+    limit = round(float(m.group(1)) * 1000) if m else 2000
+    head = head[: m.start()] if m else head
+    order = re.split(r"\s+(?:then|followed by|before|→)\s+", head, flags=re.I)
+    if len(order) == 1:
+        order = list(reversed(re.split(r"\s+after\s+", head, flags=re.I)))
+    return Rule(title, tuple(map(describe, order)), within_ms=limit, exclude=tuple(map(describe, parts)))
+
+
+@dataclass(frozen=True)
+class Occurrence:
+    id: str
+    start: int
+    end: int
+    decision: int
+    evidence: tuple[Fact, ...]
+    scores: tuple[float, ...]
+
+    def public(self):
+        return dict(
+            id=self.id,
+            start=self.start,
+            end=self.end,
+            decision=self.decision,
+            evidence=[dict(f.public(), match=round(s, 5)) for f, s in zip(self.evidence, self.scores)],
+        )
+
+
+class Matcher:
+    """Feed groups in onset order after their channels have reported through that onset.
+
+    Exclusions apply from the first through the final onset, inclusively.
+    A completed chain consumes its starts. The next occurrence needs fresh evidence.
+    """
+
+    def __init__(self, rule, source="stream"):
+        self.rule = rule
+        self.source = source
+        self.key = rule.key
+        self.last = -1
+        self.clock = -1
+        self.reset()
+
+    def reset(self):
+        self.partial = [deque() for _ in self.rule.steps]
+        self.active = {}
+        self.blocked_until = -1
+        self.last = -1
+        self.consumed = -1
+
+    def feed(self, facts, now):
+        if now < self.clock or any(f.ready > now for f in facts):
+            raise ValueError("Decisions require an observed prefix in time order")
+        self.clock = now
+        if not facts:
+            return []
+        t = facts[0].start
+        if any(f.start != t for f in facts) or t < self.last:
+            raise ValueError("Group observations by ascending onset")
+        self.last = t
+        if any(f.lane == "gap" for f in facts):
+            self.reset()
+            return []
+        rule = self.rule
+        for q in self.partial:
+            while q and q[0][0][0].start < t - rule.within_ms:
+                q.popleft()
+        for exc in rule.exclude:
+            for f in facts:
+                if exc.match(f) is not None:
+                    self.blocked_until = max(self.blocked_until, f.end)
+        if t <= self.blocked_until:
+            for q in self.partial:
+                q.clear()
+            return []
+
+        # Visit the last step first. A single observation cannot satisfy two slots.
+        result = []
+        for i in reversed(range(len(rule.steps))):
+            term = rule.steps[i]
+            choices = [(s, f) for f in facts if (s := term.match(f)) is not None]
+            if not choices:
+                continue
+            score, f = max(choices, key=lambda x: x[0])
+            # Contiguous observations of a state constitute one rising edge.
+            if f.lane in ("frame", "scene", "object", "action", "text") or (
+                f.lane == "visual" and f.text not in ("flash", "cut")
+            ):
+                until = self.active.get(i, -1)
+                self.active[i] = f.start + (1500 if f.lane in ("scene", "object", "text") else 650)
+                if t <= until:
+                    continue
+            if i == 0:
+                paths = [((f,), (score,))]
+            else:
+                paths = [
+                    (fs + (f,), ss + (score,))
+                    for fs, ss in self.partial[i - 1]
+                    if fs[-1].start < t
+                    and fs[0].start > self.consumed
+                    and (i < len(rule.steps) - 1 or t - fs[0].start >= rule.min_ms)
+                ]
+            if not paths:
+                continue
+            if i != len(rule.steps) - 1:
+                # Keep one witness per initial onset. Its earliest extension dominates later ones.
+                existing = {path[0][0].start for path in self.partial[i]}
+                self.partial[i].extend(p for p in paths if p[0][0].start not in existing)
+                continue
+            fs, scores = paths[-1]
+            if t <= self.consumed:
+                continue
+            digest = hashlib.sha256(f"{self.source}/{self.key}/{fs[0].start}/{t}".encode()).hexdigest()[
+                :24
+            ]
+            result.append(Occurrence(digest, fs[0].start, max(x.end for x in fs), now, fs, scores))
+            self.consumed = t + rule.cooldown_ms
+            for q in self.partial:
+                q.clear()
+            break
+        return result
+
+
+class Timeline:
+    """Buffer *only* already observed facts pending slower channels' watermarks."""
+
+    def __init__(self, matcher):
+        self.matcher = matcher
+        self.pending = {}
+        self.watermark = -1
+
+    def advance(self, facts, now, through):
+        if through > now or through < self.watermark or now < self.matcher.clock:
+            raise ValueError("Invalid observation watermark")
+        for f in facts:
+            if f.ready > now or f.start <= self.watermark:
+                raise ValueError("Late or unobserved evidence")
+            self.pending.setdefault(f.start, []).append(f)
+        self.watermark = through
+        results = []
+        for t in sorted(x for x in self.pending if x <= through):
+            results.extend(self.matcher.feed(self.pending.pop(t), now))
+        return results

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "event-lens"
+version = "0.1.0"
+description = "Local video search and live alerts from the same event rule"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.15"
+dependencies = ["numpy>=1.26,<3", "Pillow>=10", "imageio-ffmpeg>=0.6,<1"]
+
+[project.scripts]
+event-lens = "eventlens.cli:main"
+
+[project.gui-scripts]
+event-lens-desktop = "eventlens.desktop:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "psutil>=6", "ruff"]
+desktop = ["pywebview>=5.4"]
+models = ["onnxruntime>=1.20", "tokenizers>=0.20", "sherpa-onnx>=1.12.20,<2", "rapidocr-onnxruntime>=1.4.4"]
+
+[tool.setuptools.packages.find]
+include = ["eventlens*"]
+
+[tool.setuptools.package-data]
+eventlens = ["ui/*", "*.json", "decoy.wav"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 105

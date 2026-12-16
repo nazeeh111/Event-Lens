@@ -1,0 +1,309 @@
+"""Prefix-only streaming processor and bounded evidence recorder."""
+
+from __future__ import annotations
+
+import contextlib
+import json
+import os
+import secrets
+import threading
+import time
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from pathlib import Path
+
+from .analyze import Analyzer
+from .media import jpeg, packets, probe, render_ring
+from .project import merge_ranges, missing_channels
+from .rules import Matcher, Timeline, number
+
+
+def preview(rule, models=None, audio=True):
+    profile = models.profile if models else "signal"
+    missing = missing_channels(rule, dict(profile=profile, audio=audio))
+    return dict(
+        rule=rule.json(),
+        rule_id=rule.key,
+        profile=profile,
+        missing=missing,
+        ready=not missing,
+        channels=sorted({step.lane for step in rule.steps + rule.exclude}),
+        buffer_ms=rule.pre_ms + rule.within_ms + 6000,
+        post_ms=rule.post_ms,
+        summary=" → ".join(f"{step.lane} · {step.text or 'example'}" for step in rule.steps),
+    )
+
+
+class Monitor:
+    """No file paths or future stream are available to the decision code.
+
+    Supply packets in delivery order. end times for audio include all samples
+    already received. An evidence writer may lag the matcher, never the reverse.
+    """
+
+    def __init__(
+        self, rule, *, audio=True, models=None, source=None, evidence=None, retain=25, notify=None, fps=0
+    ):
+        check = preview(rule, models, audio)
+        if not check["ready"]:
+            raise ValueError("Missing inputs: " + ", ".join(check["missing"]))
+        self.rule = rule
+        self.source = source or secrets.token_hex(16)
+        self.audio = audio
+        self.engine = Analyzer(models, fps=fps)
+        self.timeline = Timeline(Matcher(rule, self.source))
+        self.notify = notify
+        self.keep_ms = check["buffer_ms"]
+        self.retain = number(retain, 1, 500, "retain")
+        self.folder = Path(evidence) if evidence else None
+        self.writer = None
+        if self.folder:
+            self.folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+            self.writer = ThreadPoolExecutor(max_workers=1, thread_name_prefix="evidence")
+        self.ring = deque()
+        self.alerts = []
+        self.alert_count = 0
+        self.last_jpeg = -10000
+        self.jobs = {}
+        self.now = 0
+        self.done = False
+        self.gaps = []
+        self.dropped = 0
+        self.lag = 0
+        self.peak_lag = 0
+        self.queue_depth = 0
+        self.lock = threading.RLock()
+        self.pending_writes = 0
+        self.written = 0
+        self.wall_start = None
+        self._last_packet = {}
+        self._coverage_start = 0
+        self.video_required = any(t.lane not in ("speech", "sound") for t in rule.steps + rule.exclude)
+        self.audio_required = audio and any(
+            t.lane in ("sound", "speech", "any") for t in rule.steps + rule.exclude
+        )
+
+    def status(self):
+        with self.lock:
+            holes = merge_ranges((g["start"], g["end"]) for g in self.gaps)
+            missed = sum(b - a for a, b in holes)
+            return dict(
+                source=self.source,
+                done=self.done,
+                through_ms=self.now,
+                alerts=self.alert_count,
+                retained=len(self.alerts),
+                retention=self.retain,
+                ring_ms=self.keep_ms,
+                gaps=self.gaps[-100:],
+                gap_count=len(self.gaps),
+                dropped_packets=self.dropped,
+                dropped_ms=missed,
+                covered_ms=max(0, self.now - missed),
+                backlog_ms=self.lag,
+                peak_backlog_ms=self.peak_lag,
+                queue=self.queue_depth,
+                writing=self.pending_writes,
+                frames=self.engine.frames,
+                samples=self.engine.samples,
+                events=[dict(a) for a in self.alerts],
+            )
+
+    def gap(self, start, end, reason, dropped=0):
+        with self.lock:
+            if end < start:
+                raise ValueError("Invalid gap")
+            self.dropped += dropped
+            self.gaps.append(dict(start=max(0, start), end=end, reason=reason))
+            self._finish_jobs(start, interrupted=True)
+            self.ring.clear()
+            self.engine.reset()
+            self.engine.last.clear()
+            self._last_packet.clear()
+            self.timeline = Timeline(Matcher(self.rule, self.source))
+            self._coverage_start = end
+            self.last_jpeg = -10000
+
+    def _write(self, item, prefix, start, end, final, interrupted):
+        output = self.folder / (item["id"] + ".mp4")
+        temp = self.folder / (item["id"] + "-" + secrets.token_hex(6) + ".mp4")
+        try:
+            render_ring(prefix, start, end, temp, fps=20)
+            with self.lock:
+                if item in self.alerts:
+                    os.replace(temp, output)
+                    item.update(
+                        playable=True,
+                        play_from=start,
+                        play_to=end,
+                        state=("partial" if interrupted else "complete") if final else "appending",
+                    )
+                    self.written += 1
+                    self._save(item)
+                else:
+                    temp.unlink(missing_ok=True)
+        except Exception as exc:
+            with self.lock:
+                item.update(state="evidence error", error=str(exc))
+        finally:
+            with self.lock:
+                self.pending_writes -= 1
+
+    def _save(self, item):
+        if self.folder:
+            info = self.folder / (item["id"] + ".json")
+            temp = info.with_suffix(".partial")
+            temp.write_text(json.dumps(item, ensure_ascii=False, indent=2), encoding="utf8")
+            os.replace(temp, info)
+
+    def _schedule(self, item, stop, final=False, interrupted=False):
+        if not self.writer:
+            item.update(
+                state=("partial" if interrupted else "complete") if final else "appending", play_to=stop
+            )
+            return
+        start = item["play_from"]
+        if stop <= start or self.pending_writes >= 6:
+            item.update(state="evidence unavailable", error="Empty interval or evidence queue full")
+            self._save(item)
+            return
+        snapshot = tuple(p for p in self.ring if p.ready >= start - 150 and p.ready <= stop)
+        self.pending_writes += 1
+        self.writer.submit(self._write, item, snapshot, start, stop, final, interrupted)
+
+    def _finish_jobs(self, now, interrupted=False):
+        for key, (item, stop) in list(self.jobs.items()):
+            if stop <= now or interrupted:
+                self._schedule(item, min(stop, now), True, interrupted and now < stop)
+                del self.jobs[key]
+
+    def _publish(self, hits, wall_now):
+        issued = []
+        for h in hits:
+            if h.decision > self.now or any(f.ready > h.decision for f in h.evidence):
+                raise RuntimeError("Unobserved evidence at decision time")
+            self.alert_count += 1
+            item = h.public()
+            item.update(
+                source=self.source,
+                rule=self.rule.name,
+                rule_id=self.rule.key,
+                play_from=max(self._coverage_start, h.start - self.rule.pre_ms),
+                play_to=self.now,
+                playable=False,
+                state="appending",
+                observed_through=self.now,
+                delay_ms=self.now - max(f.ready for f in h.evidence),
+            )
+            if self.wall_start is not None:
+                item["wall_delay_ms"] = round(
+                    (wall_now - self.wall_start) * 1000 - max(f.ready for f in h.evidence), 3
+                )
+            self.alerts.append(item)
+            if len(self.alerts) > self.retain:
+                old = self.alerts.pop(0)
+                self.jobs.pop(old["id"], None)
+                if self.folder:
+                    for ext in (".mp4", ".json", ".partial"):
+                        (self.folder / (old["id"] + ext)).unlink(missing_ok=True)
+            # The only alert path. Later writes mutate the original record.
+            issued.append(dict(item))
+            if self.notify:
+                self.notify(dict(item))
+            self._save(item)
+            stop = max(h.end, h.decision) + self.rule.post_ms
+            if stop > self.now:
+                self.jobs[h.id] = (item, stop)
+            self._schedule(item, self.now, stop <= self.now)
+        return issued
+
+    def push(self, p, backlog_ms=0, queue=0):
+        with self.lock:
+            if self.done:
+                raise ValueError("Capture has ended")
+            if p.ready < self.now:
+                raise ValueError("Stream delivery went backwards")
+            self.now = p.ready
+            self.queue_depth = queue
+            self.lag = max(0, round(backlog_ms))
+            self.peak_lag = max(self.peak_lag, self.lag)
+            last = self._last_packet.get(p.kind, self._coverage_start)
+            threshold = self.engine.limit if p.kind == "video" else 5
+            if p.start - last > threshold:
+                self.gap(last, p.start, p.kind + " timestamp gap")
+            self._last_packet[p.kind] = p.ready
+            facts = self.engine.process(p)
+            if self.folder:
+                if p.kind == "audio":
+                    self.ring.append(p)
+                elif p.start - self.last_jpeg >= 50 or any(f.text == "flash" for f in facts):
+                    self.ring.append(replace(p, data=jpeg(p.data)))
+                    self.last_jpeg = p.start
+                earliest = min(
+                    [self.now - self.keep_ms] + [v[0]["play_from"] for v in self.jobs.values()]
+                )
+                while self.ring and self.ring[0].ready < earliest - 150:
+                    self.ring.popleft()
+            through = self.now
+            if self.video_required:
+                through = min(through, self._last_packet.get("video", -1))
+            if self.audio_required:
+                through = min(through, self._last_packet.get("audio", 0) - 1)
+            if self.engine.models and self.audio_required:
+                through = min(through, self.engine.models.watermark())
+            relevant = [
+                f
+                for f in facts
+                if f.lane != "gap"
+                and (
+                    (self.audio_required and f.lane in ("sound", "speech"))
+                    or (self.video_required and f.lane not in ("sound", "speech"))
+                )
+            ]
+            # Frames at a repeated PTS can never be new physical occurrences.
+            relevant = [f for f in relevant if f.start > self.timeline.watermark]
+            hits = self.timeline.advance(relevant, self.now, max(self.timeline.watermark, through))
+            issued = self._publish(hits, time.monotonic())
+            self._finish_jobs(self.now)
+            return issued
+
+    def close(self):
+        with self.lock:
+            if self.done:
+                return self.status()
+            fs = [f for f in self.engine.finish(self.now) if f.start > self.timeline.watermark]
+            self._publish(self.timeline.advance(fs, self.now, self.now), time.monotonic())
+            self._finish_jobs(self.now, True)
+            self.done = True
+            self.ring.clear()
+        if self.writer:
+            self.writer.shutdown(wait=True)
+        return self.status()
+
+
+def replay(path, rule, *, pace=False, stop=None, progress=None, **options):
+    info = probe(path)
+    m = Monitor(rule, audio=info["audio"], fps=info["fps"], **options)
+    try:
+        with contextlib.closing(packets(path, info=info)) as stream:
+            last = -1000
+            for p in stream:
+                if stop and stop():
+                    break
+                if pace:
+                    if m.wall_start is None:
+                        m.wall_start = time.monotonic()
+                    due = m.wall_start + p.ready / 1000
+                    if due > time.monotonic():
+                        time.sleep(max(0, due - time.monotonic()))
+                    lag = (time.monotonic() - due) * 1000
+                else:
+                    lag = 0
+                hits = m.push(p, lag)
+                if progress and (hits or m.now - last >= 250):
+                    progress(m.status())
+                    last = m.now
+    finally:
+        m.close()
+    return m.status()

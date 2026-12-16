@@ -1,0 +1,665 @@
+import {capture} from './capture.js'
+
+const $=id=>document.getElementById(id)
+const el=(tag,cls='',text='')=>{
+  const node=document.createElement(tag)
+  node.className=cls
+  node.textContent=text
+  return node
+}
+function icon(name) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  const use=document.createElementNS(svg.namespaceURI,'use')
+  use.setAttribute('href','#i-'+name)
+  svg.append(use)
+  return svg
+}
+const token=window.eventLensBridge ? null : location.hash.slice(1)||sessionStorage.getItem('event-lens-api')
+if(token){
+  sessionStorage.setItem('event-lens-api',token)
+  history.replaceState({},'',location.pathname)
+}
+const native=!!window.eventLensBridge
+const nativeReady = native ? new Promise(resolve=>{
+  if(window.pywebview?.api)resolve()
+  else window.addEventListener('pywebviewready',resolve,{once:true})
+}) : Promise.resolve()
+async function api(op,body={}) {
+  let result
+  if(native) {
+    await nativeReady
+    result=JSON.parse(await window.pywebview.api.invoke(op,JSON.stringify(body)))
+  } else {
+    if(!token)throw Error('Open Event Lens with its launch link to access this project.')
+    const response=await fetch('/api/'+op,{method:'POST',headers:{
+      Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)})
+    result=await response.json()
+  }
+  if(result.error) throw Error(result.error)
+  return result
+}
+async function url(kind,key,ms=0) {
+  return (await api('ticket',{kind,key,ms})).url
+}
+
+const clock=ms=>{
+  const n=Math.max(0,Math.round(ms||0))
+  const sec=Math.floor(n/1000), min=Math.floor(sec/60)
+  const fmt=v=>String(v).padStart(2,'0')
+  return (min>=60?fmt(Math.floor(min/60))+':':'')+fmt(min%60)+':'+fmt(sec%60)+'.'+String(n%1000).padStart(3,'0').slice(0,2)
+}
+const secs=ms=>((ms||0)/1000).toFixed(2)+' s'
+const lanes={any:'Description',sound:'Sound',visual:'Visual cue',speech:'Exact speech',text:'On-screen words',
+  object:'Object',action:'Action',scene:'Visual description',frame:'Frame example'}
+const initial={name:'Tone then flash',steps:[{lane:'sound',text:'tone'},{lane:'visual',text:'flash'}],
+  min_ms:1,within_ms:2000,pre_ms:1500,post_ms:2000,cooldown_ms:0,exclude:[]}
+let info={sources:[],rules:[],models:[]}, filter='', view='search', current=null, matched=null, plan, stopCapture, timer, polling=false
+let rule=structuredClone(initial), latestJob, busy=false, session, playEnd, position=0, lastAlerts=0
+let activeQuery=false, searchVersion=0
+const $player=$('player')
+function toast(text,error=false) {
+  $('toast').textContent=text
+  $('toast').className=error?'error':''
+  $('toast').hidden=false
+  clearTimeout(timer)
+  timer=setTimeout(()=>$('toast').hidden=true,error?9000:4200)
+}
+function fail(error){toast(error.message||String(error),true)}
+window.addEventListener('unhandledrejection',e=>fail(e.reason))
+function button(text,run,cls='') {
+  const b=el('button',cls,text)
+  b.type='button'
+  b.onclick=run
+  return b
+}
+function option(value,label){const o=el('option','',label);o.value=value;return o}
+function row(title,description) {
+  const span=el('span')
+  span.append(el('b','',title),el('small','',description))
+  return span
+}
+function dialog(title,copy,value=null,label='Continue',actions=[]) {
+  $('dialogTitle').textContent=title
+  $('dialogCopy').textContent=copy
+  $('value').hidden=value===null
+  $('value').value=value||''
+  $('confirm').hidden=!label
+  $('confirm').textContent=label
+  $('extra').replaceChildren()
+  return new Promise(resolve=>{
+    const close=answer=>{$('dialog').close();resolve(answer)}
+    for(const [id,caption] of actions)$('extra').append(button(caption,()=>close(id)))
+    $('dialogForm').onsubmit=e=>{e.preventDefault();close(value===null?true:$('value').value.trim())}
+    $('dialog').oncancel=()=>resolve(null)
+    $('cancel').onclick=()=>close(null)
+    $('dialog').showModal()
+    if(value!==null){$('value').focus();$('value').select()}
+  })
+}
+async function choose(purpose) {
+  if(window.pywebview?.api?.choose)return (await window.pywebview.api.choose(purpose))||[]
+  const target=purpose==='restore'?'an .eventlens project':'a video'
+  const value=await dialog('Open '+target,'Enter the full local path. The file will stay in place.', '', 'Open')
+  return value?[value.replace(/^["']|["']$/g,'')]:[]
+}
+function invalidate(){
+  if(plan){plan=null;$('plan').hidden=$('go').hidden=true}
+}
+function edit(part,group,idx) {
+  const root=el('div','step')
+  const title=el('div','step-title')
+  const number=group==='steps'?idx+1:'−'
+  title.append(el('span','badge',String(number)),document.createTextNode(group==='exclude'?'Exclude':idx?'Then':'First'),el('div','space'))
+  function tool(name,label,run){
+    const b=button('',run,'square')
+    b.title=label
+    b.setAttribute('aria-label',label)
+    b.append(icon(name))
+    title.append(b)
+  }
+  if(idx>0 && group==='steps')tool('move','Move step up',()=>{
+    const prev=rule.steps[idx-1]
+    rule.steps[idx-1]=part
+    rule.steps[idx]=prev
+    drawRule()
+  })
+  if(rule[group].length>1||group==='exclude')tool('close','Remove cue',()=>{
+    rule[group].splice(idx,1)
+    drawRule()
+  })
+  const type=el('select')
+  type.setAttribute('aria-label','Channel '+number)
+  for(const [key,label] of Object.entries(lanes)){
+    if(key==='frame' && !part.positive?.length)continue
+    type.append(option(key,label))
+  }
+  type.value=part.lane
+  type.onchange=()=>{
+    part.lane=type.value
+    part.text=''
+    delete part.positive;delete part.negative;delete part.threshold
+    drawRule()
+  }
+  root.append(title,type)
+  if(part.lane==='frame'){
+    const label=el('label','',part.positive.length+' positive · '+(part.negative?.length||0)+' negative')
+    const threshold=el('input')
+    Object.assign(threshold,{type:'number',step:'.01',min:'0',max:'1',value:part.threshold??.91})
+    threshold.setAttribute('aria-label','Minimum similarity')
+    threshold.oninput=()=>{part.threshold=Number(threshold.value);invalidate()}
+    label.append(el('div','hint','Minimum similarity'),threshold)
+    root.append(label)
+  }else{
+    const input=el('input')
+    input.value=part.text||''
+    input.maxLength=500
+    input.placeholder={any:'A person enters the room',visual:'flash, cut, red…',sound:'tone, clap, dog…',speech:'Exact words',action:'moves right, running…',scene:'A yellow car'}[part.lane]||'What to find'
+    input.setAttribute('aria-label','Cue '+number)
+    input.oninput=()=>{part.text=input.value;invalidate()}
+    input.onkeydown=e=>{if(e.key==='Enter')search()}
+    root.append(input)
+  }
+  return root
+}
+const times={min:'min_ms',max:'within_ms',pre:'pre_ms',post:'post_ms',cooldown:'cooldown_ms'}
+for(const [id,key] of Object.entries(times))$(id).oninput=()=>{
+  rule[key]=Math.round(Number($(id).value)*1000)
+  invalidate()
+}
+function drawRule(next) {
+  invalidate()
+  if(next)rule=structuredClone(next)
+  $('steps').replaceChildren(...rule.steps.map((s,i)=>edit(s,'steps',i)))
+  $('exclusions').replaceChildren(...rule.exclude.map((s,i)=>edit(s,'exclude',i)))
+  for(const [id,key] of Object.entries(times))$(id).value=rule[key]/1000
+  $('step').disabled=rule.steps.length>=8
+  $('exclude').disabled=rule.exclude.length>=8
+  $('ruleHint').textContent='Edits apply to search and the next preview'
+}
+function addCue(group) {
+  rule[group].push({lane:group==='exclude'?'speech':'any',text:''})
+  drawRule()
+  $(group==='steps'?'steps':'exclusions').lastChild.querySelector('input')?.focus()
+}
+$('step').onclick=()=>addCue('steps')
+$('exclude').onclick=()=>addCue('exclude')
+$('save').onclick=async()=>{
+  const name=await dialog('Save event rule','Reuse the same order, examples and timing in search and live alerts.',rule.name,'Save')
+  if(!name)return
+  if(info.rules.some(r=>r.name===name)&&!await dialog('Replace saved rule?',name,null,'Replace'))return
+  rule.name=name
+  await api('rules',{rule})
+  await refresh()
+  toast('Rule saved')
+}
+function tab(name) {
+  for(const b of document.querySelectorAll('[data-tab]')){
+    b.classList.toggle('chosen',b.dataset.tab===name)
+    $(b.dataset.tab).hidden=b.dataset.tab!==name
+  }
+  if(name==='chapters')showChapters()
+}
+for(const b of document.querySelectorAll('[data-tab]')) b.onclick=()=>tab(b.dataset.tab)
+function navigate(next) {
+  if(view!==next){
+    for(const v of document.querySelectorAll('video'))v.pause()
+  }
+  view=next
+  for(const b of document.querySelectorAll('[data-view]')){
+    const yes=b.dataset.view===next
+    $(b.dataset.view).hidden=!yes
+    b.classList.toggle('current',yes)
+    if(yes)$('heading').textContent=b.textContent.trim()
+  }
+  $('editor').hidden=next==='compare'||next==='settings'
+  document.querySelector('.workspace').classList.toggle('full',$('editor').hidden)
+  $('toLive').hidden=next==='live'
+  $('openExample').hidden=next!=='search'
+  if(next==='live')recordings()
+}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>navigate(b.dataset.view)
+$('toLive').onclick=()=>navigate('live')
+function coverageText(s) {
+  const c=s.coverage||s
+  const ratio=(c.fraction*100).toFixed(1)+'%'
+  return c.status+' · '+ratio+' · '+(c.has_audio?'video + audio':'no audio')+' · '+c.profile.replaceAll('+',' / ')
+}
+function drawSide(){
+  const all=info.sources
+  $('source-count').textContent=all.length
+  const src=$('sources'), lib=$('library')
+  src.replaceChildren()
+  if(!all.length)src.append(el('p','','Add a local file or try the sample.'))
+  else{
+    const item=button('All videos',()=>selectSource(''),'item '+(!filter?'current':''))
+    item.prepend(icon('media'))
+    src.append(item)
+  }
+  for(const s of all) {
+    const item=button('',()=>selectSource(s.id),'item '+(filter===s.id?'current':''))
+    item.title=s.name+' · '+coverageText(s)
+    item.append(icon('media'),row(s.name,clock(s.duration)+' · '+s.coverage.status))
+    src.append(item)
+  }
+  lib.replaceChildren()
+  if(!info.rules.length)lib.append(el('p','','Save a rule to use it again.'))
+  for(const r of info.rules) {
+    const item=button('',()=>{drawRule(r);search()},'item')
+    item.append(icon('save'),el('span','',r.name))
+    item.title=r.name
+    const del=button('',async()=>{
+      if(await dialog('Remove rule?',r.name,null,'Remove')){
+        await api('forget',{name:r.name});await refresh()
+      }
+    },'square')
+    del.setAttribute('aria-label','Remove '+r.name);del.append(icon('close'))
+    const group=el('div','row');group.append(item,del);lib.append(group)
+  }
+  const valid=all.filter(s=>['ready','paused'].includes(s.coverage.status))
+  for(const id of ['left','right','replaySource']){
+    const input=$(id),old=input.value
+    input.replaceChildren(...valid.map(s=>option(s.id,s.name)))
+    if(valid.some(s=>s.id===old))input.value=old
+    else if(id==='right'&&valid.length>1)input.selectedIndex=1
+  }
+  $('processor').textContent=info.models.length?'On this device · '+info.models.length+' models':'On this device · Signals'
+  $('welcome').hidden=all.length>0
+  $('tabs').hidden=all.length===0
+}
+async function selectSource(id){
+  filter=id
+  drawSide()
+  if(id)$('replaySource').value=id
+  await search()
+}
+async function search(){
+  const version=++searchVersion
+  navigate('search')
+  if(!info.sources.length){
+    $('answer').textContent='Add a video to run this rule.'
+    return
+  }
+  $('answer').textContent='Searching indexed evidence…'
+  try{
+    const result=await api('search',{rule,source:filter||null})
+    if(version!==searchVersion)return
+    matched=result
+    $('answer').textContent=result.answer
+    $('coverage').replaceChildren()
+    for(const s of result.sources) {
+      const r=el('div','file')
+      const detail=coverageText(s)+(s.missing.length?' · unavailable '+s.missing.join(', '):'')
+        +(s.gaps.length?' · gaps '+s.gaps.map(([a,b])=>clock(a)+'–'+clock(b)).join(', '):'')
+      r.append(row(s.name,detail),el('span','time',secs(s.analyzed_ms)+' / '+secs(s.total_ms)))
+      $('coverage').append(r)
+    }
+    const results=$('results')
+    results.replaceChildren()
+    tab('results')
+    for(const m of result.matches){
+      const b=button('',()=>select(m,true),'hit')
+      b.dataset.id=m.id
+      const image=el('img')
+      image.alt=''
+      image.loading='lazy'
+      b.append(image,row(m.name,m.evidence.map(e=>e.text).join(' → ')),el('span','time',clock(m.start)+' – '+clock(m.end)))
+      results.append(b)
+      observeImage(image,m.source,m.evidence[0].start)
+    }
+    if(result.truncated)results.append(el('p','','Showing the first '+result.matches.length+' matches. Narrow the search to see more.'))
+    if(!result.count){
+      results.append(el('p','',result.complete?'No matching evidence. Try changing the timing or adding an example.':'Check Coverage for missing channels or unlinked videos.'))
+      const s=result.sources.find(s=>s.through_ms>0)
+      if(s) await select({source:s.id,name:s.name,start:0,end:s.through_ms,play_from:0,play_to:s.through_ms,evidence:[]})
+      else {$('review').hidden=true;$player.pause();current=null}
+    }else await select(result.matches[0])
+    $('ruleHint').textContent=result.count+' matches · '+(filter?'selected video':'all videos')
+  }catch(e){$('answer').textContent=e.message;throw e}
+}
+const queue=[]
+let loading=false
+const observer=new IntersectionObserver(entries=>{
+  for(const item of entries)if(item.isIntersecting){
+    observer.unobserve(item.target)
+    queue.push(item.target)
+  }
+  void loadImages()
+})
+async function loadImages(){
+  if(loading)return
+  loading=true
+  try{
+    while(queue.length){
+      const img=queue.shift()
+      if(!img.isConnected)continue
+      try{
+        img.src=await url('still',img.dataset.source,Number(img.dataset.ms))
+        await img.decode()
+      }catch{img.hidden=true}
+    }
+  }finally{loading=false}
+}
+function observeImage(img,sid,ms){
+  img.dataset.source=sid;img.dataset.ms=ms;observer.observe(img)
+}
+$('lookup').onsubmit=async e=>{
+  e.preventDefault()
+  if(activeQuery)return
+  activeQuery=true
+  try{
+    const description=$('query').value.trim()
+    if(description)drawRule(await api('parse',{description}))
+    await search()
+  }finally{activeQuery=false}
+}
+$('apply').onclick=search
+function jump(ms,play=false) {
+  if(!current)return
+  $player.currentTime=ms/1000
+  playEnd=Math.max(ms+500,current.play_to)
+  if(play)$player.play().catch(fail)
+}
+async function select(hit,play=false) {
+  const revision=++position
+  current=hit
+  $('review').hidden=false
+  $('playerName').textContent=hit.name
+  $player.pause()
+  const src=await url('media',hit.source)
+  if(revision!==position)return
+  if($player.getAttribute('src')!==src) {
+    $player.src=src
+    $player.onloadedmetadata=()=>{if(revision===position)jump(hit.play_from,play)}
+    $player.onerror=()=>toast('This player cannot decode the source. Export the interval as MP4 to view it.',true)
+  }else jump(hit.play_from,play)
+  for(const b of document.querySelectorAll('#results .hit'))b.classList.toggle('selected',b.dataset.id===hit.id)
+  const duration=info.sources.find(s=>s.id===hit.source)?.duration||hit.play_to||1
+  const track=$('track')
+  track.replaceChildren()
+  function mark(time,cls,width){
+    const x=el('span',cls);x.style.left=Math.min(99.95,time/duration*100)+'%'
+    if(width)x.style.width=width/duration*100+'%'
+    track.append(x)
+    return x
+  }
+  mark(hit.play_from,'range',hit.play_to-hit.play_from)
+  $('citations').replaceChildren()
+  for(const e of hit.evidence||[]){
+    mark(e.start,e.lane)
+    const cite=button(e.text+' · '+clock(e.start),()=>jump(e.start,true))
+    cite.title=(lanes[e.lane]||e.lane)+' · observed through '+clock(e.ready)
+    $('citations').append(cite)
+  }
+  const needle=mark(hit.play_from,'now')
+  track.onclick=e=>jump(duration*(e.clientX-track.getBoundingClientRect().left)/track.clientWidth)
+  $player.ontimeupdate=()=>{
+    const ms=Math.round($player.currentTime*1000)
+    $('clock').textContent=clock(ms)
+    needle.style.left=Math.min(99.95,ms/duration*100)+'%'
+    if(!$player.paused&&ms>=playEnd){$player.pause();playEnd=Infinity}
+  }
+  $('clock').textContent=clock(hit.play_from)
+}
+$('playRange').onclick=()=>jump(current.play_from,true)
+async function showChapters(){
+  $('chapters').replaceChildren()
+  const source=current?.source||filter
+  if(!source)return
+  const name=info.sources.find(s=>s.id===source).name
+  for(const c of await api('chapters',{source})){
+    const b=button('',()=>select({...c,source,name,play_from:c.start,play_to:c.end},true),'hit')
+    b.append(row(c.title,name),el('span','time',clock(c.start)))
+    $('chapters').append(b)
+  }
+}
+function downloadLink(href,name) {
+  const link=el('a');link.href=href;link.download=name;document.body.append(link);link.click();link.remove()
+}
+async function output(op,data){
+  if(window.pywebview?.api?.choose){
+    const [path]=await choose(op)
+    if(!path)return
+    data.path=path
+  }
+  const out=await api(op,data)
+  if(out.download) downloadLink(await url('download',out.download),out.name)
+  toast('Saved '+out.name)
+}
+$('export').onclick=()=>output('export',{source:current.source,start:current.play_from,end:current.play_to})
+$('transfer').onclick=()=>output('transfer',{})
+$('restore').onclick=async()=>{
+  const [path]=await choose('restore')
+  if(path){await api('restore',{path});await refresh();toast('Project loaded. Relink the source files below.')}
+}
+$('verify').onclick=async()=>{info.sources=await api('verify');drawSide();settings();toast('File hashes checked')}
+async function addVideos(){
+  const paths=await choose('index')
+  if(paths.length) await startJob('index',{paths})
+}
+$('add').onclick=$('openAdd').onclick=addVideos
+$('demo').onclick=async()=>{drawRule(initial);await startJob('demo')}
+$('pause').onclick=async()=>{await api('stop');await refresh()}
+$('openExample').onclick=async()=>{
+  const kind=await dialog('Find a matching example','Choose an image or a short video. Clip search matches visual landmarks in order.',null,null,[['frame','Frame'],['clip','Video clip']])
+  if(kind==='frame')$('imageFile').click()
+  if(kind==='clip'){
+    const [path]=await choose('clip')
+    if(path){drawRule(await api('example',{path}));await search()}
+  }
+}
+$('imageFile').onchange=()=>{
+  const file=$('imageFile').files[0]
+  if(!file)return
+  if(file.size>8000000)return toast('Choose an image under 8 MB.',true)
+  const reader=new FileReader()
+  reader.onload=async()=>{drawRule(await api('example',{image:reader.result.split(',')[1]}));await search()}
+  reader.readAsDataURL(file)
+  $('imageFile').value=''
+}
+async function learn(kind){
+  const start=kind==='clip'?current.play_from:Math.floor($player.currentTime*1000)
+  const end=kind==='clip'?current.play_to:start
+  const r=await api('example',{source:current.source,start,end})
+  if(kind==='positive'||kind==='negative'){
+    const step=rule.steps.find(s=>s.lane==='frame')
+    if(!step) return toast('Use a frame as the first example, then refine it.',true)
+    step[kind]=[...(step[kind]||[]),r.steps[0].positive[0]]
+    drawRule()
+  } else drawRule(r)
+  await search()
+}
+$('like').onclick=()=>learn('frame')
+$('likeClip').onclick=()=>learn('clip')
+$('more').onclick=()=>learn('positive')
+$('less').onclick=()=>learn('negative')
+function settings(){
+  $('files').replaceChildren()
+  for(const s of info.sources) {
+    const root=el('div','file')
+    root.append(row(s.name,coverageText(s)))
+    if(s.coverage.status==='paused')root.append(button('Resume',()=>startJob('resume',{source:s.id})))
+    const relink=button('Relink',async()=>{
+      const [path]=await choose('relink')
+      if(path){await api('relink',{source:s.id,path});await refresh();toast('Identical file linked')}
+    })
+    const remove=button('Delete index',async()=>{
+      if(await dialog('Delete the index for '+s.name+'?','The original file, saved rules and exported clips will stay in place.',null,'Delete index')){
+        await api('delete',{source:s.id})
+        filter=''
+        $player.removeAttribute('src');$player.load()
+        current=null;$('review').hidden=true
+        for(const id of ['results','answer','coverage','chapters'])$(id).replaceChildren()
+        await refresh()
+      }
+    },'quiet')
+    root.append(relink,remove)
+    $('files').append(root)
+  }
+  if(!info.sources.length)$('files').append(el('p','','No videos in this project.'))
+  $('modelList').replaceChildren()
+  const names={signal:['Signal analysis','Tone, flash, motion, color and frame examples'],speech:['Whisper Tiny English','Speech in four-second windows'],
+    scene:['CLIP ViT-B/32','Visual descriptions and action candidates'],text:['RapidOCR','On-screen text'],object:['YOLOX Nano','80 object labels'],sound:['CED Tiny','Environmental sounds']}
+  for(const [key,[name,desc]] of Object.entries(names)){
+    const part=el('div','model')
+    part.append(row(name,desc),el('span','time',key==='signal'||info.models.includes(key)?'Ready':'Unavailable'))
+    $('modelList').append(part)
+  }
+}
+$('setup').onclick=async()=>{
+  if(await dialog('Install local models?','Download about 310 MB of public weights. Restart indexing for existing videos to include new channels.',null,'Set up models'))await startJob('setup')
+}
+$('align').onclick=async()=>{
+  const left=$('left').value,right=$('right').value
+  if(!left||!right||left===right)return toast('Choose two different indexed videos.',true)
+  $('finding').textContent='Aligning visual landmarks…'
+  const result=await api('compare',{left,right})
+  const witness=result.divergence?.first
+  $('finding').textContent=result.reason+(witness?' · '+clock(witness.a)+' and '+clock(witness.b):'')
+  $('pair').hidden=$('pathLabel').hidden=!result.path.length
+  $('anchors').replaceChildren()
+  if(!result.path.length)return
+  $('a').src=await url('media',left)
+  $('b').src=await url('media',right)
+  const sync=idx=>{
+    $('path').value=idx
+    for(const key of ['a','b']){
+      const t=result.path[idx][key]
+      $(key).currentTime=t/1000
+      $('t'+key).textContent=clock(t)
+    }
+  }
+  $('path').max=result.path.length-1
+  $('path').oninput=()=>sync(Number($('path').value))
+  const idx=witness?result.path.findIndex(p=>p.a===witness.a&&p.b===witness.b):0
+  sync(idx)
+  if(witness)$('anchors').append(button('First supported change',()=>sync(idx)))
+}
+function liveMode(active) {
+  $('live-config').hidden=active
+  $('stop').hidden=!active
+  for(const form of $('editor').querySelectorAll('input,select,button'))form.disabled=active
+  if(!active)invalidate()
+}
+function paintLive(r){
+  if(!r)return
+  const stats=$('stats')
+  stats.replaceChildren(el('h3','',(r.done?'Stopped':'Monitoring')+' · '+r.alerts+' alerts · '+clock(r.through_ms)),
+    el('p','time','Backlog '+r.backlog_ms+' ms · queue '+r.queue+' · '+r.gap_count+' gaps · '+secs(r.dropped_ms)+' missing'),
+    el('p','hint','Retaining '+r.retained+' of '+r.retention+' clips · buffer '+secs(r.ring_ms)+' · '+r.writing+' writes pending'))
+  if(r.gaps.length)stats.append(el('p','hint',r.gaps.slice(-3).map(g=>clock(g.start)+' '+g.reason).join(' · ')))
+  if(r.alerts>lastAlerts){
+    toast('Event detected · '+clock(r.events.at(-1).start))
+    lastAlerts=r.alerts
+    recordings()
+  }
+}
+async function recordings(){
+  const list=await api('recordings')
+  const target=$('events');target.replaceChildren()
+  for(const item of list){
+    const b=button('',async()=>{
+      if(!item.playable)return
+      $('clipPlayer').src=await url('clip',item.id)
+      $('clipPlayer').hidden=false
+      $('clipPlayer').play().catch(fail)
+    },'record')
+    b.append(icon('play'),row(item.rule+' · '+clock(item.start),item.state+' · '+secs(item.play_to-item.play_from)+' retained · decision '+clock(item.decision)))
+    b.disabled=!item.playable
+    target.append(b)
+  }
+  if(!list.length)target.append(el('p','','Clips will appear here after the first alert.'))
+}
+$('captureMode').onchange=()=>{
+  invalidate()
+  $('replayLabel').hidden=$('captureMode').value!=='replay'
+  $('microphone').hidden=!$('replayLabel').hidden
+}
+for(const id of ['mic','retain','replaySource'])$(id).oninput=invalidate
+$('preview').onclick=async()=>{
+  const mode=$('captureMode').value
+  const source=$('replaySource').value
+  if(mode==='replay'&&!source)return toast('Add a video or try the sample first.',true)
+  plan=await api('preview',{rule,mode,audio:$('mic').checked,source,retain:Number($('retain').value)})
+  const summary=$('plan')
+  summary.replaceChildren(el('h3','',plan.summary),
+    el('p','',secs(rule.min_ms)+' to '+secs(rule.within_ms)+' apart · '+secs(rule.pre_ms)+' before and '+secs(rule.post_ms)+' after'),
+    el('p','',rule.exclude.length?'Exclude '+rule.exclude.map(t=>t.lane+' · '+t.text).join(', '):'No exclusions'),
+    el('p','hint','Keep '+plan.retain+' clips on this device · '+secs(plan.buffer_ms)+' buffer · '+(plan.audio?(mode==='replay'?'recorded audio':'microphone'):'video only')))
+  if(!plan.ready)summary.append(el('p','','Unavailable inputs · '+plan.missing.join(', ')))
+  summary.hidden=false
+  $('go').hidden=!plan.ready
+  $('go').textContent=mode==='replay'?'Start replay':mode==='camera'?'Start camera':'Choose screen and start'
+}
+$('go').onclick=async()=>{
+  if(!plan)return
+  $('go').hidden=true
+  lastAlerts=0
+  liveMode(true)
+  try{
+    if(plan.mode==='replay')await startJob('start',{preview:plan.preview,confirmed:true})
+    else stopCapture=await capture(plan,api,paintLive,e=>{liveMode(false);fail(e);recordings()})
+  }catch(e){liveMode(false);throw e}
+}
+$('stop').onclick=async()=>{
+  if(stopCapture){await stopCapture();stopCapture=null}
+  else await api('stop')
+  await refresh()
+  liveMode(false)
+  recordings()
+}
+$('purge').onclick=async()=>{
+  if(await dialog('Delete retained evidence?','Remove the alert clips and event records from this project.',null,'Delete clips')){
+    $('clipPlayer').removeAttribute('src');$('clipPlayer').load();$('clipPlayer').hidden=true
+    await api('purge');await recordings();$('stats').replaceChildren()
+  }
+}
+async function startJob(op,obj={}){
+  const result=await api(op,obj)
+  latestJob=result.kind
+  await refresh()
+}
+async function refresh(){
+  const state=await api('status')
+  info=state
+  drawSide();settings()
+  const job=state.job,p=job.progress||{}
+  busy=job.busy
+  $('job').hidden=!busy
+  if(busy){
+    latestJob=job.kind
+    $('job').querySelector('span').textContent=job.kind==='setup'?'Setting up '+(p.model||'models'):
+      job.kind==='replay'?'Playing saved stream':(p.name||'Indexing')+' · '+clock(p.through||0)
+    $('pause').hidden=['setup','replay'].includes(job.kind)
+    const progress=$('job').querySelector('progress')
+    if(p.duration)progress.value=(p.through||0)/p.duration
+    else progress.removeAttribute('value')
+    if(job.kind==='replay'&&p.source)paintLive(p)
+  }else if(latestJob){
+    const done=latestJob;latestJob=null
+    if(job.error)fail(Error(job.error))
+    if(done==='replay'){liveMode(false);paintLive(state.live);recordings()}
+    if(done==='setup'){
+      const errs=Object.keys(job.result?.errors||{})
+      toast(errs.length?'Unavailable models · '+errs.join(', '):'Model setup complete',!!errs.length)
+    }
+    if(!job.error&&['demo','index','resume'].includes(done)){
+      filter=done==='demo'?job.result:''
+      drawSide();await search()
+    }
+  }else if(state.live)paintLive(state.live)
+}
+setInterval(async()=>{
+  if(polling)return
+  polling=true
+  try{
+    if(busy||latestJob)await refresh()
+    if(view==='live'&&(busy||stopCapture))await recordings()
+  }catch(e){fail(e)}finally{polling=false}
+},900)
+window.addEventListener('pagehide',()=>stopCapture?.())
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();navigate('search');$('query').focus()}
+})
+drawRule()
+await refresh()
+if(info.sources.length&&!busy)await search()

@@ -1,0 +1,38 @@
+# Local control
+
+Run `event-lens --project review serve` in a terminal. The first JSON object contains a loopback base URL, per-launch bearer token and desktop link with a fragment. Treat the link and token as local credentials. A client holding the token can read indexed videos, use local paths and modify this project. Never publish them. The token expires when this process ends.
+
+Send JSON objects via POST to `/api/<operation>` with `Authorization: Bearer <token>` and `Content-Type: application/json`. Times are integer milliseconds.
+
+```python
+import json
+from urllib.request import Request, urlopen
+
+session = json.loads(input("Paste the private launch JSON here > "))
+def call(operation, **fields):
+    req = Request(session["base"] + "/api/" + operation, json.dumps(fields).encode(),
+                  {"Authorization": "Bearer " + session["token"], "Content-Type": "application/json"})
+    with urlopen(req) as response:
+        return json.load(response)
+
+rule = call("parse", description="flash after tone within 2 seconds")
+print(call("search", rule=rule))
+```
+
+| Operation | Fields and effect |
+| --- | --- |
+| `status`, `verify` | Current job, coverage and rules, or full content verification |
+| `index`, `resume`, `stop` | Local `paths` array and optional `models` list, paused `source` ID, or stop the current operation |
+| `parse`, `rules`, `forget` | Expand `description`, save `rule` by name, or remove a saved `name` |
+| `search`, `chapters` | `rule`, optional `source` and `limit` for search. Provide `source` for chapters |
+| `example` | Give `source`, `start`, optional `end`, a local video `path`, or base64 `image` |
+| `compare` | Two source IDs in `left` and `right` |
+| `export` | `source`, `start`, `end` and a new MP4 `path` |
+| `transfer`, `restore` | New or existing local `path` for the index bundle. Restore into an empty project to avoid name collisions |
+| `relink`, `delete` | `source` plus a replacement `path` of identical content, or remove just the source index |
+| `preview` | `rule`, `mode` of replay, screen or camera, `audio`, `retain`, and `source` for replay |
+| `start` | One-use `preview` ID and `confirmed` true. A camera or screen client must supply packets. The server never opens a device |
+| `push` | `source` session ID, elapsed `sent` and array of `packets` in delivery order. Each has `kind`, `start` and base64 `data`. Video is 320 × 180 JPEG. Audio is 800 mono signed 16-bit little-endian samples at 16 kHz |
+| `recordings`, `purge` | List the retained evidence or delete all alert clips and records |
+
+With a bearer token, request `GET /media/<source-id>/0` for byte-range playback. The UI requests resource-specific URLs via `ticket`. Close the process to invalidate them. Server logs omit requests.

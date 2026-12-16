@@ -1,0 +1,513 @@
+"""Project persistence, checkpointed indexing and portable derived data."""
+
+from __future__ import annotations
+
+import contextlib
+import json
+import re
+import sqlite3
+from dataclasses import asdict
+from itertools import groupby
+from pathlib import Path
+
+from . import media
+from .analyze import Analyzer
+from .rules import Fact, Matcher, Rule, number
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS sources(
+    id TEXT PRIMARY KEY, name TEXT, path TEXT, size INTEGER, modified INTEGER, changed INTEGER,
+    duration INTEGER, audio INTEGER, fps REAL, profile TEXT, checkpoint INTEGER DEFAULT -1,
+    complete INTEGER DEFAULT 0, frames INTEGER DEFAULT 0, samples INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS facts(
+    source TEXT REFERENCES sources(id) ON DELETE CASCADE,
+    lane TEXT, text TEXT, start INTEGER, end INTEGER, ready INTEGER, score REAL, vector TEXT
+);
+CREATE INDEX IF NOT EXISTS time_idx ON facts(source,start);
+CREATE INDEX IF NOT EXISTS lane_idx ON facts(source,lane,start);
+CREATE TABLE IF NOT EXISTS rules(name TEXT PRIMARY KEY, definition TEXT);
+PRAGMA user_version=1;
+"""
+
+
+def stamp(path):
+    st = Path(path).stat()
+    return st.st_size, st.st_mtime_ns, st.st_ctime_ns
+
+
+def state(row, deep=False):
+    path = row["path"]
+    if not path:
+        return "unlinked"
+    try:
+        if stamp(path) != (row["size"], row["modified"], row["changed"]):
+            return "stale"
+        if deep and media.digest(path) != row["id"]:
+            return "stale"
+    except OSError:
+        return "missing"
+    return "ready" if row["complete"] else "paused"
+
+
+def require_current(row):
+    status = state(row)
+    if status not in ("ready", "paused"):
+        raise ValueError(f"Source {status}. Relink the original or index the changed file.")
+    return Path(row["path"])
+
+
+def merge_ranges(ranges):
+    merged = []
+    for start, end in sorted(ranges):
+        if end <= start:
+            continue
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(end, merged[-1][1])
+        else:
+            merged.append([start, end])
+    return merged
+
+
+def coverage(row, gaps, status=None):
+    status = status or state(row)
+    valid = status in ("ready", "paused")
+    stop = max(0, min(row["duration"], row["checkpoint"])) if valid else 0
+    holes = merge_ranges((max(0, a), min(b, stop)) for a, b in gaps)
+    duration = row["duration"]
+    good = stop - sum(b - a for a, b in holes)
+    return dict(
+        status=status,
+        analyzed_ms=good,
+        total_ms=duration,
+        through_ms=stop,
+        gap_ms=stop - good,
+        gaps=holes,
+        fraction=round(good / max(1, duration), 6),
+        frames=row["frames"],
+        audio_ms=round(row["samples"] / 16),
+        profile=row["profile"],
+        has_audio=bool(row["audio"]),
+    )
+
+
+def missing_channels(rule, row):
+    """Absent inputs cannot be used to establish an exclusion."""
+    profile = row["profile"].split("+")
+    missing = set()
+    for step in rule.steps + rule.exclude:
+        if step.lane in ("speech", "sound") and not row["audio"]:
+            missing.add("audio track")
+        if step.lane in ("speech", "text", "scene", "object") and step.lane not in profile:
+            missing.add(step.lane)
+        if (
+            step.lane == "sound"
+            and step.text.casefold() not in ("tone", "clap")
+            and "sound" not in profile
+        ):
+            missing.add("sound labels")
+    return sorted(missing)
+
+
+class Project:
+    def __init__(self, folder):
+        self.root = Path(folder).expanduser().resolve()
+        self.root.mkdir(exist_ok=True, parents=True, mode=0o700)
+        self.db = self.root / "index.sqlite3"
+        with self.connect() as db:
+            if db.execute("PRAGMA user_version").fetchone()[0] not in (0, 1):
+                raise ValueError("Unsupported project version. Open a matching Event Lens version.")
+            db.execute("PRAGMA journal_mode=WAL")
+            db.executescript(SCHEMA)
+
+    @contextlib.contextmanager
+    def connect(self):
+        db = sqlite3.connect(self.db, timeout=20)
+        db.row_factory = sqlite3.Row
+        try:
+            db.execute("PRAGMA foreign_keys=ON")
+            db.execute("PRAGMA secure_delete=ON")
+            with db:
+                yield db
+        finally:
+            db.close()
+
+    def row(self, sid):
+        with self.connect() as db:
+            row = db.execute("SELECT * FROM sources WHERE id=?", (sid,)).fetchone()
+            if not row:
+                raise ValueError("Unknown source")
+            return dict(row)
+
+    def sources(self, deep=False):
+        with self.connect() as db:
+            result = []
+            for row in db.execute("SELECT * FROM sources ORDER BY rowid"):
+                gaps = db.execute(
+                    "SELECT start,end FROM facts WHERE source=? AND lane='gap'", (row["id"],)
+                )
+                result.append(
+                    dict(
+                        id=row["id"],
+                        name=row["name"],
+                        duration=row["duration"],
+                        coverage=coverage(row, gaps, state(row, deep)),
+                    )
+                )
+            return result
+
+    def relink(self, sid, replacement):
+        self.row(sid)
+        path = Path(replacement).expanduser().resolve(strict=True)
+        media.local(path)
+        before = stamp(path)
+        if media.digest(path) != sid or stamp(path) != before:
+            raise ValueError("Content differs. Reindex this video or select an identical copy.")
+        with self.connect() as db:
+            db.execute(
+                "UPDATE sources SET path=?,name=?,size=?,modified=?,changed=? WHERE id=?",
+                (str(path), path.name, *before, sid),
+            )
+        return sid
+
+    def delete(self, sid):
+        # No original or user-selected output is ever unlinked.
+        with self.connect() as db:
+            if db.execute("DELETE FROM sources WHERE id=?", (sid,)).rowcount != 1:
+                raise ValueError("Unknown source")
+        with self.connect() as db:
+            db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            db.execute("VACUUM")
+            db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+
+    def save_rule(self, rule):
+        with self.connect() as db:
+            db.execute("INSERT OR REPLACE INTO rules VALUES (?,?)", (rule.name, json.dumps(rule.json())))
+        return rule.json()
+
+    def rules(self):
+        with self.connect() as db:
+            return [json.loads(r[0]) for r in db.execute("SELECT definition FROM rules ORDER BY name")]
+
+    def forget_rule(self, name):
+        with self.connect() as db:
+            db.execute("DELETE FROM rules WHERE name=?", (name,))
+
+    def _prepare(self, path, profile):
+        path = Path(path).expanduser().resolve(strict=True)
+        media.local(path)
+        before = stamp(path)
+        sid = media.digest(path)
+        info = media.probe(path)
+        if not info["duration"] or stamp(path) != before:
+            raise ValueError("Empty or changing video")
+        with self.connect() as db:
+            old = db.execute("SELECT * FROM sources WHERE id=?", (sid,)).fetchone()
+            if old and old["profile"] != profile:
+                # A profile switch replaces derived data for this source only.
+                db.execute("DELETE FROM sources WHERE id=?", (sid,))
+                old = None
+            if old:
+                db.execute(
+                    "UPDATE sources SET path=?,name=?,size=?,modified=?,changed=? WHERE id=?",
+                    (str(path), path.name, *before, sid),
+                )
+            else:
+                db.execute(
+                    """INSERT INTO sources(id,name,path,size,modified,changed,duration,audio,fps,profile)
+                             VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                    (
+                        sid,
+                        path.name,
+                        str(path),
+                        *before,
+                        info["duration"],
+                        info["audio"],
+                        info["fps"],
+                        profile,
+                    ),
+                )
+        return self.row(sid)
+
+    def index(self, path, *, models=None, progress=None, cancel=None, chunk_ms=15000):
+        number(chunk_ms, 200, 600000, "chunk_ms")
+        row = self._prepare(path, models.profile if models else "signal")
+        sid = row["id"]
+        if row["complete"]:
+            if progress:
+                progress(dict(id=sid, through=row["duration"], duration=row["duration"], reused=True))
+            return sid
+        # Replay a bounded prefix on resume, preserving the signal state across
+        # transaction boundaries. Only unseen delivery times will be inserted.
+        prior = row["checkpoint"]
+        rewind = max(0, (prior // 4000 - 2) * 4000)
+        path = Path(row["path"])
+        engine = Analyzer(models, fps=row["fps"])
+        pending = []
+        frames, samples = row["frames"], row["samples"]
+        now = prior
+        end_by_kind = {}
+        last_commit = prior
+        stopped = False
+
+        def commit(through, done=False):
+            nonlocal last_commit
+            require_current(row)
+            with self.connect() as db:
+                updated = db.execute(
+                    """UPDATE sources SET checkpoint=?,complete=?,frames=?,samples=?
+                          WHERE id=? AND checkpoint=? AND profile=?""",
+                    (through, int(done), frames, samples, sid, last_commit, row["profile"]),
+                ).rowcount
+                if updated != 1:
+                    raise ValueError("Another job changed this index")
+                db.executemany(
+                    "INSERT INTO facts VALUES(?,?,?,?,?,?,?,?)",
+                    ((sid, f.lane, f.text, f.start, f.end, f.ready, f.score, f.vector) for f in pending),
+                )
+            pending.clear()
+            last_commit = through
+            if progress:
+                progress(
+                    dict(id=sid, through=through, duration=row["duration"], complete=done, frames=frames)
+                )
+
+        with contextlib.closing(media.packets(path, rewind, row)) as stream:
+            for p in stream:
+                if (
+                    p.ready > now
+                    and now > prior
+                    and (now - last_commit >= chunk_ms or (cancel and cancel()))
+                ):
+                    commit(now)
+                    if cancel and cancel():
+                        stopped = True
+                        break
+                first = p.kind not in end_by_kind
+                end_by_kind[p.kind] = p.ready
+                facts = engine.process(p)
+                if p.ready <= prior:
+                    continue
+                if first and prior < 0 and p.start > 100:
+                    facts.append(Fact("gap", p.kind, 0, p.start, p.ready))
+                pending.extend(facts)
+                now = max(now, p.ready)
+                if p.kind == "video":
+                    frames += 1
+                else:
+                    samples += len(p.data) // 2
+        if not stopped:
+            if not frames:
+                raise ValueError("No frames decoded")
+            duration = row["duration"]
+            for kind in ["video", "audio"] if row["audio"] else ["video"]:
+                end = end_by_kind.get(kind, 0)
+                if duration - end > (engine.limit if kind == "video" else 100):
+                    pending.append(Fact("gap", kind, end, duration, duration))
+            pending.extend(engine.finish(max(now, duration)))
+            commit(duration, True)
+        return sid
+
+    def facts(self, sid, lanes=None):
+        args = [sid]
+        sql = "SELECT lane,text,start,end,ready,score,vector FROM facts WHERE source=?"
+        if lanes:
+            sql += " AND lane IN (" + ",".join("?" for _ in lanes) + ")"
+            args.extend(lanes)
+        with self.connect() as db:
+            for row in db.execute(sql + " ORDER BY start,rowid", args):
+                yield Fact(*row)
+
+    def search(self, rule, sid=None, limit=500):
+        number(limit, 1, 10000, "limit")
+        matches, reports = [], []
+        count = 0
+        selected = [self.row(sid)] if sid else [self.row(r["id"]) for r in self.sources()]
+        lanes = {t.lane for t in rule.steps + rule.exclude}
+        if "any" in lanes:
+            lanes |= {"action", "object", "visual", "text", "speech", "sound", "scene"}
+        lanes.add("gap")
+        for row in selected:
+            ident = row["id"]
+            gaps = [(f.start, f.end) for f in self.facts(ident, ["gap"])]
+            report = coverage(row, gaps)
+            report.update(id=ident, name=row["name"], missing=missing_channels(rule, row), matches=0)
+            reports.append(report)
+            if report["status"] not in ("ready", "paused") or report["missing"]:
+                continue
+            matcher = Matcher(rule, ident)
+            start_count = count
+            start_hits = len(matches)
+            for t, group in groupby(self.facts(ident, lanes), key=lambda f: f.start):
+                fs = list(group)
+                if any(a <= t < b for a, b in report["gaps"]):
+                    matcher.reset()
+                    continue
+                for event in matcher.feed(fs, max(matcher.clock, max(f.ready for f in fs))):
+                    count += 1
+                    if len(matches) < limit:
+                        hit = event.public()
+                        hit.update(
+                            source=ident,
+                            name=row["name"],
+                            play_from=max(0, event.start - rule.pre_ms),
+                            play_to=min(
+                                report["through_ms"], max(event.start + 1, event.end) + rule.post_ms
+                            ),
+                        )
+                        matches.append(hit)
+            if state(row) not in ("ready", "paused"):
+                del matches[start_hits:]
+                count = start_count
+                report["status"] = "stale"
+                report["analyzed_ms"] = 0
+            report["matches"] = count - start_count
+        used = sum(r["analyzed_ms"] for r in reports if not r["missing"])
+        total = sum(r["total_ms"] for r in reports)
+        qualified = bool(total and used == total and all(r["status"] == "ready" for r in reports))
+        return dict(
+            rule=rule.json(),
+            matches=matches,
+            count=count,
+            truncated=count > len(matches),
+            analyzed_ms=used,
+            total_ms=total,
+            complete=qualified,
+            sources=reports,
+            answer=f"{count} observed match{'es' if count != 1 else ''} across {used / 1000:.2f} of {total / 1000:.2f} s."
+            + (" Remaining footage or channels are unknown." if not qualified else ""),
+            citations=[
+                dict(source=h["source"], start=h["start"], end=h["end"], id=h["id"])
+                for h in matches[:12]
+            ],
+        )
+
+    def chapters(self, sid, minimum=3000):
+        row = self.row(sid)
+        require_current(row)
+        out = []
+        for f in self.facts(sid, ["speech", "text", "visual", "sound", "action", "object", "gap"]):
+            if (
+                not out
+                or f.lane == "gap"
+                or (
+                    f.start - out[-1]["start"] >= minimum
+                    and (f.text == "cut" or f.start - out[-1]["start"] >= 30000 or out[-1]["gap"])
+                )
+            ):
+                out.append(dict(start=f.start if out else 0, gap=f.lane == "gap", evidence=[]))
+            items = out[-1]["evidence"]
+            if len(items) < 12 and f.text not in [i["text"] for i in items]:
+                items.append(f.public())
+        if not out:
+            out.append(dict(start=0, gap=False, evidence=[]))
+        for i, ch in enumerate(out):
+            ch["source"] = sid
+            ch["end"] = out[i + 1]["start"] if i + 1 < len(out) else max(0, row["checkpoint"])
+            ch["title"] = (
+                "Coverage gap"
+                if ch["gap"]
+                else " · ".join(e["text"] for e in ch["evidence"][:3])[:130] or "No indexed cues"
+            )
+        return out
+
+    def transfer(self, path):
+        """Stream a path-free JSONL bundle. Never export source pixels, cookies or settings."""
+        path = Path(path)
+        with path.open("x", encoding="utf8") as out:
+
+            def put(kind, data):
+                out.write(json.dumps([kind, data], separators=(",", ":"), allow_nan=False) + "\n")
+
+            put("event-lens", 1)
+            for rule in self.rules():
+                put("rule", rule)
+            with self.connect() as db:
+                db.execute("BEGIN")
+                for row in db.execute("SELECT * FROM sources ORDER BY id"):
+                    put(
+                        "source",
+                        {k: row[k] for k in row.keys() if k not in ("path", "modified", "changed")},
+                    )
+                    for f in db.execute(
+                        "SELECT lane,text,start,end,ready,score,vector FROM facts WHERE source=? ORDER BY rowid",
+                        (row["id"],),
+                    ):
+                        put("fact", dict(f))
+            put("end", 1)
+        return str(path)
+
+    def restore(self, path):
+        with self.connect() as db, Path(path).open(encoding="utf8") as fp:
+            if json.loads(fp.readline(1024)) != ["event-lens", 1]:
+                raise ValueError("Unsupported transfer format")
+            sid = None
+            while line := fp.readline(262144):
+                if not line.endswith("\n"):
+                    raise ValueError("Incomplete or oversized record")
+                kind, obj = json.loads(line)
+                if kind == "source":
+                    sid = obj["id"]
+                    name = obj["name"]
+                    if (
+                        not re.fullmatch("[0-9a-f]{64}", sid)
+                        or not name
+                        or any(c in name for c in "/\\\0")
+                    ):
+                        raise ValueError("Invalid source identity")
+                    for key in (
+                        "duration",
+                        "size",
+                        "frames",
+                        "samples",
+                        "checkpoint",
+                        "audio",
+                        "complete",
+                    ):
+                        number(
+                            obj[key],
+                            -1 if key == "checkpoint" else 0,
+                            1 if key in ("audio", "complete") else 10**16,
+                            key,
+                        )
+                    if not 0 <= obj["fps"] <= 100000 or not re.fullmatch(
+                        r"[A-Za-z0-9+_.-]{1,160}", obj["profile"]
+                    ):
+                        raise ValueError("Invalid source profile")
+                    duration = obj["duration"]
+                    if obj["checkpoint"] > duration or (
+                        obj["complete"] and obj["checkpoint"] != duration
+                    ):
+                        raise ValueError("Invalid checkpoint")
+                    db.execute(
+                        "INSERT INTO sources VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (
+                            sid,
+                            name,
+                            "",
+                            obj["size"],
+                            0,
+                            0,
+                            duration,
+                            obj["audio"],
+                            obj["fps"],
+                            obj["profile"],
+                            obj["checkpoint"],
+                            obj["complete"],
+                            obj["frames"],
+                            obj["samples"],
+                        ),
+                    )
+                elif kind == "rule":
+                    r = Rule.parse(obj)
+                    db.execute("INSERT INTO rules VALUES(?,?)", (r.name, json.dumps(r.json())))
+                elif kind == "fact" and sid:
+                    f = Fact(**obj)
+                    if f.ready > duration + 500:
+                        raise ValueError("Evidence extends past the source")
+                    db.execute("INSERT INTO facts VALUES(?,?,?,?,?,?,?,?)", (sid, *asdict(f).values()))
+                elif kind == "end" and obj == 1 and not fp.read(1):
+                    return
+                else:
+                    raise ValueError("Unexpected transfer entry")
+            raise ValueError("Truncated project")

@@ -1,0 +1,12 @@
+{
+  "name": "Tone then flash",
+  "steps": [
+    {"lane": "sound", "text": "tone"},
+    {"lane": "visual", "text": "flash"}
+  ],
+  "min_ms": 1,
+  "within_ms": 2000,
+  "exclude": [],
+  "pre_ms": 1500,
+  "post_ms": 2000
+}
