@@ -20,7 +20,7 @@ event-lens-desktop = "eventlens.desktop:main"
 [project.optional-dependencies]
 test = ["pytest>=8", "psutil>=6", "ruff"]
 desktop = ["pywebview>=5.4"]
-models = ["onnxruntime>=1.20", "tokenizers>=0.20", "sherpa-onnx>=1.12.20,<2", "rapidocr-onnxruntime>=1.4.4"]
+models = ["onnxruntime>=1.20", "tokenizers>=0.20,<1", "sherpa-onnx>=1.12.20,<2", "rapidocr-onnxruntime>=1.4.4"]
 
 [tool.setuptools.packages.find]
 include = ["eventlens*"]

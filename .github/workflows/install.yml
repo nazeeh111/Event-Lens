@@ -18,7 +18,7 @@ jobs:
       HF_HUB_DISABLE_TELEMETRY: '1'
       DO_NOT_TRACK: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Unix source installer
@@ -53,6 +53,17 @@ jobs:
       - name: Exercise the desktop on Linux
         if: always() && runner.os == 'Linux'
         run: |
+          set -eo pipefail
           sudo apt-get update -q
-          sudo apt-get install -y -q libxcb-xinerama0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xkb1
-          PYWEBVIEW_GUI=qt xvfb-run -a .runtime/app/bin/python scripts/verify_desktop.py
+          sudo apt-get install -y -q xvfb xauth libegl1 libopengl0 libnss3 libxkbcommon0 libxcb-xinerama0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xkb1
+          .runtime/app/bin/python -c "import webview,qtpy; print('::notice title=Qt engine::'+qtpy.API_NAME)" || echo '::error title=Desktop dependency::Qt binding missing'
+          set +e
+          PYWEBVIEW_GUI=qt xvfb-run -a .runtime/app/bin/python scripts/verify_desktop.py >check.log 2>&1
+          status=$?
+          cat check.log
+          if [ "$status" != "0" ]; then
+            printf '::error title=Linux window::'
+            tail -c 2100 check.log | sed -E 's@https?://[^ ]+@[url]@g' | tr '\n' ' '
+            echo
+          fi
+          exit "$status"

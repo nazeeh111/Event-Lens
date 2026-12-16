@@ -289,7 +289,6 @@ class Models:
             from tokenizers import Tokenizer
 
             net = Tokenizer.from_file(str(root / "tokenizer.json"))
-            net.enable_truncation(max_length=77)
         elif key == "object":
             net = session(root / "yolox_nano.onnx")
         else:
@@ -302,11 +301,16 @@ class Models:
 
     def text_vector(self, text):
         toks = self.net("tokens").encode(text)
+        # CLIP has 77 positions. Preserve its final end-of-text token even
+        # when a later tokenizer changes the mutable truncation API.
+        ids = list(toks.ids)
+        if len(ids) > 77:
+            ids = ids[:76] + [ids[-1]]
         return pack_vector(
             run_model(
                 self.net("text_clip"),
-                input_ids=np.array([toks.ids], dtype=np.int64),
-                attention_mask=np.array([toks.attention_mask], dtype=np.int64),
+                input_ids=np.array([ids], dtype=np.int64),
+                attention_mask=np.ones((1, len(ids)), dtype=np.int64),
             )[0]
         )
 

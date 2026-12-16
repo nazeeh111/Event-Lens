@@ -2,6 +2,7 @@
 
 import json
 import tempfile
+import sys
 import time
 import traceback
 from pathlib import Path
@@ -28,34 +29,47 @@ def run():
         ok = []
         finished = []
 
+        def read(expression):
+            if sys.platform == "darwin":
+                # pywebview.evaluate_js wraps its argument with eval. Retain
+                # the real CSP on WKWebView by using the native raw evaluator.
+                return win.run_js(expression)
+            return win.evaluate_js(expression)
+
         def act():
             def wait_for(expr, seconds=80):
                 limit = time.monotonic() + seconds
                 while time.monotonic() < limit:
-                    if win.evaluate_js(expr):
+                    if read(expr):
                         return
                     time.sleep(0.3)
                 raise TimeoutError(expr)
 
             def press(item):
-                win.evaluate_js(f"document.getElementById({json.dumps(item)}).click()")
+                read(f"document.getElementById({json.dumps(item)}).click()")
 
             try:
                 wait_for("document.querySelectorAll('#steps .step').length===2")
                 press("demo")
                 wait_for("document.querySelectorAll('#results .hit').length===1")
-                assert win.evaluate_js(
-                    "document.getElementById('answer').textContent.includes('1 observed match')"
-                )
-                assert win.evaluate_js("document.querySelectorAll('#citations button').length") == 2
-                win.evaluate_js(
+                assert read("document.getElementById('answer').textContent.includes('1 observed match')")
+                assert read("document.querySelectorAll('#citations button').length") == 2
+                read(
                     "document.getElementById('max').value=5; document.getElementById('max').dispatchEvent(new Event('input'))"
                 )
                 press("apply")
                 wait_for("document.querySelectorAll('#results .hit').length===2")
-                response = win.evaluate_js("document.getElementById('player').readyState")
-                notice(f"Decoded player readyState {response}")
-                win.evaluate_js("document.querySelector('[data-tab=coverage]').click()")
+                response = read("document.getElementById('player').readyState")
+                notice(f"Initial player readyState {response}")
+                read(
+                    "document.getElementById('player').muted=true;document.getElementById('playRange').click();true"
+                )
+                wait_for(
+                    "document.getElementById('player').currentTime > 0.45 && document.getElementById('player').videoWidth > 0",
+                    20,
+                )
+                notice("Decoded video advanced in the native player")
+                read("document.querySelector('[data-tab=coverage]').click()")
                 wait_for("document.getElementById('coverage').innerText.includes('100.0%')")
                 press("toLive")
                 press("preview")
@@ -74,7 +88,7 @@ def run():
                 notice("UI check failed at " + str(e))
                 try:
                     notice(
-                        win.evaluate_js(
+                        read(
                             "document.getElementById('toast')?.textContent || document.body.innerText.slice(0,400)"
                         )
                     )
