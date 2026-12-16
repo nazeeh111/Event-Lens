@@ -54,10 +54,34 @@ jobs:
           policy='(version 1)(allow default)(deny network-outbound)'
           sandbox-exec -p "$policy" .runtime/app/bin/python -c 'import errno,socket; assert socket.socket().connect_ex(("127.0.0.1",1)) in (errno.EPERM,errno.EACCES)'
           sandbox-exec -p "$policy" .runtime/app/bin/python scripts/verify_models.py offline --photo dog.jpg
-      - name: Local inference with Python network connections rejected
+      - name: Block network access for the private Windows runtime only during the test
         if: runner.os == 'Windows'
-        shell: bash
-        run: .runtime/app/Scripts/python.exe scripts/verify_models.py offline --photo dog.jpg
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'Requires an ephemeral GitHub runner' }
+          $python = (Resolve-Path -LiteralPath '.runtime/app/Scripts/python.exe').Path
+          $runtime = (Resolve-Path -LiteralPath '.runtime').Path + '\'
+          $programs = & $python -c "import sys,imageio_ffmpeg as f; print(sys.executable); print(sys._base_executable); print(f.get_ffmpeg_exe())"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not identify the test runtime' }
+          # Establish a positive control with the same public host used to download the installer.
+          $destination = & $python -c "import socket; s=socket.create_connection(('github.com',443),timeout=12); print(s.getpeername()[0]); s.close()"
+          if ($LASTEXITCODE -ne 0) { throw 'Network positive control failed' }
+          $created = @()
+          try {
+            foreach ($path in ($programs | Sort-Object -Unique)) {
+              $exe = (Resolve-Path -LiteralPath $path).Path
+              if (-not $exe.StartsWith($runtime,[StringComparison]::OrdinalIgnoreCase)) { throw 'Expected project-local Python and FFmpeg' }
+              $name = 'EventLens-CI-' + [guid]::NewGuid().ToString()
+              $created += New-NetFirewallRule -Name $name -DisplayName $name -Program $exe -Direction Outbound -Action Block -Profile Any
+            }
+            & $python -c "import socket,sys; s=socket.socket(socket.AF_INET6 if ':' in sys.argv[1] else socket.AF_INET); s.settimeout(10); code=s.connect_ex((sys.argv[1],443)); s.close(); assert code==10013,code; print('::notice title=Windows isolation::Previously reachable destination returned WSAEACCES')" $destination
+            if ($LASTEXITCODE -ne 0) { throw 'Missing proof of Windows network isolation' }
+            & $python scripts/verify_models.py offline --photo dog.jpg
+            if ($LASTEXITCODE -ne 0) { throw 'Windows offline check failed' }
+          } finally {
+            foreach ($rule in $created) { Remove-NetFirewallRule -Name $rule.Name }
+          }
       - name: Exercise the desktop on macOS
         if: always() && runner.os == 'macOS'
         run: .runtime/app/bin/python scripts/verify_desktop.py

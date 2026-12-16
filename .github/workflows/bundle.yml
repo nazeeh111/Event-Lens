@@ -43,7 +43,11 @@ jobs:
           export EVENT_LENS_VERIFICATION_DIRECTORY="$RUNNER_TEMP/smoke"
           export EVENT_LENS_HOME="$EVENT_LENS_VERIFICATION_DIRECTORY"
           for n in 1 2; do
-            if ! "$app/Contents/MacOS/EventLens" --verify-bundle > test.log 2>&1; then
+            command=("$app/Contents/MacOS/EventLens" --verify-bundle)
+            if [ "$n" = 2 ]; then
+              command=(sandbox-exec -p '(version 1)(allow default)(deny network-outbound)' "${command[@]}")
+            fi
+            if ! "${command[@]}" > test.log 2>&1; then
               printf "::error title=Bundle test::"
               tail -c 1500 test.log | sed -E 's@https?://[^ ]+@[url]@g' | tr '\n' ' '
               echo
