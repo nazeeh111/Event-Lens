@@ -35,6 +35,7 @@ def hue(rgb):
 class Analyzer:
     def __init__(self, models=None, width=WIDTH, height=HEIGHT, fps=0, terms=None):
         self.models = models
+        self.record_boundaries = terms is None
         self.lanes = {t.lane for t in terms} if terms else {"any"}
         self.all_features = "any" in self.lanes
         self.needs_motion = self.all_features or "action" in self.lanes
@@ -68,6 +69,7 @@ class Analyzer:
         self.last_pixels = None
         self.quiet_ms = 0
         self.last_power = 0.0
+        self.open_audio = None
         if self.models:
             self.models.reset()
 
@@ -77,6 +79,10 @@ class Analyzer:
         out = []
         last = self.last.get(p.kind)
         if last is not None and p.start - last > (self.limit if p.kind == "video" else 5):
+            if self.open_audio is not None and self.open_audio < last:
+                # Resetting an unfinished audio model loses the preceding
+                # samples too. Signal-only searches need no such qualification.
+                out.append(Fact("gap", "recognition", self.open_audio, last, p.ready))
             out.append(Fact("gap", p.kind, last, p.start, p.ready))
             self.reset()
         if last is not None and p.start + 2 < last:
@@ -92,6 +98,14 @@ class Analyzer:
         samples = np.frombuffer(p.data, "<i2").astype(np.float32) / 32768
         if self.models:
             yield from self.models.audio(samples, p.start, p.ready)
+            through = self.models.watermark()
+            if through < p.ready - 1:
+                if self.open_audio is None:
+                    self.open_audio = p.start
+            elif self.open_audio is not None:
+                if self.record_boundaries:
+                    yield Fact("window", "audio", self.open_audio, p.ready, p.ready)
+                self.open_audio = None
         if len(samples) < 240:
             return
         power = float(np.sqrt(np.mean(samples * samples)))
@@ -191,4 +205,8 @@ class Analyzer:
             self.centroid = None
 
     def finish(self, now):
-        return list(self.models.finish(now)) if self.models else []
+        facts = list(self.models.finish(now)) if self.models else []
+        if self.record_boundaries and self.open_audio is not None and now > self.open_audio:
+            facts.append(Fact("window", "audio", self.open_audio, now, now))
+        self.open_audio = None
+        return facts

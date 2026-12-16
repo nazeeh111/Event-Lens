@@ -7,6 +7,7 @@ import heapq
 import json
 import re
 import sqlite3
+from bisect import bisect_right
 from dataclasses import asdict
 from itertools import groupby
 from pathlib import Path
@@ -448,45 +449,71 @@ class Project:
                 end = end_by_kind.get(kind, 0)
                 if duration - end > (engine.limit if kind == "video" else 100):
                     pending.append(Fact("gap", kind, end, duration, duration))
-            pending.extend(engine.finish(max(now, duration)))
+            # The final frame and the last received audio sample can differ.
+            # Never enlarge an ASR result to cover missing audio at the tail.
+            pending.extend(engine.finish(end_by_kind.get("audio", 0)))
             commit(duration, True)
         return sid
 
     def facts(self, sid, lanes=None):
+        with self.connect() as db:
+            yield from self._facts(db, sid, lanes)
+
+    def _facts(self, db, sid, lanes=None):
         args = [sid]
         sql = "SELECT lane,text,start,end,ready,score,vector FROM facts WHERE source=?"
         if lanes:
             sql += " AND lane IN (" + ",".join("?" for _ in lanes) + ")"
             args.extend(lanes)
-        with self.connect() as db:
-            for row in db.execute(sql + " ORDER BY start,rowid", args):
-                yield Fact(*row)
+        for row in db.execute(sql + " ORDER BY start,rowid", args):
+            yield Fact(*row)
 
     def search(self, rule, sid=None, limit=500):
+        # A model upgrade can swap all observations during a long search.
+        # Source profiles, frontiers, gaps and cues must share one WAL snapshot.
+        with self.connect() as db:
+            db.execute("BEGIN")
+            return self._search(db, rule, sid, limit)
+
+    def _search(self, db, rule, sid, limit):
         number(limit, 1, 10000, "limit")
         matches, reports = [], []
         count = 0
-        selected = [self.row(sid)] if sid else [self.row(r["id"]) for r in self.sources()]
+        selection = (
+            db.execute("SELECT * FROM sources WHERE id=?", (sid,))
+            if sid
+            else db.execute("SELECT * FROM sources ORDER BY rowid")
+        )
+        selected = [dict(row) for row in selection]
+        if sid and not selected:
+            raise ValueError("Unknown source")
         lanes = {t.lane for t in rule.steps + rule.exclude}
         if "any" in lanes:
             lanes |= {"action", "object", "visual", "text", "speech", "sound", "scene"}
         lanes.add("gap")
         for row in selected:
             ident = row["id"]
-            gaps = [(f.start, f.end) for f in self.facts(ident, ["gap"])]
             slow = needs_windows(rule, row)
+            gaps = [
+                (f.start, f.end)
+                for f in self._facts(db, ident, ["gap"])
+                if slow or f.text != "recognition"
+            ]
+            closed = [f.end for f in self._facts(db, ident, ["window"])] if slow else []
+            available = row["checkpoint"]
             settled_audio = row["checkpoint"]
             if not row["complete"]:
                 # An open recording may have speculative facts ahead of a slow
                 # channel. Expose only the prefix all required channels cover.
-                with self.connect() as db:
-                    frontier = db.execute("SELECT * FROM frontiers WHERE source=?", (ident,)).fetchone()
+                frontier = db.execute("SELECT * FROM frontiers WHERE source=?", (ident,)).fetchone()
                 if frontier is None:
                     row["checkpoint"] = settled_audio = 0
                 else:
                     settled_audio = min(settled_audio, frontier["settled"])
-                    stops = [row["checkpoint"], frontier["video"] + 1]
-                    if row["audio"]:
+                    stops = [row["checkpoint"]]
+                    if lanes - {"speech", "sound", "gap"}:
+                        stops.append(frontier["video"] + 1)
+                    if row["audio"] and lanes.intersection({"speech", "sound"}):
                         stops.append(frontier["audio"])
                     if slow:
                         stops.append(frontier["settled"])
@@ -495,7 +522,7 @@ class Project:
             waits = set()
             speech = SpeechJoins(rule)
             if speech.phrases and slow and "speech" in row["profile"].split("+"):
-                for f in self.facts(ident, ["speech"]):
+                for f in self._facts(db, ident, ["speech"]):
                     if not row["complete"] and f.ready > settled_audio:
                         break
                     additional, _ = speech.advance([f], f.end - 1)
@@ -506,6 +533,9 @@ class Project:
                     )
                     if speech.left:
                         waits.add(f.start)
+                        if any(a <= f.end < b for a, b in gaps):
+                            # The gap interrupted a possible phrase continuation.
+                            gaps.append((f.start, f.end))
                 if not row["complete"]:
                     _, safe = speech.advance([], settled_audio - 1)
                     row["checkpoint"] = min(row["checkpoint"], safe + 1)
@@ -540,7 +570,11 @@ class Project:
                         )
                         matches.append(hit)
 
-            facts = self.facts(ident, lanes)
+            facts = (
+                f
+                for f in self._facts(db, ident, lanes)
+                if slow or f.lane != "gap" or f.text != "recognition"
+            )
             if joined:
                 facts = heapq.merge(facts, joined, key=lambda f: f.start)
             for t, group in groupby(facts, key=lambda f: f.start):
@@ -560,9 +594,17 @@ class Project:
                         continue
                 now = max(matcher.clock, max(f.ready for f in fs))
                 if slow:
-                    windows = 2 if t in waits else 1
-                    now = max(now, min(row["duration"], (t // 4000 + windows) * 4000))
-                if not row["complete"] and now > report["through_ms"]:
+                    # Empty ASR windows matter as much as positive words for
+                    # exclusions. Older projects lack the per-window timestamps.
+                    if closed:
+                        pos = bisect_right(closed, t) + int(t in waits)
+                        decision = closed[pos] if pos < len(closed) else row["duration"]
+                    else:
+                        decision = min(row["duration"], (t // 4000 + 1 + int(t in waits)) * 4000)
+                    now = max(now, decision)
+                # A video watermark limits eligible onsets, not when an audio
+                # result was delivered. Both must be inside the recorded prefix.
+                if not row["complete"] and now > available:
                     break
                 if matcher.tentative:
                     # All groups before t have been inspected. No later
@@ -605,24 +647,72 @@ class Project:
             ],
         )
 
-    def rank_visual(self, sid, vector, duration=None):
-        """Rank visual candidates separately from thresholded rule occurrences."""
-        from .ranking import clusters
+    def _visual_choices(self, db, row, vector, mode, duration=None):
+        from .ranking import clusters, review_window
         from .rules import similarity
 
-        row = self.row(sid)
-        require_current(row)
-        if "scene" not in row["profile"].split("+"):
-            raise ValueError("Index this video with the scene model first")
         limit = min(row["checkpoint"], duration or row["duration"])
         samples = [
             (f.start, similarity(f.vector, vector, "scene"))
-            for f in self.facts(sid, ["scene"])
+            for f in self._facts(db, row["id"], ["scene"])
             if f.start < limit
         ]
         spans = clusters(samples, limit)
-        tags = [max((p for p in samples if a <= p[0] < b), key=lambda p: p[1])[0] for a, b in spans]
-        return spans, tags
+        if mode == "moment":
+            spans = review_window(samples, limit, spans, centered=True)
+        for a, b in spans:
+            t, score = max((p for p in samples if a <= p[0] < b), key=lambda p: p[1])
+            yield a, b, t, score
+
+    def rank_visual(self, sid, vector, duration=None):
+        """Original per-recording clusters used by the public comparison."""
+        with self.connect() as db:
+            db.execute("BEGIN")
+            row = db.execute("SELECT * FROM sources WHERE id=?", (sid,)).fetchone()
+            if not row:
+                raise ValueError("Unknown source")
+            require_current(row)
+            if "scene" not in row["profile"].split("+"):
+                raise ValueError("Index this video with the scene model first")
+            items = list(self._visual_choices(db, row, vector, "peaks", duration))
+            return [[a, b] for a, b, _, _ in items], [t for _, _, t, _ in items]
+
+    def review_scenes(self, vector, sid=None, *, mode="moment"):
+        """Rank by the cited frame's cosine score across all selected recordings."""
+        if mode not in ("moment", "peaks"):
+            raise ValueError("Choose moment or peaks for visual review")
+        results = []
+        with self.connect() as db:
+            db.execute("BEGIN")
+            selection = (
+                db.execute("SELECT * FROM sources WHERE id=?", (sid,))
+                if sid
+                else db.execute("SELECT * FROM sources ORDER BY rowid")
+            )
+            for row in selection:
+                if "scene" not in row["profile"].split("+") or state(row) not in ("paused", "ready"):
+                    continue
+                gaps = [(f.start, f.end) for f in self._facts(db, row["id"], ["gap"])]
+                suggestions = []
+                for i, (a, b, t, score) in enumerate(self._visual_choices(db, row, vector, mode), 1):
+                    if any(left < b and a < right for left, right in gaps):
+                        continue
+                    suggestions.append(
+                        dict(
+                            name=row["name"],
+                            source=row["id"],
+                            start=a,
+                            end=b,
+                            source_rank=i,
+                            score=score,
+                            citation=t,
+                            mode=mode,
+                        )
+                    )
+                if state(row) in ("paused", "ready"):
+                    results.extend(suggestions)
+        results.sort(key=lambda r: (-r["score"], r["source"], r["start"]))
+        return results
 
     def chapters(self, sid, minimum=3000):
         row = self.row(sid)

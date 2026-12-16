@@ -567,13 +567,23 @@ async function ask(){
 }
 $('askForm').onsubmit=e=>{e.preventDefault();ask()}
 for(const b of $('prompts').children)b.onclick=()=>{$('question').value=b.textContent;ask()}
-async function similar(){
+let suggestionVersion=0
+async function similar(mode='moment'){
   const panel=$('ranked')
   const version=searchVersion
-  panel.replaceChildren(el('p','','Ranking nearby visual matches…'))
-  const rows=await api('candidates',{rule:matched.rule,source:filter||null})
-  if(version!==searchVersion)return []
-  panel.replaceChildren(el('p','',rows.length?'Review suggestions ranked within each video. These do not change counts or alerts.':'No ranked scene evidence. Check scene coverage.'))
+  const request=++suggestionVersion
+  panel.replaceChildren(el('p','','Ranking visual suggestions…'))
+  const rows=await api('candidates',{rule:matched.rule,source:filter||null,mode})
+  if(version!==searchVersion||request!==suggestionVersion)return []
+  const moments=mode==='moment'
+  const message=moments?'One moment per video, ranked by the closest frame.':'Scene peaks ranked across the selected videos.'
+  const toggle=button(moments?'Show all peaks':'One moment per video',async()=>{
+    const updated=await similar(moments?'peaks':'moment')
+    if(updated.length)await select(updated[0])
+  },'quiet')
+  toggle.id='suggestionMode'
+  toggle.dataset.mode=mode
+  panel.replaceChildren(el('p','',rows.length?message+' Suggestions do not change counts or alerts.':'No ranked scene evidence. Check scene coverage.'),toggle)
   for(const item of rows){
     const b=button('',()=>select(item,true),'hit')
     const image=el('img');image.alt='';image.loading='lazy'

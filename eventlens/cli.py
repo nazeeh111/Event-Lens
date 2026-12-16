@@ -64,6 +64,8 @@ def parser():
         cmd.add_argument("rule", help="Description, @path/to/rule.json or #saved-name")
         if name in ("ask", "candidates"):
             cmd.add_argument("--source")
+        if name == "candidates":
+            cmd.add_argument("--mode", choices=("moment", "peaks"), default="moment")
         if name == "ask":
             cmd.add_argument("question")
         if name == "search":
@@ -149,7 +151,7 @@ def run(a):
 
             if op == "ask":
                 return emit(answer(db, rule, a.question, a.source))
-            return emit(candidates(db, rule, a.source))
+            return emit(candidates(db, rule, a.source, a.mode))
         if op == "search":
             return emit(db.search(rule, a.source, a.limit))
         inference = relevant(rule, channels)

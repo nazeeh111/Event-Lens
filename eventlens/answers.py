@@ -141,34 +141,20 @@ def answer(project, rule, question, source=None, padding=3000):
     )
 
 
-def candidates(project, rule, source=None):
+def candidates(project, rule, source=None, mode="moment"):
     """Show relative matches only as review suggestions. They never fire alerts."""
     if len(rule.steps) != 1 or rule.exclude or rule.steps[0].lane not in ("any", "scene"):
         raise ValueError("Use one visual description without exclusions for relative ranking")
     step = rule.steps[0]
     if not step.positive:
         raise ValueError("Set up the scene model to rank visual examples")
-    results = []
-    for item in project.sources():
-        c = item["coverage"]
-        if source and item["id"] != source:
-            continue
-        if c["status"] not in ("paused", "ready") or "scene" not in c["profile"].split("+"):
-            continue
-        spans, tags = project.rank_visual(item["id"], step.positive[0])
-        for i, ((start, end), t) in enumerate(zip(spans, tags), 1):
-            if any(a < end and b > start for a, b in c["gaps"]):
-                continue
-            results.append(
-                dict(
-                    name=item["name"],
-                    source=item["id"],
-                    start=start,
-                    end=end,
-                    rank=i,
-                    play_from=start,
-                    play_to=end,
-                    evidence=[dict(lane="scene", text=step.text, start=t, end=t, ready=t)],
-                )
-            )
+    results = project.review_scenes(step.positive[0], source, mode=mode)
+    for i, item in enumerate(results, 1):
+        t = item.pop("citation")
+        item.update(
+            rank=i,
+            play_from=item["start"],
+            play_to=item["end"],
+            evidence=[dict(lane="scene", text=step.text, start=t, end=t, ready=t)],
+        )
     return results

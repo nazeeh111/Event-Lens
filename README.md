@@ -37,7 +37,7 @@ The installers use a local Python 3.12 environment with FFmpeg, the desktop view
 ## Use your own recordings
 
 - **Find events** searches all linked videos or a chosen source. Enter a description, `"open the door"` for recognized speech, `text:ready` for on-screen words, or `object:dog`. Try a frame or clip as a visual example. Adjust timing, order, negative examples and exclusions in the [rule editor](docs/RULES.md).
-- **Coverage** shows analyzed time, gaps and missing channels. **Similar** ranks visual suggestions separately from counted matches. **Chapters** groups observed cues. Review recognition results against the video.
+- **Coverage** shows analyzed time, gaps and missing channels. **Similar** ranks one suggested moment per video by the closest frame. Choose **Show all peaks** to see more. Neither view changes counted matches. **Chapters** groups observed cues. Review recognition results against the video.
 - **Compare runs** aligns visual sequences at different speeds. Scrub both recordings together and inspect the shared point, first supported change and confirming interval. The comparison can abstain.
 - **Project & models** resumes indexing, adds channels without discarding a working index, checks file identity, exports a path-free project and relinks identical copies. Removing an index keeps the original. Delete retained alert clips and saved rules separately.
 - **Use in a browser** moves the current rule to a local browser when a webview lacks device support. The private link grants project access. A fresh preview and Start are required.

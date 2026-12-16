@@ -84,7 +84,7 @@ class Fact:
 
     def __post_init__(self):
         if (
-            self.lane not in (*LANES[1:], "gap")
+            self.lane not in (*LANES[1:], "gap", "window")
             or not isinstance(self.text, str)
             or len(self.text) > 4096
         ):
@@ -159,6 +159,8 @@ class Term:
         )
 
     def match(self, fact):
+        if fact.lane in ("window", "gap"):
+            return None
         if self.lane != "any" and fact.lane != self.lane:
             return None
         if fact.lane in ("scene", "frame") or (fact.lane == "action" and fact.vector):
@@ -380,6 +382,7 @@ class Matcher:
             return []
         hit = self.tentative
         self.tentative = None
+        self.consumed = hit.evidence[-1].latest_onset + self.rule.cooldown_ms
         return [Occurrence(hit.id, hit.start, hit.end, now, hit.evidence, hit.scores)]
 
     def feed(self, facts, now):
@@ -403,20 +406,26 @@ class Matcher:
         for exc in rule.exclude:
             for f in facts:
                 if exc.match(f) is not None:
-                    self.blocked_until = max(self.blocked_until, f.end)
+                    self.blocked_until = max(self.blocked_until, f.start, f.end - 1)
         if t <= self.blocked_until:
             self.tentative = None
             for q in self.partial:
                 q.clear()
             return result
 
+        if self.tentative is not None:
+            # Its last cue is still uncertain. Only a confirmed occurrence
+            # consumes the cooldown, and a veto above cancels it.
+            return result
         # Visit the last step first. A single observation cannot satisfy two slots.
         for i in reversed(range(len(rule.steps))):
             term = rule.steps[i]
             choices = [(s, f) for f in facts if (s := term.match(f)) is not None]
             if not choices:
                 continue
-            score, f = max(choices, key=lambda x: x[0])
+            # At the same start, a tighter onset supports every ordering the
+            # broader observation can support, regardless of model score.
+            score, f = max(choices, key=lambda x: (-x[1].latest_onset, x[0]))
             # Contiguous observations of a state constitute one rising edge.
             if f.lane == "sound" and f.latest_onset > f.start:
                 until = self.active.get(i, -1)
@@ -460,7 +469,7 @@ class Matcher:
                 self.tentative = hit
             else:
                 result.append(hit)
-            self.consumed = f.latest_onset + rule.cooldown_ms
+                self.consumed = f.latest_onset + rule.cooldown_ms
             for q in self.partial:
                 q.clear()
             break

@@ -200,6 +200,15 @@ def run(visual=None):
                     assert read(
                         "document.getElementById('answer').textContent.includes('0 observed matches') && document.querySelectorAll('#results .hit').length===0"
                     )
+                    assert read("document.getElementById('suggestionMode').dataset.mode==='moment'")
+                    for mode in ("peaks", "moment"):
+                        press("suggestionMode")
+                        wait_for(
+                            f"document.querySelector('#suggestionMode')?.dataset.mode==='{mode}' && document.querySelector('#ranked .hit')!==null"
+                        )
+                    assert read(
+                        "document.querySelectorAll('#ranked .hit').length===1 && document.querySelectorAll('#results .hit').length===0"
+                    )
                     press("export")
                     wait_for(
                         "document.getElementById('toast').textContent.includes('Saved local result.mp4')"

@@ -259,7 +259,7 @@ class Service:
             rule = self._compile(obj)
             if op == "ask":
                 return answer(db, rule, obj["question"], obj.get("source"), obj.get("padding", 3000))
-            return candidates(db, rule, obj.get("source"))
+            return candidates(db, rule, obj.get("source"), obj.get("mode", "moment"))
         if op == "search":
             rule = self._compile(obj)
             return db.search(rule, obj.get("source"), obj.get("limit", 500))
@@ -446,7 +446,7 @@ class Service:
             self.stop.set()
             with self.lock:
                 if self.monitor:
-                    self.latest = self.monitor.close()
+                    self.latest = self.monitor.close(interrupted=True)
                     self.monitor = None
             return self._status()
         raise ValueError("Unknown operation")

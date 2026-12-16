@@ -31,7 +31,9 @@ def preview(rule, models=None, audio=True):
         partial=partial_channels(rule, dict(profile=profile, audio=audio)),
         ready=not missing,
         channels=sorted({step.lane for step in rule.steps + rule.exclude}),
-        buffer_ms=rule.pre_ms + rule.within_ms + (10000 if SpeechJoins(rule).phrases else 6000),
+        # A two-window positive can still await an exclusion beginning in
+        # its second window. Hold all three windows plus delivery slack.
+        buffer_ms=rule.pre_ms + rule.within_ms + (14000 if SpeechJoins(rule).phrases else 6000),
         post_ms=rule.post_ms,
         summary=" → ".join(f"{step.lane} · {step.text or 'example'}" for step in rule.steps),
     )
@@ -177,6 +179,8 @@ class Monitor:
             if end < start:
                 raise ValueError("Invalid gap")
             self.dropped += dropped
+            if self.audio_required:
+                self._lost_recognition(start)
             self._record_gap(dict(start=max(0, start), end=end, reason=reason))
             self._finish_jobs(start, interrupted=True)
             self.ring.clear()
@@ -361,7 +365,13 @@ class Monitor:
             self._finish_jobs(self.now)
             return issued
 
-    def close(self):
+    def _lost_recognition(self, end):
+        left = self.timeline.speech.left
+        starts = [t for t in (self.engine.open_audio, left.start if left else None) if t is not None]
+        if starts and min(starts) < end:
+            self._record_gap(dict(start=min(starts), end=end, reason="unfinished audio recognition"))
+
+    def close(self, *, interrupted=False):
         with self.lock:
             if self.done:
                 return self.status()
@@ -370,15 +380,24 @@ class Monitor:
             through = self.now
             if self.audio_required:
                 through = min(through, audio_end - 1)
-            if self.video_required:
+            if self.video_required and (
+                interrupted
+                or "video" not in self._last_packet
+                or self.now - video_end > self.engine.limit
+            ):
                 through = min(through, video_end)
             if self.audio and self.now - audio_end > 5:
                 self._record_gap(dict(start=audio_end, end=self.now, reason="audio missing at stop"))
             if self.now - video_end > self.engine.limit:
                 self._record_gap(dict(start=video_end, end=self.now, reason="video missing at stop"))
-            fs = [f for f in self.engine.finish(audio_end) if f.start > self.timeline.watermark]
-            settled = max(self.timeline.watermark, through)
-            self._publish(self.timeline.advance(fs, self.now, settled, final=True), time.monotonic())
+            if interrupted:
+                # A cancelled replay cannot certify the absence of a phrase
+                # whose continuation has yet to arrive.
+                self._lost_recognition(self.now)
+            else:
+                fs = [f for f in self.engine.finish(audio_end) if f.start > self.timeline.watermark]
+                settled = max(self.timeline.watermark, through)
+                self._publish(self.timeline.advance(fs, self.now, settled, final=True), time.monotonic())
             self.timeline.pending.clear()
             self._finish_jobs(self.now, True)
             self.done = True
@@ -392,6 +411,7 @@ class Monitor:
 def replay(path, rule, *, pace=False, stop=None, progress=None, **options):
     info = probe(path)
     m = Monitor(rule, audio=info["audio"], fps=info["fps"], **options)
+    completed = False
     try:
         with contextlib.closing(packets(path, info=info)) as stream:
             last = -1000
@@ -411,6 +431,8 @@ def replay(path, rule, *, pace=False, stop=None, progress=None, **options):
                 if progress and (hits or m.now - last >= 250):
                     progress(m.status())
                     last = m.now
+            else:
+                completed = True
     finally:
-        m.close()
+        m.close(interrupted=not completed)
     return m.status()
