@@ -1,6 +1,12 @@
 name: Install and verify CPU models
 on:
   workflow_dispatch:
+    inputs:
+      mac_runner:
+        description: macOS runner
+        type: choice
+        default: macos-15-intel
+        options: [macos-15-intel, macos-15, macos-26]
 permissions:
   contents: read
 jobs:
@@ -9,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15, windows-latest]
+        os: [ubuntu-latest, "${{ inputs.mac_runner }}", windows-latest]
     timeout-minutes: 45
     env:
       EVENT_LENS_HOME: ${{ github.workspace }}/.work/models-test

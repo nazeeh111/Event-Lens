@@ -201,7 +201,10 @@ def run(visual=None):
                         "document.getElementById('answer').textContent.includes('0 observed matches') && document.querySelectorAll('#results .hit').length===0"
                     )
                     press("export")
-                    wait(target.is_file)
+                    wait_for(
+                        "document.getElementById('toast').textContent.includes('Saved local result.mp4')"
+                    )
+                    assert target.is_file()
                     assert media.probe(target)["duration"] > 0
                     notice(
                         "Added a video and exported an uncounted review candidate through simulated dialog responses"
