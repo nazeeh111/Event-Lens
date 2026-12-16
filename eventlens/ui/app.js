@@ -660,7 +660,9 @@ $('align').onclick=async()=>{
   $('finding').textContent='Aligning visual landmarks…'
   const result=await api('compare',{left,right})
   const witness=result.divergence?.first
-  $('finding').textContent=result.reason+(witness?' · '+clock(witness.a)+' and '+clock(witness.b):'')
+  $('finding').textContent=result.reason+(witness?' · '+clock(witness.a)+' and '+clock(witness.b)+
+    ' · '+result.divergence.support+' distinct times per run':'')
+  if(result.strides?.some(step=>step>1))$('finding').append(el('p','hint','Compared every '+result.strides[0]+' and '+result.strides[1]+' keyframes. Short changes may be missed.'))
   $('pair').hidden=$('pathLabel').hidden=!result.path.length
   $('anchors').replaceChildren()
   if(!result.path.length)return
@@ -677,7 +679,13 @@ $('align').onclick=async()=>{
   $('path').oninput=()=>sync(Number($('path').value))
   const idx=witness?result.path.findIndex(p=>p.a===witness.a&&p.b===witness.b):0
   sync(idx)
-  if(witness)$('anchors').append(button('First supported change',()=>sync(idx)))
+  if(witness){
+    for(const [key,label] of [['shared','Shared point'],['first','First supported change'],['through','Confirmed through']]){
+      const at=result.divergence[key]
+      const index=result.path.findIndex(p=>p.a===at.a&&p.b===at.b)
+      $('anchors').append(button(label,()=>sync(index)))
+    }
+  }
 }
 function liveMode(active) {
   $('live-config').hidden=active

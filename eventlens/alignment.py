@@ -53,25 +53,42 @@ def align(a, b, threshold=0.19, support=3):
         return {"a": a[i].start, "b": b[j].start, "distance": round(d, 5)}
 
     witness = None
-    seen = 0
+    # Warping may pair one frame with several slower frames. Count distinct
+    # source times on *each* side for both agreement and disagreement.
+    shared = None
+    prefix_a, prefix_b = set(), set()
     run = []
+    change_a, change_b = set(), set()
     for pt in trace:
+        ta, tb = a[pt[0]].start, b[pt[1]].start
         if pt[2] <= threshold * 0.6:
-            seen += 1
-            run = []
-        elif pt[2] >= threshold and seen >= support:
+            prefix_a.add(ta)
+            prefix_b.add(tb)
+            if min(len(prefix_a), len(prefix_b)) >= support:
+                shared = cite(pt)
+        else:
+            prefix_a.clear()
+            prefix_b.clear()
+        if pt[2] >= threshold and shared is not None:
             run.append(pt)
-            if len({p[0] for p in run}) >= support and len({p[1] for p in run}) >= support:
-                witness = dict(first=cite(run[0]), through=cite(run[-1]), support=len(run))
+            change_a.add(ta)
+            change_b.add(tb)
+            confirmations = min(len(change_a), len(change_b))
+            if confirmations >= support:
+                witness = dict(
+                    shared=shared, first=cite(run[0]), through=cite(run[-1]), support=confirmations
+                )
                 break
         else:
             run = []
+            change_a.clear()
+            change_b.clear()
     reason = (
         "Sustained visual change after aligned evidence"
         if witness
         else (
             "No shared prefix established"
-            if seen < support
+            if shared is None
             else "No sustained visual difference at this resolution"
         )
     )
