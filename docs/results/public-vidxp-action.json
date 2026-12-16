@@ -1,0 +1,413 @@
+{
+  "versions": {
+    "transformers": "5.24.1",
+    "vidxp": "0.4.0",
+    "tokenizers": "0.23.3",
+    "imageio-ffmpeg": "0.8.2",
+    "pillow": "12.3.0",
+    "torch": "2.15.0+cpu",
+    "opencv-python-headless": "5.1.0.95",
+    "chromadb": "1.5.9",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0"
+  },
+  "system": "action",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "setup_s": 16.239125,
+  "indexes": [
+    {
+      "file": "video.mp4",
+      "seconds": 242.023526,
+      "duration_ms": 150020,
+      "audio": true,
+      "details": {
+        "videoprism_clips": 19
+      }
+    },
+    {
+      "file": "david-trim.mp4",
+      "seconds": 45.816105,
+      "duration_ms": 18840,
+      "audio": false,
+      "details": {
+        "videoprism_clips": 3
+      }
+    },
+    {
+      "file": "dudek.webm",
+      "seconds": 82.490965,
+      "duration_ms": 45800,
+      "audio": false,
+      "details": {
+        "videoprism_clips": 6
+      }
+    },
+    {
+      "file": "faceocc2.webm",
+      "seconds": 70.402322,
+      "duration_ms": 32480,
+      "audio": false,
+      "details": {
+        "videoprism_clips": 5
+      }
+    }
+  ],
+  "resources": {
+    "peak_process_rss": 3457921024,
+    "sampled_tree_rss": 3457921024,
+    "elapsed_s": 457.9546
+  },
+  "summary": [
+    {
+      "method": "vidxp_action",
+      "task": "description",
+      "metrics": {
+        "groups": 1,
+        "gold": 1,
+        "reported": 5,
+        "tp": 1,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.2,
+        "recall": 1.0,
+        "matched_iou": 0.500437,
+        "iou_per_reference": 0.500437,
+        "mean_best_iou_at_1": 0.500437,
+        "supported_fraction": null
+      }
+    },
+    {
+      "method": "vidxp_action",
+      "task": "motion",
+      "metrics": {
+        "groups": 6,
+        "gold": 25,
+        "reported": 24,
+        "tp": 0,
+        "fp": 24,
+        "fn": 25,
+        "precision": 0.0,
+        "recall": 0.0,
+        "matched_iou": null,
+        "iou_per_reference": 0.0,
+        "mean_best_iou_at_1": 0.103907,
+        "supported_fraction": null
+      }
+    }
+  ],
+  "cases": [
+    {
+      "diagnostic": null,
+      "name": "qv",
+      "method": "vidxp_action",
+      "task": "description",
+      "predictions": [
+        [
+          112012,
+          120019
+        ],
+        [
+          120020,
+          128027
+        ],
+        [
+          144011,
+          150000
+        ],
+        [
+          136003,
+          144010
+        ],
+        [
+          128028,
+          136002
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 0.101073,
+      "first_frame_s": 0.122956,
+      "truth": [
+        [
+          106000,
+          122000
+        ]
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "david-right",
+      "method": "vidxp_action",
+      "task": "motion",
+      "predictions": [
+        [
+          0,
+          8020
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          8000,
+          16020
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 0.104493,
+      "first_frame_s": 0.120821,
+      "truth": [
+        [
+          1000,
+          2000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "david-left",
+      "method": "vidxp_action",
+      "task": "motion",
+      "predictions": [
+        [
+          0,
+          8020
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          8000,
+          16020
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 0.098822,
+      "first_frame_s": 0.115749,
+      "truth": [
+        [
+          0,
+          1000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "dudek-right",
+      "method": "vidxp_action",
+      "task": "motion",
+      "predictions": [
+        [
+          32000,
+          40020
+        ],
+        [
+          24000,
+          32020
+        ],
+        [
+          40000,
+          45000
+        ],
+        [
+          16000,
+          24020
+        ],
+        [
+          0,
+          8020
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 0.10851,
+      "first_frame_s": 0.143178,
+      "truth": [
+        [
+          4000,
+          7000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          28000,
+          31000
+        ],
+        [
+          35000,
+          36000
+        ],
+        [
+          37000,
+          38000
+        ]
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "dudek-left",
+      "method": "vidxp_action",
+      "task": "motion",
+      "predictions": [
+        [
+          32000,
+          40020
+        ],
+        [
+          40000,
+          45000
+        ],
+        [
+          24000,
+          32020
+        ],
+        [
+          16000,
+          24020
+        ],
+        [
+          0,
+          8020
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 0.105721,
+      "first_frame_s": 0.140954,
+      "truth": [
+        [
+          8000,
+          9000
+        ],
+        [
+          10000,
+          13000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          33000,
+          35000
+        ],
+        [
+          36000,
+          37000
+        ],
+        [
+          38000,
+          39000
+        ],
+        [
+          42000,
+          44000
+        ]
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "faceocc2-right",
+      "method": "vidxp_action",
+      "task": "motion",
+      "predictions": [
+        [
+          24000,
+          32000
+        ],
+        [
+          8000,
+          16020
+        ],
+        [
+          16000,
+          24020
+        ],
+        [
+          0,
+          8020
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 0.110566,
+      "first_frame_s": 0.151593,
+      "truth": [
+        [
+          2000,
+          3000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          21000,
+          23000
+        ]
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "faceocc2-left",
+      "method": "vidxp_action",
+      "task": "motion",
+      "predictions": [
+        [
+          24000,
+          32000
+        ],
+        [
+          8000,
+          16020
+        ],
+        [
+          16000,
+          24020
+        ],
+        [
+          0,
+          8020
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 0.09887,
+      "first_frame_s": 0.141812,
+      "truth": [
+        [
+          12000,
+          13000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ]
+    }
+  ],
+  "job_id": 153380653023
+}

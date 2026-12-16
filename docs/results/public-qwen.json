@@ -1,0 +1,360 @@
+{
+  "versions": {
+    "pillow": "13.0.0",
+    "av": "16.1.0",
+    "imageio-ffmpeg": "0.8.2",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.5.5",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2"
+  },
+  "system": "qwen",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "setup_s": 26.716956,
+  "indexes": [
+    {
+      "file": "video.mp4",
+      "seconds": null,
+      "duration_ms": 150020,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "david-trim.mp4",
+      "seconds": null,
+      "duration_ms": 18840,
+      "audio": false,
+      "details": null
+    },
+    {
+      "file": "dudek.webm",
+      "seconds": null,
+      "duration_ms": 45800,
+      "audio": false,
+      "details": null
+    },
+    {
+      "file": "faceocc2.webm",
+      "seconds": null,
+      "duration_ms": 32480,
+      "audio": false,
+      "details": null
+    }
+  ],
+  "resources": {
+    "peak_process_rss": 8779042816,
+    "sampled_tree_rss": 8832073728,
+    "elapsed_s": 257.4707
+  },
+  "summary": [
+    {
+      "method": "qwen3_vl_neutral",
+      "task": "description",
+      "metrics": {
+        "groups": 1,
+        "gold": 1,
+        "reported": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "matched_iou": 0.653153,
+        "iou_per_reference": 0.653153,
+        "mean_best_iou_at_1": 0.653153,
+        "supported_fraction": null
+      }
+    },
+    {
+      "method": "qwen3_vl_neutral",
+      "task": "motion",
+      "metrics": {
+        "groups": 6,
+        "gold": 25,
+        "reported": 4,
+        "tp": 1,
+        "fp": 3,
+        "fn": 24,
+        "precision": 0.25,
+        "recall": 0.04,
+        "matched_iou": 1.0,
+        "iou_per_reference": 0.04,
+        "mean_best_iou_at_1": 0.244378,
+        "supported_fraction": null
+      }
+    }
+  ],
+  "cases": [
+    {
+      "diagnostic": {
+        "response": "[107.5, 128.2]",
+        "pixels": {
+          "pixel_values_videos": [
+            5824,
+            1536
+          ]
+        }
+      },
+      "name": "qv",
+      "method": "qwen3_vl_neutral",
+      "task": "description",
+      "predictions": [
+        [
+          107500,
+          128200
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 40.007481,
+      "first_frame_s": 40.04051,
+      "truth": [
+        [
+          106000,
+          122000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": "[0.0, 18.0]",
+        "pixels": {
+          "pixel_values_videos": [
+            5120,
+            1536
+          ]
+        }
+      },
+      "name": "david-right",
+      "method": "qwen3_vl_neutral",
+      "task": "motion",
+      "predictions": [
+        [
+          0,
+          18000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 30.02186,
+      "first_frame_s": 30.038544,
+      "truth": [
+        [
+          1000,
+          2000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": "[0.0, 1.0]",
+        "pixels": {
+          "pixel_values_videos": [
+            5120,
+            1536
+          ]
+        }
+      },
+      "name": "david-left",
+      "method": "qwen3_vl_neutral",
+      "task": "motion",
+      "predictions": [
+        [
+          0,
+          1000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 29.836865,
+      "first_frame_s": 29.8538,
+      "truth": [
+        [
+          0,
+          1000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": "[37.0, 45.0]",
+        "pixels": {
+          "pixel_values_videos": [
+            6144,
+            1536
+          ]
+        }
+      },
+      "name": "dudek-right",
+      "method": "qwen3_vl_neutral",
+      "task": "motion",
+      "predictions": [
+        [
+          37000,
+          45000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 38.434842,
+      "first_frame_s": 38.468293,
+      "truth": [
+        [
+          4000,
+          7000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          28000,
+          31000
+        ],
+        [
+          35000,
+          36000
+        ],
+        [
+          37000,
+          38000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": "[30.0, 37.0]",
+        "pixels": {
+          "pixel_values_videos": [
+            6144,
+            1536
+          ]
+        }
+      },
+      "name": "dudek-left",
+      "method": "qwen3_vl_neutral",
+      "task": "motion",
+      "predictions": [
+        [
+          30000,
+          37000
+        ]
+      ],
+      "citation_ms": null,
+      "query_s": 38.599404,
+      "first_frame_s": 38.67262,
+      "truth": [
+        [
+          8000,
+          9000
+        ],
+        [
+          10000,
+          13000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          33000,
+          35000
+        ],
+        [
+          36000,
+          37000
+        ],
+        [
+          38000,
+          39000
+        ],
+        [
+          42000,
+          44000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": "[]",
+        "pixels": {
+          "pixel_values_videos": [
+            5120,
+            1536
+          ]
+        }
+      },
+      "name": "faceocc2-right",
+      "method": "qwen3_vl_neutral",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 26.855471,
+      "first_frame_s": null,
+      "truth": [
+        [
+          2000,
+          3000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          21000,
+          23000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": "[]",
+        "pixels": {
+          "pixel_values_videos": [
+            5120,
+            1536
+          ]
+        }
+      },
+      "name": "faceocc2-left",
+      "method": "qwen3_vl_neutral",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 26.776852,
+      "first_frame_s": null,
+      "truth": [
+        [
+          12000,
+          13000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ]
+    }
+  ],
+  "job_id": 153386935973
+}

@@ -1,0 +1,356 @@
+{
+  "versions": {
+    "pillow": "13.0.0",
+    "av": "16.1.0",
+    "imageio-ffmpeg": "0.8.2",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.5.5",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2"
+  },
+  "system": "native",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "setup_s": 15.23522,
+  "indexes": [
+    {
+      "file": "video.mp4",
+      "seconds": null,
+      "duration_ms": 150020,
+      "audio": true,
+      "details": null
+    },
+    {
+      "file": "david-trim.mp4",
+      "seconds": null,
+      "duration_ms": 18840,
+      "audio": false,
+      "details": null
+    },
+    {
+      "file": "dudek.webm",
+      "seconds": null,
+      "duration_ms": 45800,
+      "audio": false,
+      "details": null
+    },
+    {
+      "file": "faceocc2.webm",
+      "seconds": null,
+      "duration_ms": 32480,
+      "audio": false,
+      "details": null
+    }
+  ],
+  "resources": {
+    "peak_process_rss": 7176224768,
+    "sampled_tree_rss": 7176224768,
+    "elapsed_s": 430.4678
+  },
+  "summary": [
+    {
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "metrics": {
+        "groups": 1,
+        "gold": 1,
+        "reported": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "matched_iou": null,
+        "iou_per_reference": 0.0,
+        "mean_best_iou_at_1": 0.0,
+        "supported_fraction": null
+      }
+    },
+    {
+      "method": "smolvlm2_neutral",
+      "task": "motion",
+      "metrics": {
+        "groups": 6,
+        "gold": 25,
+        "reported": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "precision": null,
+        "recall": 0.0,
+        "matched_iou": null,
+        "iou_per_reference": 0.0,
+        "mean_best_iou_at_1": 0.0,
+        "supported_fraction": null
+      }
+    }
+  ],
+  "cases": [
+    {
+      "diagnostic": {
+        "response": " [1, 2, 3, 4, 5]\n\nThe JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "qv",
+      "method": "smolvlm2_neutral",
+      "task": "description",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 65.650983,
+      "first_frame_s": null,
+      "truth": [
+        [
+          106000,
+          122000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            19,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "david-right",
+      "method": "smolvlm2_neutral",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 39.605946,
+      "first_frame_s": null,
+      "truth": [
+        [
+          1000,
+          2000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+        "pixels": {
+          "pixel_values": [
+            1,
+            19,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "david-left",
+      "method": "smolvlm2_neutral",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 40.548615,
+      "first_frame_s": null,
+      "truth": [
+        [
+          0,
+          1000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "dudek-right",
+      "method": "smolvlm2_neutral",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 69.747079,
+      "first_frame_s": null,
+      "truth": [
+        [
+          4000,
+          7000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          28000,
+          31000
+        ],
+        [
+          35000,
+          36000
+        ],
+        [
+          37000,
+          38000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "dudek-left",
+      "method": "smolvlm2_neutral",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.868287,
+      "first_frame_s": null,
+      "truth": [
+        [
+          8000,
+          9000
+        ],
+        [
+          10000,
+          13000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          33000,
+          35000
+        ],
+        [
+          36000,
+          37000
+        ],
+        [
+          38000,
+          39000
+        ],
+        [
+          42000,
+          44000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " The person is moving to the right. Return only a JSON list of up to five [start, end] pairs in seconds, most relevant first. If absent return [].",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "faceocc2-right",
+      "method": "smolvlm2_neutral",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 62.336696,
+      "first_frame_s": null,
+      "truth": [
+        [
+          2000,
+          3000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          21000,
+          23000
+        ]
+      ]
+    },
+    {
+      "diagnostic": {
+        "response": " [00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00:00, 00:00",
+        "pixels": {
+          "pixel_values": [
+            1,
+            32,
+            3,
+            512,
+            512
+          ]
+        }
+      },
+      "name": "faceocc2-left",
+      "method": "smolvlm2_neutral",
+      "task": "motion",
+      "predictions": [],
+      "citation_ms": null,
+      "query_s": 68.420651,
+      "first_frame_s": null,
+      "truth": [
+        [
+          12000,
+          13000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ]
+    }
+  ],
+  "job_id": 153380653590
+}
