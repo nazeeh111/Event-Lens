@@ -1,0 +1,58 @@
+name: Install and verify CPU models
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    timeout-minutes: 45
+    env:
+      EVENT_LENS_HOME: ${{ github.workspace }}/.work/models-test
+      UV_NO_PROGRESS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Unix source installer
+        if: runner.os != 'Windows'
+        run: sh install.sh
+      - name: Windows source installer
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: call Install.cmd
+      - name: Public validation photograph
+        shell: bash
+        run: curl -fsSL --retry 3 https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg -o dog.jpg
+      - name: CPU models after setup in an isolated Linux network namespace
+        if: runner.os == 'Linux'
+        run: |
+          sudo unshare --net --setuid="$(id -u)" --setgid="$(id -g)" -- env EVENT_LENS_HOME="$EVENT_LENS_HOME" GITHUB_ACTIONS=true HOME="$HOME" .runtime/app/bin/python scripts/verify_models.py offline --photo dog.jpg
+      - name: Local inference with Python network connections rejected
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            .runtime/app/Scripts/python.exe scripts/verify_models.py offline --photo dog.jpg
+          else
+            .runtime/app/bin/python scripts/verify_models.py offline --photo dog.jpg
+          fi
+      - name: Exercise the desktop on macOS
+        if: always() && runner.os == 'macOS'
+        run: .runtime/app/bin/python scripts/verify_desktop.py
+      - name: Exercise the desktop on Windows
+        if: always() && runner.os == 'Windows'
+        run: .runtime/app/Scripts/python.exe scripts/verify_desktop.py
+      - name: Exercise the desktop on Linux
+        if: always() && runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libxcb-xinerama0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xkb1
+          PYWEBVIEW_GUI=qt xvfb-run -a .runtime/app/bin/python scripts/verify_desktop.py

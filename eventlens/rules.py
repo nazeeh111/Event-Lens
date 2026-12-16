@@ -97,8 +97,18 @@ class Fact:
         if self.vector:
             unpack_vector(self.vector)
 
+    @property
+    def latest_onset(self):
+        # An ASR phrase or audio class is evidence somewhere in a window.
+        # Only a signal detector identifies a specific block onset.
+        if self.lane == "speech" or (self.lane == "sound" and self.text not in ("tone", "clap")):
+            return max(self.start, self.end - 1)
+        return self.start
+
     def public(self):
-        return {k: v for k, v in asdict(self).items() if k != "vector"}
+        return dict(
+            {k: v for k, v in asdict(self).items() if k != "vector"}, latest_onset=self.latest_onset
+        )
 
 
 @dataclass(frozen=True)
@@ -335,9 +345,10 @@ class Matcher:
                 paths = [
                     (fs + (f,), ss + (score,))
                     for fs, ss in self.partial[i - 1]
-                    if fs[-1].start < t
+                    if fs[-1].latest_onset < t
                     and fs[0].start > self.consumed
-                    and (i < len(rule.steps) - 1 or t - fs[0].start >= rule.min_ms)
+                    and f.latest_onset - fs[0].start <= rule.within_ms
+                    and (i < len(rule.steps) - 1 or t - fs[0].latest_onset >= rule.min_ms)
                 ]
             if not paths:
                 continue
@@ -347,6 +358,10 @@ class Matcher:
                 self.partial[i].extend(p for p in paths if p[0][0].start not in existing)
                 continue
             fs, scores = paths[-1]
+            if rule.exclude and f.latest_onset > f.start:
+                # There is no precise final onset at which to certify a
+                # cross-channel negative. Do not assert absence.
+                continue
             if t <= self.consumed:
                 continue
             digest = hashlib.sha256(f"{self.source}/{self.key}/{fs[0].start}/{t}".encode()).hexdigest()[

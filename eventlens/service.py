@@ -297,7 +297,9 @@ class Service:
             inference = relevant(rule, self.models)
             check = preview(rule, inference, audio)
             key = secrets.token_hex(16)
-            check.update(mode=mode, audio=audio, retain=retain, preview=key)
+            check.update(
+                mode=mode, audio=audio, retain=retain, preview=key, source=row["id"] if path else None
+            )
             if check["ready"]:
                 self.previews = {key: (time.monotonic() + 600, rule, inference, check, path)}
             return check
@@ -312,6 +314,9 @@ class Service:
                 self.latest = None
                 options = dict(models=inference, retain=check["retain"], evidence=self.captures)
                 if path:
+                    identity = check["source"]
+                    if path != require_current(db.row(identity)) or media.digest(path) != identity:
+                        raise ValueError("Source changed. Preview the current file again.")
 
                     def play(progress):
                         try:

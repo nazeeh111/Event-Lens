@@ -27,6 +27,10 @@ CREATE TABLE IF NOT EXISTS facts(
 CREATE INDEX IF NOT EXISTS time_idx ON facts(source,start);
 CREATE INDEX IF NOT EXISTS lane_idx ON facts(source,lane,start);
 CREATE TABLE IF NOT EXISTS rules(name TEXT PRIMARY KEY, definition TEXT);
+CREATE TABLE IF NOT EXISTS frontiers(
+    source TEXT PRIMARY KEY REFERENCES sources(id) ON DELETE CASCADE,
+    audio INTEGER,video INTEGER,settled INTEGER
+);
 PRAGMA user_version=1;
 """
 
@@ -36,15 +40,27 @@ def stamp(path):
     return st.st_size, st.st_mtime_ns, st.st_ctime_ns
 
 
+def verified_stamp(path, sid, before):
+    """An extended attribute can change ctime without changing a byte."""
+    after = stamp(path)
+    if before[:2] != after[:2]:
+        raise ValueError("Source changed during verification")
+    if before != after and (media.digest(path) != sid or stamp(path) != after):
+        raise ValueError("Source changed during verification")
+    return after
+
+
 def state(row, deep=False):
     path = row["path"]
     if not path:
         return "unlinked"
     try:
-        if stamp(path) != (row["size"], row["modified"], row["changed"]):
+        observed = stamp(path)
+        if observed[:2] != (row["size"], row["modified"]):
             return "stale"
-        if deep and media.digest(path) != row["id"]:
-            return "stale"
+        if deep or observed[2] != row["changed"]:
+            if media.digest(path) != row["id"] or stamp(path) != observed:
+                return "stale"
     except OSError:
         return "missing"
     return "ready" if row["complete"] else "paused"
@@ -106,7 +122,36 @@ def missing_channels(rule, row):
             and "sound" not in profile
         ):
             missing.add("sound labels")
+        if (
+            step.lane == "action"
+            and step.text.casefold()
+            not in ("motion", "moves left", "moves right", "moves up", "moves down")
+            and ("scene" not in profile or not step.positive)
+        ):
+            missing.add("action description")
+        if step.lane == "scene" and not step.positive:
+            missing.add("description encoder")
+        if step.lane == "any" and step.positive and "scene" not in profile:
+            missing.add("scene")
+        if step.lane == "any" and step in rule.exclude:
+            # An unrestricted exclusion requires every searchable channel.
+            missing.update(set(("object", "scene", "sound", "speech", "text")) - set(profile))
+            if not row["audio"]:
+                missing.add("audio track")
     return sorted(missing)
+
+
+def needs_windows(rule, row):
+    profile = set(row["profile"].split("+"))
+    return bool(
+        row["audio"]
+        and any(
+            t.lane == "speech"
+            or (t.lane == "sound" and t.text.casefold() not in ("tone", "clap"))
+            or (t.lane == "any" and profile.intersection(("speech", "sound")))
+            for t in rule.steps + rule.exclude
+        )
+    )
 
 
 class Project:
@@ -161,8 +206,9 @@ class Project:
         path = Path(replacement).expanduser().resolve(strict=True)
         media.local(path)
         before = stamp(path)
-        if media.digest(path) != sid or stamp(path) != before:
+        if media.digest(path) != sid:
             raise ValueError("Content differs. Reindex this video or select an identical copy.")
+        before = verified_stamp(path, sid, before)
         with self.connect() as db:
             db.execute(
                 "UPDATE sources SET path=?,name=?,size=?,modified=?,changed=? WHERE id=?",
@@ -199,8 +245,9 @@ class Project:
         before = stamp(path)
         sid = media.digest(path)
         info = media.probe(path)
-        if not info["duration"] or stamp(path) != before:
-            raise ValueError("Empty or changing video")
+        if not info["duration"]:
+            raise ValueError("Empty video")
+        before = verified_stamp(path, sid, before)
         with self.connect() as db:
             old = db.execute("SELECT * FROM sources WHERE id=?", (sid,)).fetchone()
             if old and old["profile"] != profile:
@@ -264,6 +311,15 @@ class Project:
                 db.executemany(
                     "INSERT INTO facts VALUES(?,?,?,?,?,?,?,?)",
                     ((sid, f.lane, f.text, f.start, f.end, f.ready, f.score, f.vector) for f in pending),
+                )
+                db.execute(
+                    "INSERT OR REPLACE INTO frontiers VALUES(?,?,?,?)",
+                    (
+                        sid,
+                        end_by_kind.get("audio", 0),
+                        end_by_kind.get("video", -1),
+                        engine.models.watermark() + 1 if engine.models else through,
+                    ),
                 )
             pending.clear()
             last_commit = through
@@ -330,6 +386,21 @@ class Project:
         for row in selected:
             ident = row["id"]
             gaps = [(f.start, f.end) for f in self.facts(ident, ["gap"])]
+            slow = needs_windows(rule, row)
+            if not row["complete"]:
+                # An open recording may have speculative facts ahead of a slow
+                # channel. Expose only the prefix all required channels cover.
+                with self.connect() as db:
+                    frontier = db.execute("SELECT * FROM frontiers WHERE source=?", (ident,)).fetchone()
+                if frontier is None:
+                    row["checkpoint"] = 0
+                else:
+                    stops = [row["checkpoint"], frontier["video"] + 1]
+                    if row["audio"]:
+                        stops.append(frontier["audio"])
+                    if slow:
+                        stops.append(frontier["settled"])
+                    row["checkpoint"] = max(0, min(stops))
             report = coverage(row, gaps)
             report.update(id=ident, name=row["name"], missing=missing_channels(rule, row), matches=0)
             reports.append(report)
@@ -339,11 +410,18 @@ class Project:
             start_count = count
             start_hits = len(matches)
             for t, group in groupby(self.facts(ident, lanes), key=lambda f: f.start):
+                if t >= report["through_ms"]:
+                    break
                 fs = list(group)
                 if any(a <= t < b for a, b in report["gaps"]):
                     matcher.reset()
                     continue
-                for event in matcher.feed(fs, max(matcher.clock, max(f.ready for f in fs))):
+                now = max(matcher.clock, max(f.ready for f in fs))
+                if slow:
+                    now = max(now, min(row["duration"], (t // 4000 + 1) * 4000))
+                if not row["complete"] and now > report["through_ms"]:
+                    break
+                for event in matcher.feed(fs, now):
                     count += 1
                     if len(matches) < limit:
                         hit = event.public()

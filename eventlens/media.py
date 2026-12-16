@@ -306,10 +306,15 @@ def write_wav(path, pcm):
         out.writeframes(pcm)
 
 
-def render_ring(packets, start, stop, destination, fps=10):
+def render_ring(packets, start, stop, destination, fps=10, triggers=()):
     """Render an observed prefix at a bounded frame rate, holding only past images."""
-    if stop <= start:
+    if stop < start:
         raise ValueError("Empty capture")
+    # Preserve a trigger at the right endpoint even with zero post-roll.
+    # Hold its already observed pixels through the next presentation tick.
+    step = 1000 // fps
+    last_trigger = max(triggers, default=start)
+    stop = max(stop, start + ((last_trigger - start + step - 1) // step + 1) * step)
     with tempfile.TemporaryDirectory() as temp:
         snd = bytearray((stop - start) * 32)
         imgs = []
@@ -331,10 +336,13 @@ def render_ring(packets, start, stop, destination, fps=10):
             i = 0
             frame = blank
             for t in range(start, stop, 1000 // fps):
+                trigger = None
                 while i < len(imgs) and imgs[i].start <= t:
                     frame = imgs[i].data
+                    if imgs[i].start in triggers:
+                        trigger = frame
                     i += 1
-                out.write(frame)
+                out.write(trigger or frame)
         return encode(
             [
                 "-framerate",

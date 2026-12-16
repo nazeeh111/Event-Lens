@@ -129,7 +129,8 @@ class Monitor:
         output = self.folder / (item["id"] + ".mp4")
         temp = self.folder / (item["id"] + "-" + secrets.token_hex(6) + ".mp4")
         try:
-            render_ring(prefix, start, end, temp, fps=20)
+            triggers = {f["start"] for f in item["evidence"] if f["lane"] not in ("speech", "sound")}
+            render_ring(prefix, start, end, temp, fps=20, triggers=triggers)
             with self.lock:
                 if item in self.alerts:
                     os.replace(temp, output)
@@ -164,7 +165,7 @@ class Monitor:
             )
             return
         start = item["play_from"]
-        if stop <= start or self.pending_writes >= 6:
+        if stop < start or self.pending_writes >= 6:
             item.update(state="evidence unavailable", error="Empty interval or evidence queue full")
             self._save(item)
             return
@@ -237,7 +238,7 @@ class Monitor:
             if self.folder:
                 if p.kind == "audio":
                     self.ring.append(p)
-                elif p.start - self.last_jpeg >= 50 or any(f.text == "flash" for f in facts):
+                elif p.start - self.last_jpeg >= 50 or facts:
                     self.ring.append(replace(p, data=jpeg(p.data)))
                     self.last_jpeg = p.start
                 earliest = min(
@@ -272,8 +273,21 @@ class Monitor:
         with self.lock:
             if self.done:
                 return self.status()
-            fs = [f for f in self.engine.finish(self.now) if f.start > self.timeline.watermark]
-            self._publish(self.timeline.advance(fs, self.now, self.now), time.monotonic())
+            audio_end = self._last_packet.get("audio", self._coverage_start)
+            video_end = self._last_packet.get("video", self._coverage_start)
+            through = self.now
+            if self.audio_required:
+                through = min(through, audio_end - 1)
+            if self.video_required:
+                through = min(through, video_end)
+            if self.audio and self.now - audio_end > 5:
+                self.gaps.append(dict(start=audio_end, end=self.now, reason="audio missing at stop"))
+            if self.now - video_end > self.engine.limit:
+                self.gaps.append(dict(start=video_end, end=self.now, reason="video missing at stop"))
+            fs = [f for f in self.engine.finish(audio_end) if f.start > self.timeline.watermark]
+            settled = max(self.timeline.watermark, through)
+            self._publish(self.timeline.advance(fs, self.now, settled), time.monotonic())
+            self.timeline.pending.clear()
             self._finish_jobs(self.now, True)
             self.done = True
             self.ring.clear()
