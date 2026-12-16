@@ -460,6 +460,25 @@ class Project:
             ],
         )
 
+    def rank_visual(self, sid, vector, duration=None):
+        """Rank visual candidates separately from thresholded rule occurrences."""
+        from .ranking import clusters
+        from .rules import similarity
+
+        row = self.row(sid)
+        require_current(row)
+        if "scene" not in row["profile"].split("+"):
+            raise ValueError("Index this video with the scene model first")
+        limit = min(row["checkpoint"], duration or row["duration"])
+        samples = [
+            (f.start, similarity(f.vector, vector, "scene"))
+            for f in self.facts(sid, ["scene"])
+            if f.start < limit
+        ]
+        spans = clusters(samples, limit)
+        tags = [max((p for p in samples if a <= p[0] < b), key=lambda p: p[1])[0] for a, b in spans]
+        return spans, tags
+
     def chapters(self, sid, minimum=3000):
         row = self.row(sid)
         require_current(row)

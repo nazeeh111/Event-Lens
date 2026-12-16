@@ -1,0 +1,34 @@
+# Evaluation plan
+
+The acceptance fixture and the real public videos answer different questions. Source code and resource identifiers pin the choices below. Human labels are never supplied to any model. These are engineering pilots, with no claim that the models never encountered the public media during pretraining.
+
+## Public media
+
+Use the video file distributed in the [official Moment-DETR example](https://github.com/jayleicn/moment_detr/tree/b7e553ac3b0c898ee6b85e03ee507c064eab89ca/run_on_video/example) and its one [QVHighlights validation annotation](https://github.com/jayleicn/moment_detr/blob/b7e553ac3b0c898ee6b85e03ee507c064eab89ca/data/highlight_val_release.jsonl). No training, tuning, hidden selection by score or sample-size inference. Report this as a single query. A public example may be easier than a random validation video.
+
+A separate diagnostic uses the three [OpenCV tracking sequences with external boxes](https://github.com/opencv/opencv_extra/tree/8044e5099303044e14312b13557c0da98a379bee/testdata/cv/tracking). Each has two queries, one per horizontal direction. Use the annotated span only. In each complete one-second cell, count net movement of the tracked center by at least 5% of frame width. Merge adjacent positive cells. This is a derived label for image-plane motion. A camera pan can qualify. Do not call the derived intervals human judgments of action. The original boxes are independent of the predictions. One query group may have no positives.
+
+Select footage by public availability of both media and annotations. Never put the source media or model files in version control. Only content hashes, numeric results, small observations and procedures are published.
+
+## Methods
+
+- Event Lens uses its persisted visual embeddings and the actual motion rules. For the single description, rank clusters of one-second cells. For motion, union the one-second cells containing matched directional onsets. Keep up to five intervals.
+- Frame retrieval uses the first sampled CLIP image in each second. Compare transcript-only and late fusion on the video with sound. The lexical component uses normalized word overlap of each recognized window with the query. Fusion gives standardized image scores and standardized speech scores equal weight. These diagnostic baselines share the Event Lens index. Their query latency excludes index construction.
+- VidXP uses its pinned scene indexing and search API on CPU at one frame per second. No other VidXP capabilities are implied. The same clustering function converts its ranked frame scores to up to five intervals. This compares retrieval systems, not a controlled same-model ablation.
+- Direct native video uses a separate SmolVLM2 video processor and model with a single video and text prompt per query. No transcript, stored index, tool calls or Event Lens rule is supplied. Request up to five intervals in seconds. Malformed or empty output counts as an abstention. There is no acoustic input to this vision-language baseline. It is not a measure of all native models.
+
+Use the strongest score per one-second cell for clustering. The cutoff is the recording mean plus half a population standard deviation. Merge adjacent cells and rank by peak. Flat scores abstain. Do not give a system the number of reference spans. Measurements of index time, query execution, first decoded frame after search, summed process RSS and coverage are independent of interval quality. Report system, sample count and any failure. Model fetching is setup, timed separately when applicable.
+
+## Controlled temporal tests
+
+Generate new combinations of speed, frame rate, shift and transaction boundary from the fixed list in temporal.py. Each file includes a positive, a reversed event, speech alone, and a long delay. Scale ground-truth onsets with speed. Count both widths independently within each file. This experiment uses generated labels. The speed variations of a single composition are correlated.
+
+Apply the ordered rule to a persistent index, a new uncached decode per query and a simulated stream. The first two share detectors and logic. Their localization should agree. Measure a change in cost separately from a change in accuracy. An order-free comparator uses the nearest flash to each tone, in either direction, with exactly the same sensory detections.
+
+## Scoring
+
+Score each source-query group independently. A match needs temporal intersection over union of at least 0.5. Hungarian assignment first maximizes the number of one-to-one pairs, then total overlap. Duplicate predictions are false positives. Report precision, recall, mean overlap of matching pairs and total matched overlap divided by all references, counting misses as zero. A zero denominator is undefined. Report first-ranked best IoU with a missing first result counted as zero.
+
+For generated trials, supporting evidence requires both modalities, the correct labels, timestamps within 100 ms of the generated onsets, and no evidence delivered after the decision. For public retrieval, temporal support is weaker. It requires an actual returned citation frame lying inside the matching reference. A time citation is not a human quality rating. Native outputs without an independently supplied citation do not get an invented citation. The first playable measurement ends after decoding the first referenced frame, not a GUI paint.
+
+One-hour capture uses a wall-clock, in-process JSON transport of JPEG frames and PCM from a decoded fixture, with queue overflow counted, and measures delay from the first frame that makes the positive rule decidable. CPU execution is forced by the signal profile. This does not exercise device drivers. Interpreting a run with zero false alarms requires its duration, dropped coverage and recall.

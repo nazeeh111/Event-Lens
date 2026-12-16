@@ -1,8 +1,8 @@
 """Operate the actual desktop webview against generated local media only."""
 
 import json
-import tempfile
 import sys
+import tempfile
 import time
 import traceback
 from pathlib import Path
@@ -59,7 +59,7 @@ def run():
                 press("demo")
                 wait_for("document.querySelectorAll('#results .hit').length===1")
                 assert read("document.getElementById('answer').textContent.includes('1 observed match')")
-                assert read("document.querySelectorAll('#citations button').length") == 2
+                wait_for("document.querySelectorAll('#citations button').length===2")
                 read(
                     "document.getElementById('max').value=5; document.getElementById('max').dispatchEvent(new Event('input'))"
                 )
@@ -96,7 +96,12 @@ def run():
                 ok.append(True)
             except Exception as e:
                 traceback.print_exc()
-                notice("UI check failed at " + str(e))
+                notice(
+                    "UI check failed at "
+                    + str(e)
+                    + " line "
+                    + str(traceback.extract_tb(e.__traceback__)[-1].lineno)
+                )
                 try:
                     notice(
                         read(
