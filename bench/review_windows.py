@@ -34,7 +34,7 @@ def previous():
     return used
 
 
-def prepare(root):
+def prepare(root, confirm=False):
     root.mkdir(parents=True, exist_ok=False)
     labels = fetch(root, "charades_sta_test.txt", 500000, LABELS)
     choices = {}
@@ -46,7 +46,7 @@ def prepare(root):
             choices.setdefault(name, (i, a, b, text.strip()))
     files = sorted(
         choices, key=lambda k: hashlib.sha256(("Event Lens review v1 " + k).encode()).digest()
-    )[:SIZE]
+    )[SIZE if confirm else 0 : 2 * SIZE if confirm else SIZE]
     assert len(files) == SIZE
     table = root / "labels.csv"
     with table.open("w", newline="", encoding="utf8") as fp:
@@ -60,6 +60,7 @@ def prepare(root):
         row["path"] = row["path"].name
         row["annotation_row"] = choices[source][0]
     (root / "query.json").write_text(json.dumps(items))
+    (root / "offset").write_text(str(SIZE if confirm else 0))
     (root / "reference.json").write_text(json.dumps(truth))
     if errors := models.install(["scene"]):
         raise ValueError(str(errors))
@@ -108,6 +109,11 @@ def verify(data):
     assert all(
         0 <= t < r["duration_ms"] and -1.001 <= sim <= 1.001 for r in rows for t, sim in r["samples"]
     )
+    if data.get("offset", 0):
+        assert data["offset"] == SIZE
+        first = json.loads((PRIOR / "review.json").read_text(encoding="utf8"))
+        for prop in ("source", "file", "annotation_row"):
+            assert {r[prop] for r in rows}.isdisjoint(r[prop] for r in first["cases"])
     assert data["results"] == evaluate(rows)
 
 
@@ -161,6 +167,7 @@ def run(root):
     for row, item in zip(cases, items, strict=True):
         row["truth"] = reference[item["name"]]
     data = dict(
+        offset=int((root / "offset").read_text()),
         cases=cases,
         results=evaluate(cases),
         setup_s=round(setup, 6),
@@ -180,5 +187,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("stage", choices=["prepare", "run"])
     p.add_argument("folder", type=Path)
+    p.add_argument("--confirm", action="store_true")
     args = p.parse_args()
-    (prepare if args.stage == "prepare" else run)(args.folder)
+    if args.stage == "prepare":
+        prepare(args.folder, args.confirm)
+    else:
+        run(args.folder)

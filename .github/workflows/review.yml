@@ -1,6 +1,11 @@
 name: Review intervals from one frozen index
 on:
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: Use the next 192 videos to check the selected method
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -22,7 +27,7 @@ jobs:
         run: |
           python -m pip install uv
           uv pip install --system . psutil onnxruntime "tokenizers<1"
-          python -m bench.review_windows prepare .work/eval
+          python -m bench.review_windows prepare .work/eval ${{ inputs.confirm && '--confirm' || '' }}
       - name: Compare single review intervals without network access
         run: sudo unshare --net --setuid="$(id -u)" --setgid="$(id -g)" -- env EVENT_LENS_HOME="$EVENT_LENS_HOME" HOME="$HOME" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "$(command -v python)" -m bench.review_windows run .work/eval
       - uses: actions/upload-artifact@v6
