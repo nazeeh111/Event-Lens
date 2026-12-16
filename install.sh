@@ -7,7 +7,7 @@ install="$PWD/.runtime"
 mkdir -p "$install"
 export UV_CACHE_DIR="$install/cache" UV_PYTHON_INSTALL_DIR="$install/python"
 uv="$install/uv"
-if command -v uv >/dev/null 2>&1; then
+if [ "${EVENT_LENS_MANAGED:-0}" != 1 ] && command -v uv >/dev/null 2>&1; then
   uv="$(command -v uv)"
 elif [ ! -x "$uv" ]; then
   case "$(uname -s)-$(uname -m)" in
@@ -28,6 +28,7 @@ elif [ ! -x "$uv" ]; then
   tar -xzf "$install/uv.tar.gz" -C "$install" --strip-components=1 "uv-$arch/uv"
 fi
 venv="$install/app"
+if [ "${EVENT_LENS_MANAGED:-0}" = 1 ]; then export UV_MANAGED_PYTHON=1; fi
 if [ ! -x "$venv/bin/python" ]; then "$uv" venv --python 3.12 "$venv"; fi
 py="$venv/bin/python"
 "$uv" pip install --python "$py" .

@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 45
     env:
       EVENT_LENS_HOME: ${{ github.workspace }}/.work/models-test
+      EVENT_LENS_MANAGED: '1'
       UV_NO_PROGRESS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
       HF_HUB_DISABLE_TELEMETRY: '1'
@@ -31,6 +32,18 @@ jobs:
       - name: Public validation photograph
         shell: bash
         run: curl -fsSL --retry 3 https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg -o dog.jpg
+      - name: Confirm the pinned installer and private Python are present
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            test -f .runtime/uv.exe
+            exe=.runtime/app/Scripts/python.exe
+          else
+            test -x .runtime/uv
+            exe=.runtime/app/bin/python
+          fi
+          "$exe" -c 'from pathlib import Path; import sys; assert Path(sys.base_prefix).resolve().is_relative_to(Path(".runtime/python").resolve()), sys.base_prefix'
+          echo "::notice title=Bootstrap::Used private Python and the verified installer"
       - name: CPU models after setup in an isolated Linux network namespace
         if: runner.os == 'Linux'
         run: |

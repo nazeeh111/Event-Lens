@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 
@@ -17,7 +18,17 @@ def seal(dest):
         subprocess.run(["codesign", "--force", "--sign", "-", str(stage)], check=True)
         subprocess.run(["codesign", "--verify", "--strict", str(stage)], check=True)
         package = Path(scratch) / "Event-Lens-macOS.zip"
-        subprocess.run(["ditto", "-c", "-k", "--keepParent", str(stage), str(package)], check=True)
+        # Preserve the launcher's executable bit without copying Finder metadata,
+        # resource forks or AppleDouble sidecars into the public archive.
+        with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+            for file in sorted(stage.rglob("*")):
+                if file.is_symlink() or file.name.startswith("."):
+                    raise ValueError("Unexpected hidden file or link in the macOS package")
+                if file.is_file():
+                    archive.write(file, file.relative_to(stage.parent))
+        check = Path(scratch) / "expanded"
+        subprocess.run(["ditto", "-x", "-k", str(package), str(check)], check=True)
+        subprocess.run(["codesign", "--verify", "--strict", str(check / dest.name)], check=True)
         shutil.copytree(stage, dest, dirs_exist_ok=True, copy_function=shutil.copy)
         if dest.parent.name == "macOS":
             shutil.copyfile(package, dest.parent / package.name)
