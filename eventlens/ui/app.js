@@ -169,9 +169,29 @@ function edit(part,group,idx) {
     input.maxLength=500
     input.placeholder={any:'A person enters the room',visual:'flash, cut, red…',sound:'tone, clap, dog…',speech:'Exact words',action:'moves right, running…',scene:'A yellow car'}[part.lane]||'What to find'
     input.setAttribute('aria-label','Cue '+number)
-    input.oninput=()=>{part.text=input.value;invalidate()}
+    input.oninput=()=>{
+      part.text=input.value
+      // A vector saved with a previous phrase must not survive a text edit.
+      delete part.positive;delete part.negative
+      invalidate()
+    }
     input.onkeydown=e=>{if(e.key==='Enter')search()}
     root.append(input)
+    if(['any','scene'].includes(part.lane)){
+      const controls=el('details','score')
+      const value=el('input')
+      Object.assign(value,{type:'number',min:'0',max:'1',step:'.01',placeholder:'0.24',value:part.threshold??''})
+      value.oninput=()=>{
+        if(value.value==='')delete part.threshold
+        else part.threshold=Number(value.value)
+        invalidate()
+      }
+      const label=el('label','','Minimum score')
+      label.append(value)
+      controls.append(el('summary','','Match threshold'),label,el('p','hint',
+        'Higher values accept fewer matches. Visual similarity defaults to 0.24. Check results before going live.'))
+      root.append(controls)
+    }
   }
   return root
 }
@@ -209,13 +229,13 @@ $('save').onclick=async()=>{
   await refresh()
   toast('Rule saved')
 }
-function tab(name) {
+function tab(name,load=true) {
   for(const b of document.querySelectorAll('[data-tab]')){
     b.classList.toggle('chosen',b.dataset.tab===name)
     $(b.dataset.tab).hidden=b.dataset.tab!==name
   }
   if(name==='chapters')showChapters()
-  if(name==='ranked')similar()
+  if(name==='ranked'&&load)similar()
 }
 for(const b of document.querySelectorAll('[data-tab]')) b.onclick=()=>tab(b.dataset.tab)
 function navigate(next) {
@@ -324,7 +344,9 @@ async function search(){
       const image=el('img')
       image.alt=''
       image.loading='lazy'
-      b.append(image,row(m.name,m.evidence.map(e=>e.text).join(' → ')),el('span','time',clock(m.start)+' – '+clock(m.end)))
+      const interval=m.start===m.end?clock(m.start):clock(m.start)+' – '+clock(m.end)
+      b.append(image,row(m.name,m.evidence.map(e=>e.text).join(' → ')),el('span','time',interval))
+      b.title='Playback from '+clock(m.play_from)+' to '+clock(m.play_to)
       results.append(b)
       observeImage(image,m.source,m.evidence[0].start)
     }
@@ -332,7 +354,13 @@ async function search(){
     if(!result.count){
       results.append(el('p','',result.complete?'No matching evidence. Try changing the timing or adding an example.':'Check Coverage for missing channels or unlinked videos.'))
       const s=result.sources.find(s=>s.through_ms>0)
-      if(s) await select({source:s.id,name:s.name,start:0,end:s.through_ms,play_from:0,play_to:s.through_ms,evidence:[]})
+      const suggestions=$('rankTab').hidden?[]:await similar()
+      if(version!==searchVersion)return
+      if(suggestions.length){
+        tab('ranked',false)
+        $('answer').append(document.createTextNode(' Showing uncounted visual suggestions.'))
+        await select(suggestions[0])
+      }else if(s) await select({source:s.id,name:s.name,start:0,end:s.through_ms,play_from:0,play_to:s.through_ms,evidence:[]})
       else {$('review').hidden=true;$player.pause();current=null}
     }else await select(result.matches[0])
     $('ruleHint').textContent=result.count+' matches · '+(filter?'selected video':'all videos')
@@ -473,7 +501,7 @@ async function select(hit,play=false) {
   const revision=++position
   current=hit
   $('review').hidden=false
-  $('playerName').textContent=hit.name
+  $('playerName').textContent=(hit.rank?'Suggestion · ':'')+hit.name
   $player.pause()
   await jump(hit.play_from,play)
   if(revision!==position)return
@@ -505,7 +533,7 @@ async function select(hit,play=false) {
   $('citations').replaceChildren()
   for(const e of hit.evidence||[]){
     mark(e.start,e.lane)
-    const cite=button(e.text+' · '+clock(e.start),()=>jump(e.start,true))
+    const cite=button((hit.rank?'Closest frame':e.text)+' · '+clock(e.start),()=>jump(e.start,true))
     cite.title=(lanes[e.lane]||e.lane)+' · observed through '+clock(e.ready)
     $('citations').append(cite)
   }
@@ -540,14 +568,19 @@ $('askForm').onsubmit=e=>{e.preventDefault();ask()}
 for(const b of $('prompts').children)b.onclick=()=>{$('question').value=b.textContent;ask()}
 async function similar(){
   const panel=$('ranked')
+  const version=searchVersion
   panel.replaceChildren(el('p','','Ranking nearby visual matches…'))
-  const rows=await api('candidates',{rule,source:filter||null})
+  const rows=await api('candidates',{rule:matched.rule,source:filter||null})
+  if(version!==searchVersion)return []
   panel.replaceChildren(el('p','',rows.length?'Review suggestions ranked within each video. These do not change counts or alerts.':'No ranked scene evidence. Check scene coverage.'))
   for(const item of rows){
     const b=button('',()=>select(item,true),'hit')
-    b.append(el('span','time','#'+item.rank),row(item.name,clock(item.start)+' – '+clock(item.end)))
+    const image=el('img');image.alt='';image.loading='lazy'
+    b.append(image,row(item.name,clock(item.start)+' – '+clock(item.end)),el('span','time','#'+item.rank))
     panel.append(b)
+    observeImage(image,item.source,item.evidence[0].start)
   }
+  return rows
 }
 async function showChapters(){
   $('chapters').replaceChildren()

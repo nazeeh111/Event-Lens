@@ -84,10 +84,10 @@ jobs:
           }
       - name: Exercise the desktop on macOS
         if: always() && runner.os == 'macOS'
-        run: .runtime/app/bin/python scripts/verify_desktop.py
+        run: .runtime/app/bin/python scripts/verify_desktop.py offline/object-text.mp4
       - name: Exercise the desktop on Windows
         if: always() && runner.os == 'Windows'
-        run: .runtime/app/Scripts/python.exe scripts/verify_desktop.py
+        run: .runtime/app/Scripts/python.exe scripts/verify_desktop.py offline/object-text.mp4
       - name: Exercise the desktop on Linux
         if: always() && runner.os == 'Linux'
         run: |
@@ -99,7 +99,7 @@ jobs:
           sudo unshare --net -- bash -ceu '
             ip link set lo up
             test "$(ip -o link show | wc -l)" = 1
-            exec setpriv --reuid "$1" --regid "$2" --clear-groups env HOME="$3" EVENT_LENS_HOME="$4" PYWEBVIEW_GUI=qt QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu xvfb-run -a .runtime/app/bin/python scripts/verify_desktop.py
+            exec setpriv --reuid "$1" --regid "$2" --clear-groups env HOME="$3" EVENT_LENS_HOME="$4" PYWEBVIEW_GUI=qt QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu xvfb-run -a .runtime/app/bin/python scripts/verify_desktop.py offline/object-text.mp4
           ' _ "$(id -u)" "$(id -g)" "$HOME" "$EVENT_LENS_HOME" >check.log 2>&1
           status=$?
           cat check.log

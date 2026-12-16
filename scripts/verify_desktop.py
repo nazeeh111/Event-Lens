@@ -21,7 +21,7 @@ def notice(msg):
     )
 
 
-def run():
+def run(visual=None):
     with tempfile.TemporaryDirectory() as d, Server(Path(d) / "test").launch() as server:
         bridge = Dialogs(server.app)
         win = webview.create_window("Event Lens test", server.url, js_api=bridge, width=1350, height=875)
@@ -167,6 +167,35 @@ def run():
                 notice(
                     "Visible two-window search, citations, coverage, consent preview, paced replay and two clips passed"
                 )
+                if visual is not None:
+                    server.app.control("index", dict(path=str(visual), models=["scene"]))
+                    server.app.thread.join(60)
+                    assert not server.app.job.get("busy") and not server.app.job.get("error")
+                    press("verify")
+                    wait_for("document.querySelectorAll('#sources .item b').length===2")
+                    read(
+                        "Array.from(document.querySelectorAll('#sources .item')).find(b=>b.textContent.includes('object-text.mp4')).click();true"
+                    )
+                    wait_for("document.getElementById('playerName').textContent==='object-text.mp4'")
+                    read(
+                        "document.getElementById('query').value='scene:a dog in the snow';"
+                        "document.getElementById('query').dispatchEvent(new Event('input'));"
+                        "document.getElementById('lookup').requestSubmit();true"
+                    )
+                    wait_for(
+                        "document.querySelector('#steps .score input')!==null && !document.getElementById('lookup').hasAttribute('aria-busy')"
+                    )
+                    read(
+                        "window.cutoff=document.querySelector('#steps .score input');window.cutoff.value=1;window.cutoff.dispatchEvent(new Event('input'));true"
+                    )
+                    press("apply")
+                    wait_for(
+                        "document.querySelector('#ranked .hit')!==null && document.getElementById('playerName').textContent.startsWith('Suggestion')"
+                    )
+                    assert read(
+                        "document.getElementById('answer').textContent.includes('0 observed matches') && document.querySelectorAll('#results .hit').length===0"
+                    )
+                    notice("A below-threshold candidate opens for review without incrementing counts")
                 ok.append(True)
             except Exception as e:
                 traceback.print_exc()
@@ -198,7 +227,7 @@ def run():
                 notice("The native desktop test timed out")
                 win.destroy()
 
-        timer = Timer(200, expire)
+        timer = Timer(300, expire)
         timer.daemon = True
         timer.start()
         try:
@@ -210,4 +239,4 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    run(Path(sys.argv[1]) if len(sys.argv) > 1 else None)

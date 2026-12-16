@@ -86,6 +86,7 @@ header{min-height:84px;padding:20px 32px;border-bottom:1px solid var(--edge)}
 .step-title .badge{background:var(--chosen);border-radius:6px;min-width:24px;text-align:center;line-height:24px;color:var(--key)}
 .step select,.step input{margin-top:8px}
 .step .hint{font-size:12px}
+.step .score{margin-top:6px;padding:4px 0;border:0;font-size:13px}
 .timing{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .timing label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}
 .timing input{grid-column:1;display:block;padding:6px 8px;margin:0}
