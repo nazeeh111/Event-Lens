@@ -1,0 +1,95 @@
+[
+  {
+    "os": "Darwin",
+    "revision": "c40a8e134f64e00f51ca10d3870083d25aa35ff5",
+    "run": 49805149784,
+    "job": 153447208259,
+    "sample_to_canplay_ms": 2418,
+    "second_to_seeked_ms": 149,
+    "webm": false,
+    "models": [
+      "speech",
+      "sound",
+      "object",
+      "scene",
+      "text"
+    ],
+    "versions": {
+      "sherpa-onnx": "1.13.8",
+      "rapidocr-onnxruntime": "1.4.4",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.5",
+      "imageio-ffmpeg": "0.8.2"
+    },
+    "ms": 24050,
+    "matches": 1,
+    "alerts": 1,
+    "probes": [
+      "Run CPU inference without outbound network access on macOS",
+      "Exercise the desktop on macOS"
+    ]
+  },
+  {
+    "os": "Linux",
+    "revision": "c40a8e134f64e00f51ca10d3870083d25aa35ff5",
+    "run": 49805149784,
+    "job": 153447209243,
+    "sample_to_canplay_ms": 1466,
+    "second_to_seeked_ms": 3,
+    "webm": true,
+    "models": [
+      "speech",
+      "sound",
+      "object",
+      "scene",
+      "text"
+    ],
+    "versions": {
+      "sherpa-onnx": "1.13.8",
+      "rapidocr-onnxruntime": "1.4.4",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.5",
+      "imageio-ffmpeg": "0.8.2"
+    },
+    "ms": 24050,
+    "matches": 1,
+    "alerts": 1,
+    "probes": [
+      "CPU models after setup in an isolated Linux network namespace",
+      "Exercise the desktop on Linux"
+    ]
+  },
+  {
+    "os": "Windows",
+    "revision": "c40a8e134f64e00f51ca10d3870083d25aa35ff5",
+    "run": 49805149784,
+    "job": 153447208884,
+    "sample_to_canplay_ms": 2419,
+    "second_to_seeked_ms": 42,
+    "webm": false,
+    "models": [
+      "speech",
+      "sound",
+      "object",
+      "scene",
+      "text"
+    ],
+    "versions": {
+      "sherpa-onnx": "1.13.8",
+      "rapidocr-onnxruntime": "1.4.4",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.5",
+      "imageio-ffmpeg": "0.8.2"
+    },
+    "ms": 24050,
+    "matches": 1,
+    "alerts": 1,
+    "probes": [
+      "Local inference with Python network connections rejected",
+      "Exercise the desktop on Windows"
+    ]
+  }
+]

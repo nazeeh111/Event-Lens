@@ -1,0 +1,43 @@
+{
+  "peak_process_rss": 48070656,
+  "sampled_tree_rss": null,
+  "elapsed_s": 1262.1463,
+  "index_s": 1262.0558,
+  "media": {
+    "duration": 7200640,
+    "audio": true,
+    "fps": 3.99
+  },
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "python": "3.12.13",
+  "source": "f43cdbb00dbca8fbd27b1df7b57bf9002af2d3e25081a1bbaf95bd5f6d90e175",
+  "bytes": 50996956,
+  "profile": "signal",
+  "matches": 300,
+  "coverage": {
+    "status": "ready",
+    "analyzed_ms": 7200000,
+    "total_ms": 7200640,
+    "through_ms": 7200640,
+    "gap_ms": 640,
+    "gaps": [
+      [
+        7200000,
+        7200640
+      ]
+    ],
+    "fraction": 0.999911,
+    "frames": 28726,
+    "audio_ms": 7200000,
+    "profile": "signal",
+    "has_audio": true,
+    "id": "f43cdbb00dbca8fbd27b1df7b57bf9002af2d3e25081a1bbaf95bd5f6d90e175",
+    "name": "loop-7200-4.mp4",
+    "missing": [],
+    "matches": 300
+  },
+  "commits": 241,
+  "reused": false,
+  "speed_x": 5.7055
+}

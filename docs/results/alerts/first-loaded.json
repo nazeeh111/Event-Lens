@@ -1,0 +1,93 @@
+[
+  {
+    "trigger": 26900,
+    "issued": 27389.669,
+    "media_delay": 50,
+    "wall_delay": 489.407,
+    "first_file_ms": 2710.302
+  },
+  {
+    "trigger": 51100,
+    "issued": 51595.682,
+    "media_delay": 50,
+    "wall_delay": 495.386,
+    "first_file_ms": 2996.342
+  },
+  {
+    "trigger": 75300,
+    "issued": 75456.25,
+    "media_delay": 50,
+    "wall_delay": 155.916,
+    "first_file_ms": 2008.212
+  },
+  {
+    "trigger": 99500,
+    "issued": 100177.195,
+    "media_delay": 50,
+    "wall_delay": 661.148,
+    "first_file_ms": 3737.792
+  },
+  {
+    "trigger": 123700,
+    "issued": 123913.05,
+    "media_delay": 50,
+    "wall_delay": 212.141,
+    "first_file_ms": 2257.723
+  },
+  {
+    "trigger": 147900,
+    "issued": 149205.948,
+    "media_delay": 50,
+    "wall_delay": 1304.712,
+    "first_file_ms": 4873.609
+  },
+  {
+    "trigger": 172100,
+    "issued": 172910.24,
+    "media_delay": 50,
+    "wall_delay": 808.765,
+    "first_file_ms": 2983.755
+  },
+  {
+    "trigger": 220500,
+    "issued": 221579.676,
+    "media_delay": 50,
+    "wall_delay": 1061.738,
+    "first_file_ms": 3979.191
+  },
+  {
+    "trigger": 244700,
+    "issued": 245537.583,
+    "media_delay": 50,
+    "wall_delay": 835.991,
+    "first_file_ms": 3162.845
+  },
+  {
+    "trigger": 268900,
+    "issued": 270172.464,
+    "media_delay": 50,
+    "wall_delay": 1172.149,
+    "first_file_ms": 2412.707
+  },
+  {
+    "trigger": 293100,
+    "issued": 294462.252,
+    "media_delay": 50,
+    "wall_delay": 1360.78,
+    "first_file_ms": 4390.897
+  },
+  {
+    "trigger": 317300,
+    "issued": 318506.849,
+    "media_delay": 50,
+    "wall_delay": 1205.518,
+    "first_file_ms": 2624.475
+  },
+  {
+    "trigger": 510900,
+    "issued": 512334.966,
+    "media_delay": 50,
+    "wall_delay": 1428.934,
+    "first_file_ms": 3277.448
+  }
+]

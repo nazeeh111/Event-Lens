@@ -1,0 +1,7448 @@
+{
+  "versions": {
+    "transformers": "5.24.1",
+    "vidxp": "0.4.0",
+    "tokenizers": "0.23.3",
+    "imageio-ffmpeg": "0.8.2",
+    "pillow": "12.3.0",
+    "torch": "2.15.0+cpu",
+    "opencv-python-headless": "5.1.0.95",
+    "chromadb": "1.5.9",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0"
+  },
+  "system": "vidxp",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "setup_s": 22.09062,
+  "indexes": [
+    {
+      "file": "WM2J7.mp4",
+      "seconds": 18.31562,
+      "duration_ms": 30510,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "FAO7J.mp4",
+      "seconds": 20.869204,
+      "duration_ms": 45200,
+      "audio": true,
+      "details": {
+        "scene_frames": 46
+      }
+    },
+    {
+      "file": "KCRQU.mp4",
+      "seconds": 17.206573,
+      "duration_ms": 30700,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "SW5TC.mp4",
+      "seconds": 16.167013,
+      "duration_ms": 29070,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "4BEZX.mp4",
+      "seconds": 20.264413,
+      "duration_ms": 43380,
+      "audio": true,
+      "details": {
+        "scene_frames": 44
+      }
+    },
+    {
+      "file": "VU996.mp4",
+      "seconds": 17.47617,
+      "duration_ms": 30280,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "JVLAZ.mp4",
+      "seconds": 16.428932,
+      "duration_ms": 31440,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "NBKCK.mp4",
+      "seconds": 10.401245,
+      "duration_ms": 8240,
+      "audio": true,
+      "details": {
+        "scene_frames": 9
+      }
+    },
+    {
+      "file": "F66WG.mp4",
+      "seconds": 20.854522,
+      "duration_ms": 36040,
+      "audio": true,
+      "details": {
+        "scene_frames": 36
+      }
+    },
+    {
+      "file": "SVIXG.mp4",
+      "seconds": 16.093105,
+      "duration_ms": 29880,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "CG83G.mp4",
+      "seconds": 16.526636,
+      "duration_ms": 27070,
+      "audio": true,
+      "details": {
+        "scene_frames": 28
+      }
+    },
+    {
+      "file": "A3XXB.mp4",
+      "seconds": 11.208836,
+      "duration_ms": 11380,
+      "audio": true,
+      "details": {
+        "scene_frames": 12
+      }
+    },
+    {
+      "file": "P8G8V.mp4",
+      "seconds": 17.342573,
+      "duration_ms": 30280,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "K8OB6.mp4",
+      "seconds": 16.611741,
+      "duration_ms": 31700,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "874F1.mp4",
+      "seconds": 18.063374,
+      "duration_ms": 32670,
+      "audio": true,
+      "details": {
+        "scene_frames": 33
+      }
+    },
+    {
+      "file": "E002I.mp4",
+      "seconds": 14.581449,
+      "duration_ms": 23780,
+      "audio": true,
+      "details": {
+        "scene_frames": 24
+      }
+    },
+    {
+      "file": "LFPWI.mp4",
+      "seconds": 17.720116,
+      "duration_ms": 31490,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "BFH78.mp4",
+      "seconds": 16.87153,
+      "duration_ms": 31100,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "RKJ0C.mp4",
+      "seconds": 16.776255,
+      "duration_ms": 30950,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "PAW5E.mp4",
+      "seconds": 13.221639,
+      "duration_ms": 17480,
+      "audio": true,
+      "details": {
+        "scene_frames": 18
+      }
+    },
+    {
+      "file": "QQMY8.mp4",
+      "seconds": 12.100243,
+      "duration_ms": 13440,
+      "audio": true,
+      "details": {
+        "scene_frames": 14
+      }
+    },
+    {
+      "file": "C1DK7.mp4",
+      "seconds": 16.164762,
+      "duration_ms": 27420,
+      "audio": true,
+      "details": {
+        "scene_frames": 28
+      }
+    },
+    {
+      "file": "OZ02A.mp4",
+      "seconds": 19.315705,
+      "duration_ms": 40820,
+      "audio": true,
+      "details": {
+        "scene_frames": 41
+      }
+    },
+    {
+      "file": "DCRI5.mp4",
+      "seconds": 17.057246,
+      "duration_ms": 30420,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "XRG9K.mp4",
+      "seconds": 13.851124,
+      "duration_ms": 19090,
+      "audio": true,
+      "details": {
+        "scene_frames": 19
+      }
+    },
+    {
+      "file": "UOZES.mp4",
+      "seconds": 19.393635,
+      "duration_ms": 36530,
+      "audio": true,
+      "details": {
+        "scene_frames": 37
+      }
+    },
+    {
+      "file": "HXUI5.mp4",
+      "seconds": 22.511551,
+      "duration_ms": 48040,
+      "audio": true,
+      "details": {
+        "scene_frames": 48
+      }
+    },
+    {
+      "file": "PXY5Q.mp4",
+      "seconds": 17.376125,
+      "duration_ms": 32280,
+      "audio": true,
+      "details": {
+        "scene_frames": 33
+      }
+    },
+    {
+      "file": "WM6RQ.mp4",
+      "seconds": 14.618606,
+      "duration_ms": 22240,
+      "audio": true,
+      "details": {
+        "scene_frames": 23
+      }
+    },
+    {
+      "file": "XSVLL.mp4",
+      "seconds": 17.786341,
+      "duration_ms": 31900,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "V1WN7.mp4",
+      "seconds": 19.902751,
+      "duration_ms": 36040,
+      "audio": true,
+      "details": {
+        "scene_frames": 37
+      }
+    },
+    {
+      "file": "TZ9FE.mp4",
+      "seconds": 16.606193,
+      "duration_ms": 30630,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "MA6GY.mp4",
+      "seconds": 17.540201,
+      "duration_ms": 33390,
+      "audio": true,
+      "details": {
+        "scene_frames": 34
+      }
+    },
+    {
+      "file": "BZ5N5.mp4",
+      "seconds": 18.320953,
+      "duration_ms": 33580,
+      "audio": true,
+      "details": {
+        "scene_frames": 34
+      }
+    },
+    {
+      "file": "ZPRJH.mp4",
+      "seconds": 17.137504,
+      "duration_ms": 30950,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "C46TD.mp4",
+      "seconds": 18.483403,
+      "duration_ms": 31720,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "3YQE2.mp4",
+      "seconds": 16.785536,
+      "duration_ms": 30000,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "UQJ5W.mp4",
+      "seconds": 16.079849,
+      "duration_ms": 27050,
+      "audio": true,
+      "details": {
+        "scene_frames": 27
+      }
+    },
+    {
+      "file": "CIUVA.mp4",
+      "seconds": 24.117465,
+      "duration_ms": 54150,
+      "audio": true,
+      "details": {
+        "scene_frames": 55
+      }
+    },
+    {
+      "file": "T63X2.mp4",
+      "seconds": 18.275682,
+      "duration_ms": 35390,
+      "audio": true,
+      "details": {
+        "scene_frames": 36
+      }
+    },
+    {
+      "file": "UMTLM.mp4",
+      "seconds": 13.742616,
+      "duration_ms": 18880,
+      "audio": true,
+      "details": {
+        "scene_frames": 19
+      }
+    },
+    {
+      "file": "TFWNO.mp4",
+      "seconds": 16.555078,
+      "duration_ms": 29840,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "WD35N.mp4",
+      "seconds": 16.888083,
+      "duration_ms": 30330,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "J6JNK.mp4",
+      "seconds": 17.405513,
+      "duration_ms": 30770,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "BYP85.mp4",
+      "seconds": 18.471004,
+      "duration_ms": 33950,
+      "audio": true,
+      "details": {
+        "scene_frames": 34
+      }
+    },
+    {
+      "file": "BI6Y4.mp4",
+      "seconds": 19.408636,
+      "duration_ms": 34510,
+      "audio": true,
+      "details": {
+        "scene_frames": 35
+      }
+    },
+    {
+      "file": "X8JVY.mp4",
+      "seconds": 16.604256,
+      "duration_ms": 29300,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "G30NS.mp4",
+      "seconds": 19.272148,
+      "duration_ms": 37480,
+      "audio": true,
+      "details": {
+        "scene_frames": 38
+      }
+    },
+    {
+      "file": "120YL.mp4",
+      "seconds": 20.335922,
+      "duration_ms": 42640,
+      "audio": true,
+      "details": {
+        "scene_frames": 43
+      }
+    },
+    {
+      "file": "0WYBK.mp4",
+      "seconds": 13.004483,
+      "duration_ms": 15580,
+      "audio": true,
+      "details": {
+        "scene_frames": 16
+      }
+    },
+    {
+      "file": "OWRDE.mp4",
+      "seconds": 20.834629,
+      "duration_ms": 43860,
+      "audio": true,
+      "details": {
+        "scene_frames": 44
+      }
+    },
+    {
+      "file": "30K2N.mp4",
+      "seconds": 15.064537,
+      "duration_ms": 22830,
+      "audio": true,
+      "details": {
+        "scene_frames": 23
+      }
+    },
+    {
+      "file": "3LN8C.mp4",
+      "seconds": 18.349513,
+      "duration_ms": 35160,
+      "audio": true,
+      "details": {
+        "scene_frames": 36
+      }
+    },
+    {
+      "file": "VXJS4.mp4",
+      "seconds": 17.866546,
+      "duration_ms": 30280,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "0O6RK.mp4",
+      "seconds": 17.547808,
+      "duration_ms": 30230,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "UR5TU.mp4",
+      "seconds": 18.371009,
+      "duration_ms": 32620,
+      "audio": true,
+      "details": {
+        "scene_frames": 33
+      }
+    },
+    {
+      "file": "URK3G.mp4",
+      "seconds": 18.444828,
+      "duration_ms": 31070,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "7V4NJ.mp4",
+      "seconds": 17.541086,
+      "duration_ms": 30740,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "LLE9B.mp4",
+      "seconds": 15.566816,
+      "duration_ms": 25800,
+      "audio": true,
+      "details": {
+        "scene_frames": 26
+      }
+    },
+    {
+      "file": "C6INR.mp4",
+      "seconds": 18.753655,
+      "duration_ms": 35250,
+      "audio": true,
+      "details": {
+        "scene_frames": 36
+      }
+    },
+    {
+      "file": "O1LMX.mp4",
+      "seconds": 17.691414,
+      "duration_ms": 30050,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "BO12I.mp4",
+      "seconds": 18.431832,
+      "duration_ms": 31000,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "12XD3.mp4",
+      "seconds": 14.557486,
+      "duration_ms": 19950,
+      "audio": true,
+      "details": {
+        "scene_frames": 20
+      }
+    },
+    {
+      "file": "TESF6.mp4",
+      "seconds": 17.530336,
+      "duration_ms": 30440,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "YMJ6E.mp4",
+      "seconds": 16.803066,
+      "duration_ms": 26030,
+      "audio": true,
+      "details": {
+        "scene_frames": 26
+      }
+    },
+    {
+      "file": "ZNQVC.mp4",
+      "seconds": 17.916747,
+      "duration_ms": 31250,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "ATV2F.mp4",
+      "seconds": 17.851896,
+      "duration_ms": 30600,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "YOCRB.mp4",
+      "seconds": 19.211729,
+      "duration_ms": 34670,
+      "audio": true,
+      "details": {
+        "scene_frames": 35
+      }
+    },
+    {
+      "file": "1F706.mp4",
+      "seconds": 17.722328,
+      "duration_ms": 30090,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "UKSCV.mp4",
+      "seconds": 18.230282,
+      "duration_ms": 34200,
+      "audio": true,
+      "details": {
+        "scene_frames": 35
+      }
+    },
+    {
+      "file": "BEAAA.mp4",
+      "seconds": 17.011513,
+      "duration_ms": 28100,
+      "audio": true,
+      "details": {
+        "scene_frames": 29
+      }
+    },
+    {
+      "file": "U502L.mp4",
+      "seconds": 18.389941,
+      "duration_ms": 35600,
+      "audio": true,
+      "details": {
+        "scene_frames": 36
+      }
+    },
+    {
+      "file": "VXZBA.mp4",
+      "seconds": 20.730562,
+      "duration_ms": 31630,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "DUSJO.mp4",
+      "seconds": 17.2567,
+      "duration_ms": 27260,
+      "audio": true,
+      "details": {
+        "scene_frames": 28
+      }
+    },
+    {
+      "file": "NB0IB.mp4",
+      "seconds": 20.596281,
+      "duration_ms": 38500,
+      "audio": true,
+      "details": {
+        "scene_frames": 39
+      }
+    },
+    {
+      "file": "RVVDR.mp4",
+      "seconds": 17.11617,
+      "duration_ms": 29910,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "7IPW7.mp4",
+      "seconds": 17.862903,
+      "duration_ms": 28440,
+      "audio": true,
+      "details": {
+        "scene_frames": 29
+      }
+    },
+    {
+      "file": "1FIGA.mp4",
+      "seconds": 18.377114,
+      "duration_ms": 35810,
+      "audio": true,
+      "details": {
+        "scene_frames": 36
+      }
+    },
+    {
+      "file": "WKVWF.mp4",
+      "seconds": 17.777349,
+      "duration_ms": 29190,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "TNDT2.mp4",
+      "seconds": 14.674276,
+      "duration_ms": 21250,
+      "audio": true,
+      "details": {
+        "scene_frames": 22
+      }
+    },
+    {
+      "file": "QMHK8.mp4",
+      "seconds": 25.728013,
+      "duration_ms": 58840,
+      "audio": true,
+      "details": {
+        "scene_frames": 59
+      }
+    },
+    {
+      "file": "EZRQW.mp4",
+      "seconds": 16.166369,
+      "duration_ms": 28440,
+      "audio": true,
+      "details": {
+        "scene_frames": 29
+      }
+    },
+    {
+      "file": "14HG1.mp4",
+      "seconds": 16.995665,
+      "duration_ms": 30370,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "X817Z.mp4",
+      "seconds": 17.594849,
+      "duration_ms": 32370,
+      "audio": true,
+      "details": {
+        "scene_frames": 33
+      }
+    },
+    {
+      "file": "VFAE3.mp4",
+      "seconds": 20.883005,
+      "duration_ms": 39780,
+      "audio": true,
+      "details": {
+        "scene_frames": 40
+      }
+    },
+    {
+      "file": "3VH9O.mp4",
+      "seconds": 17.949435,
+      "duration_ms": 30300,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "DAA3F.mp4",
+      "seconds": 18.875431,
+      "duration_ms": 32090,
+      "audio": true,
+      "details": {
+        "scene_frames": 33
+      }
+    },
+    {
+      "file": "MZ3X9.mp4",
+      "seconds": 18.230391,
+      "duration_ms": 31490,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "RX7TC.mp4",
+      "seconds": 17.712082,
+      "duration_ms": 30230,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "OB660.mp4",
+      "seconds": 13.020985,
+      "duration_ms": 14540,
+      "audio": true,
+      "details": {
+        "scene_frames": 15
+      }
+    },
+    {
+      "file": "URAIM.mp4",
+      "seconds": 18.45481,
+      "duration_ms": 31230,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "PTAZ9.mp4",
+      "seconds": 17.754667,
+      "duration_ms": 30140,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "H608V.mp4",
+      "seconds": 14.640182,
+      "duration_ms": 20780,
+      "audio": true,
+      "details": {
+        "scene_frames": 21
+      }
+    },
+    {
+      "file": "D01MJ.mp4",
+      "seconds": 19.812755,
+      "duration_ms": 37500,
+      "audio": true,
+      "details": {
+        "scene_frames": 38
+      }
+    },
+    {
+      "file": "1NJOQ.mp4",
+      "seconds": 17.864796,
+      "duration_ms": 35020,
+      "audio": true,
+      "details": {
+        "scene_frames": 35
+      }
+    },
+    {
+      "file": "KJRR9.mp4",
+      "seconds": 15.255686,
+      "duration_ms": 24940,
+      "audio": true,
+      "details": {
+        "scene_frames": 25
+      }
+    },
+    {
+      "file": "48XER.mp4",
+      "seconds": 18.411076,
+      "duration_ms": 31790,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "51N2C.mp4",
+      "seconds": 16.989052,
+      "duration_ms": 30700,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "OQ54Y.mp4",
+      "seconds": 19.309041,
+      "duration_ms": 33810,
+      "audio": true,
+      "details": {
+        "scene_frames": 34
+      }
+    },
+    {
+      "file": "Y44TV.mp4",
+      "seconds": 15.680623,
+      "duration_ms": 23590,
+      "audio": true,
+      "details": {
+        "scene_frames": 24
+      }
+    },
+    {
+      "file": "4BIMI.mp4",
+      "seconds": 19.930596,
+      "duration_ms": 37450,
+      "audio": true,
+      "details": {
+        "scene_frames": 38
+      }
+    },
+    {
+      "file": "8SXHK.mp4",
+      "seconds": 16.890467,
+      "duration_ms": 29740,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "36T5X.mp4",
+      "seconds": 17.735252,
+      "duration_ms": 33140,
+      "audio": true,
+      "details": {
+        "scene_frames": 34
+      }
+    },
+    {
+      "file": "9O0NP.mp4",
+      "seconds": 17.023839,
+      "duration_ms": 30910,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "F3M1Q.mp4",
+      "seconds": 13.327552,
+      "duration_ms": 16160,
+      "audio": true,
+      "details": {
+        "scene_frames": 17
+      }
+    },
+    {
+      "file": "NBMH9.mp4",
+      "seconds": 18.728117,
+      "duration_ms": 37710,
+      "audio": true,
+      "details": {
+        "scene_frames": 38
+      }
+    },
+    {
+      "file": "ZX37G.mp4",
+      "seconds": 13.188109,
+      "duration_ms": 17370,
+      "audio": true,
+      "details": {
+        "scene_frames": 18
+      }
+    },
+    {
+      "file": "GH19N.mp4",
+      "seconds": 15.856812,
+      "duration_ms": 27770,
+      "audio": true,
+      "details": {
+        "scene_frames": 28
+      }
+    },
+    {
+      "file": "ZF7YA.mp4",
+      "seconds": 18.878372,
+      "duration_ms": 37250,
+      "audio": true,
+      "details": {
+        "scene_frames": 38
+      }
+    },
+    {
+      "file": "VAV4C.mp4",
+      "seconds": 21.48654,
+      "duration_ms": 47180,
+      "audio": true,
+      "details": {
+        "scene_frames": 48
+      }
+    },
+    {
+      "file": "735W9.mp4",
+      "seconds": 18.163129,
+      "duration_ms": 31140,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "OPSF8.mp4",
+      "seconds": 17.37495,
+      "duration_ms": 30530,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "F1LTO.mp4",
+      "seconds": 17.480263,
+      "duration_ms": 29160,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "KWHPI.mp4",
+      "seconds": 15.349185,
+      "duration_ms": 23710,
+      "audio": true,
+      "details": {
+        "scene_frames": 24
+      }
+    },
+    {
+      "file": "YLEEO.mp4",
+      "seconds": 12.688853,
+      "duration_ms": 14140,
+      "audio": true,
+      "details": {
+        "scene_frames": 15
+      }
+    },
+    {
+      "file": "U2AO1.mp4",
+      "seconds": 13.745466,
+      "duration_ms": 16280,
+      "audio": true,
+      "details": {
+        "scene_frames": 17
+      }
+    },
+    {
+      "file": "OE243.mp4",
+      "seconds": 17.243571,
+      "duration_ms": 29790,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "S444Y.mp4",
+      "seconds": 22.051771,
+      "duration_ms": 35900,
+      "audio": true,
+      "details": {
+        "scene_frames": 36
+      }
+    },
+    {
+      "file": "2AG8W.mp4",
+      "seconds": 11.575344,
+      "duration_ms": 11030,
+      "audio": true,
+      "details": {
+        "scene_frames": 11
+      }
+    },
+    {
+      "file": "GG3K5.mp4",
+      "seconds": 17.634281,
+      "duration_ms": 32040,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "95GB4.mp4",
+      "seconds": 17.938671,
+      "duration_ms": 30120,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "AFCDN.mp4",
+      "seconds": 16.836711,
+      "duration_ms": 29510,
+      "audio": true,
+      "details": {
+        "scene_frames": 30
+      }
+    },
+    {
+      "file": "X9M5B.mp4",
+      "seconds": 18.686904,
+      "duration_ms": 32370,
+      "audio": true,
+      "details": {
+        "scene_frames": 33
+      }
+    },
+    {
+      "file": "OHOFG.mp4",
+      "seconds": 18.396218,
+      "duration_ms": 35200,
+      "audio": true,
+      "details": {
+        "scene_frames": 36
+      }
+    },
+    {
+      "file": "X37P1.mp4",
+      "seconds": 17.139325,
+      "duration_ms": 30880,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "LLQBB.mp4",
+      "seconds": 18.712768,
+      "duration_ms": 32250,
+      "audio": true,
+      "details": {
+        "scene_frames": 33
+      }
+    },
+    {
+      "file": "ZZ4GP.mp4",
+      "seconds": 17.790237,
+      "duration_ms": 31580,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "CQ435.mp4",
+      "seconds": 16.539853,
+      "duration_ms": 25330,
+      "audio": true,
+      "details": {
+        "scene_frames": 26
+      }
+    },
+    {
+      "file": "4PEL7.mp4",
+      "seconds": 15.896402,
+      "duration_ms": 23990,
+      "audio": true,
+      "details": {
+        "scene_frames": 24
+      }
+    },
+    {
+      "file": "17P5V.mp4",
+      "seconds": 18.015941,
+      "duration_ms": 30650,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "FQS7O.mp4",
+      "seconds": 15.64664,
+      "duration_ms": 24590,
+      "audio": true,
+      "details": {
+        "scene_frames": 25
+      }
+    },
+    {
+      "file": "JDZV7.mp4",
+      "seconds": 18.353609,
+      "duration_ms": 31070,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "YQT32.mp4",
+      "seconds": 16.580659,
+      "duration_ms": 26630,
+      "audio": true,
+      "details": {
+        "scene_frames": 27
+      }
+    },
+    {
+      "file": "PC7H2.mp4",
+      "seconds": 18.466928,
+      "duration_ms": 31180,
+      "audio": true,
+      "details": {
+        "scene_frames": 32
+      }
+    },
+    {
+      "file": "6TC5G.mp4",
+      "seconds": 14.124928,
+      "duration_ms": 17530,
+      "audio": true,
+      "details": {
+        "scene_frames": 18
+      }
+    },
+    {
+      "file": "OVFR0.mp4",
+      "seconds": 14.615488,
+      "duration_ms": 21830,
+      "audio": true,
+      "details": {
+        "scene_frames": 22
+      }
+    },
+    {
+      "file": "4CAB5.mp4",
+      "seconds": 17.322457,
+      "duration_ms": 30580,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    },
+    {
+      "file": "W8CWW.mp4",
+      "seconds": 16.659011,
+      "duration_ms": 30560,
+      "audio": true,
+      "details": {
+        "scene_frames": 31
+      }
+    }
+  ],
+  "resources": {
+    "peak_process_rss": 2081148928,
+    "sampled_tree_rss": 2370199552,
+    "elapsed_s": 2455.8992
+  },
+  "cases": [
+    {
+      "diagnostic": null,
+      "name": "sta-000",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          8000
+        ]
+      ],
+      "citation_ms": [
+        7012
+      ],
+      "query_s": 0.120455,
+      "first_frame_s": 0.155199,
+      "truth": [
+        [
+          0,
+          9000
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-001",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          26000,
+          32000
+        ],
+        [
+          4000,
+          13000
+        ],
+        [
+          14000,
+          17000
+        ],
+        [
+          24000,
+          25000
+        ],
+        [
+          34000,
+          35000
+        ]
+      ],
+      "citation_ms": [
+        28000,
+        8000,
+        16000,
+        24000,
+        34000
+      ],
+      "query_s": 0.125221,
+      "first_frame_s": 0.166348,
+      "truth": [
+        [
+          37300,
+          43600
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-002",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          19000,
+          29000
+        ]
+      ],
+      "citation_ms": [
+        20020
+      ],
+      "query_s": 0.124349,
+      "first_frame_s": 0.245052,
+      "truth": [
+        [
+          17200,
+          24300
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-003",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          17000,
+          18000
+        ],
+        [
+          24000,
+          29070
+        ],
+        [
+          19000,
+          21000
+        ]
+      ],
+      "citation_ms": [
+        17019,
+        24007,
+        19033
+      ],
+      "query_s": 0.119327,
+      "first_frame_s": 0.171294,
+      "truth": [
+        [
+          13100,
+          18900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-004",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          37000,
+          43380
+        ],
+        [
+          18000,
+          19000
+        ]
+      ],
+      "citation_ms": [
+        42000,
+        18000
+      ],
+      "query_s": 0.123884,
+      "first_frame_s": 0.266622,
+      "truth": [
+        [
+          39600,
+          44000
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-130",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          14000,
+          18000
+        ],
+        [
+          2000,
+          3000
+        ],
+        [
+          19000,
+          23000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          30000,
+          34000
+        ]
+      ],
+      "citation_ms": [
+        17000,
+        2000,
+        21000,
+        0,
+        32000
+      ],
+      "query_s": 0.155074,
+      "first_frame_s": 0.371368,
+      "truth": [
+        [
+          0,
+          4000
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-005",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          17000,
+          21000
+        ],
+        [
+          13000,
+          16000
+        ],
+        [
+          9000,
+          12000
+        ],
+        [
+          22000,
+          23000
+        ],
+        [
+          3000,
+          4000
+        ]
+      ],
+      "citation_ms": [
+        18023,
+        13007,
+        9028,
+        22002,
+        3009
+      ],
+      "query_s": 0.120503,
+      "first_frame_s": 0.256082,
+      "truth": [
+        [
+          17200,
+          24300
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-046",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          7000,
+          9000
+        ],
+        [
+          26000,
+          28000
+        ],
+        [
+          29000,
+          30000
+        ],
+        [
+          24000,
+          25000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        8025,
+        26014,
+        29023,
+        24008,
+        13007
+      ],
+      "query_s": 0.123753,
+      "first_frame_s": 0.208674,
+      "truth": [
+        [
+          400,
+          7000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-059",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          9000,
+          15000
+        ],
+        [
+          7000,
+          8000
+        ],
+        [
+          16000,
+          20000
+        ],
+        [
+          21000,
+          22000
+        ],
+        [
+          23000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        13007,
+        7022,
+        19026,
+        21032,
+        23005
+      ],
+      "query_s": 0.122698,
+      "first_frame_s": 0.291379,
+      "truth": [
+        [
+          0,
+          4000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-006",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          23000,
+          31440
+        ],
+        [
+          19000,
+          20000
+        ]
+      ],
+      "citation_ms": [
+        29000,
+        19000
+      ],
+      "query_s": 0.151703,
+      "first_frame_s": 0.225326,
+      "truth": [
+        [
+          19400,
+          29500
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-007",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          1000,
+          3000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        2035,
+        5053
+      ],
+      "query_s": 0.119464,
+      "first_frame_s": 0.203664,
+      "truth": [
+        [
+          0,
+          3200
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-008",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          10000,
+          13000
+        ],
+        [
+          14000,
+          17000
+        ],
+        [
+          2000,
+          3000
+        ],
+        [
+          30000,
+          32000
+        ]
+      ],
+      "citation_ms": [
+        12000,
+        14011,
+        2011,
+        30000
+      ],
+      "query_s": 0.126506,
+      "first_frame_s": 0.334616,
+      "truth": [
+        [
+          9000,
+          19000
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-009",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          3000,
+          8000
+        ],
+        [
+          22000,
+          26000
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "citation_ms": [
+        4026,
+        23014,
+        0
+      ],
+      "query_s": 0.120143,
+      "first_frame_s": 0.183348,
+      "truth": [
+        [
+          1400,
+          13100
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-010",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          1000,
+          3000
+        ],
+        [
+          18000,
+          19000
+        ],
+        [
+          8000,
+          11000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        2000,
+        18000,
+        10000,
+        5000
+      ],
+      "query_s": 0.124171,
+      "first_frame_s": 0.207763,
+      "truth": [
+        [
+          16500,
+          22600
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-011",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          1000
+        ],
+        [
+          7000,
+          8000
+        ],
+        [
+          9000,
+          10000
+        ]
+      ],
+      "citation_ms": [
+        0,
+        7000,
+        9000
+      ],
+      "query_s": 0.119811,
+      "first_frame_s": 0.169925,
+      "truth": [
+        [
+          0,
+          5600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-012",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          18000,
+          23000
+        ],
+        [
+          7000,
+          9000
+        ]
+      ],
+      "citation_ms": [
+        20000,
+        8000
+      ],
+      "query_s": 0.304012,
+      "first_frame_s": 0.40279,
+      "truth": [
+        [
+          3800,
+          11400
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-031",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          18000,
+          23000
+        ],
+        [
+          7000,
+          9000
+        ]
+      ],
+      "citation_ms": [
+        20000,
+        8000
+      ],
+      "query_s": 0.178909,
+      "first_frame_s": 0.272727,
+      "truth": [
+        [
+          3800,
+          11400
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-013",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          14000,
+          17000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          4000,
+          7000
+        ],
+        [
+          10000,
+          11000
+        ],
+        [
+          23000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        15000,
+        12000,
+        6000,
+        10000,
+        23000
+      ],
+      "query_s": 0.123311,
+      "first_frame_s": 0.187261,
+      "truth": [
+        [
+          19700,
+          33000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-014",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          5000
+        ],
+        [
+          10000,
+          11000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        1001,
+        10010,
+        15015
+      ],
+      "query_s": 0.124609,
+      "first_frame_s": 0.165021,
+      "truth": [
+        [
+          0,
+          3600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-015",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          6000,
+          13000
+        ],
+        [
+          21000,
+          23780
+        ]
+      ],
+      "citation_ms": [
+        8000,
+        21000
+      ],
+      "query_s": 0.119982,
+      "first_frame_s": 0.194229,
+      "truth": [
+        [
+          4100,
+          13400
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-071",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          14000,
+          19000
+        ],
+        [
+          1000,
+          5000
+        ]
+      ],
+      "citation_ms": [
+        15000,
+        2000
+      ],
+      "query_s": 0.121416,
+      "first_frame_s": 0.194239,
+      "truth": [
+        [
+          12900,
+          19700
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-016",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          23000,
+          25000
+        ],
+        [
+          30000,
+          31490
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          1000,
+          4000
+        ],
+        [
+          14000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        24016,
+        30028,
+        11017,
+        3023,
+        14006
+      ],
+      "query_s": 0.117767,
+      "first_frame_s": 0.392101,
+      "truth": [
+        [
+          0,
+          7200
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-108",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          24000,
+          25000
+        ],
+        [
+          30000,
+          31000
+        ],
+        [
+          21000,
+          22000
+        ],
+        [
+          7000,
+          8000
+        ],
+        [
+          27000,
+          29000
+        ]
+      ],
+      "citation_ms": [
+        24016,
+        30028,
+        21026,
+        7020,
+        27005
+      ],
+      "query_s": 0.137937,
+      "first_frame_s": 0.490187,
+      "truth": [
+        [
+          4000,
+          18400
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-017",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          26000,
+          29000
+        ],
+        [
+          2000,
+          3000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          12000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        27000,
+        2000,
+        19000,
+        12000
+      ],
+      "query_s": 0.122274,
+      "first_frame_s": 0.16634,
+      "truth": [
+        [
+          23800,
+          30700
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-018",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          26000,
+          28000
+        ],
+        [
+          29000,
+          30950
+        ],
+        [
+          21000,
+          25000
+        ],
+        [
+          13000,
+          16000
+        ],
+        [
+          18000,
+          20000
+        ]
+      ],
+      "citation_ms": [
+        27138,
+        29120,
+        24089,
+        15094,
+        18143
+      ],
+      "query_s": 0.118748,
+      "first_frame_s": 0.186348,
+      "truth": [
+        [
+          8400,
+          14400
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-061",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          9000,
+          16000
+        ],
+        [
+          17000,
+          18000
+        ],
+        [
+          21000,
+          22000
+        ],
+        [
+          23000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        12045,
+        17076,
+        21040,
+        23022
+      ],
+      "query_s": 0.117772,
+      "first_frame_s": 0.152557,
+      "truth": [
+        [
+          0,
+          14400
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-019",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          13000,
+          17480
+        ]
+      ],
+      "citation_ms": [
+        13020
+      ],
+      "query_s": 0.122933,
+      "first_frame_s": 0.332041,
+      "truth": [
+        [
+          10500,
+          15100
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-020",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          11000,
+          13440
+        ]
+      ],
+      "citation_ms": [
+        12000
+      ],
+      "query_s": 0.115224,
+      "first_frame_s": 0.337704,
+      "truth": [
+        [
+          9800,
+          14000
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-021",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          21000,
+          27420
+        ]
+      ],
+      "citation_ms": [
+        24024
+      ],
+      "query_s": 0.122254,
+      "first_frame_s": 0.15822,
+      "truth": [
+        [
+          22500,
+          28000
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-022",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          10000,
+          21000
+        ],
+        [
+          32000,
+          35000
+        ]
+      ],
+      "citation_ms": [
+        19019,
+        32032
+      ],
+      "query_s": 0.121578,
+      "first_frame_s": 0.146771,
+      "truth": [
+        [
+          2900,
+          11800
+        ]
+      ],
+      "evidence": [
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-023",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          27000,
+          30420
+        ],
+        [
+          15000,
+          20000
+        ],
+        [
+          24000,
+          25000
+        ],
+        [
+          22000,
+          23000
+        ]
+      ],
+      "citation_ms": [
+        29094,
+        16018,
+        24027,
+        22066
+      ],
+      "query_s": 0.12763,
+      "first_frame_s": 0.262954,
+      "truth": [
+        [
+          400,
+          5500
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-024",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          3000,
+          5000
+        ],
+        [
+          8000,
+          10000
+        ],
+        [
+          16000,
+          17000
+        ]
+      ],
+      "citation_ms": [
+        3073,
+        8068,
+        16007
+      ],
+      "query_s": 0.148143,
+      "first_frame_s": 0.275107,
+      "truth": [
+        [
+          200,
+          6400
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-044",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          6000,
+          7000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          9000,
+          11000
+        ],
+        [
+          2000,
+          3000
+        ],
+        [
+          16000,
+          17000
+        ]
+      ],
+      "citation_ms": [
+        6019,
+        13062,
+        9092,
+        2049,
+        16007
+      ],
+      "query_s": 0.121556,
+      "first_frame_s": 0.309088,
+      "truth": [
+        [
+          1700,
+          9400
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-025",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          33000,
+          36530
+        ],
+        [
+          29000,
+          31000
+        ],
+        [
+          22000,
+          23000
+        ]
+      ],
+      "citation_ms": [
+        35000,
+        30000,
+        22000
+      ],
+      "query_s": 0.121689,
+      "first_frame_s": 0.427501,
+      "truth": [
+        [
+          31200,
+          37000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-075",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          16000,
+          21000
+        ],
+        [
+          1000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        19000,
+        14000
+      ],
+      "query_s": 0.144625,
+      "first_frame_s": 0.432915,
+      "truth": [
+        [
+          13300,
+          25700
+        ]
+      ],
+      "evidence": [
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-026",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          30000,
+          35000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          28000,
+          29000
+        ],
+        [
+          17000,
+          18000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        33117,
+        20125,
+        28022,
+        17068,
+        15030
+      ],
+      "query_s": 0.329431,
+      "first_frame_s": 0.518831,
+      "truth": [
+        [
+          29200,
+          36100
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-027",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          28000,
+          31000
+        ],
+        [
+          24000,
+          27000
+        ],
+        [
+          1000,
+          2000
+        ],
+        [
+          21000,
+          22000
+        ]
+      ],
+      "citation_ms": [
+        29000,
+        24000,
+        1000,
+        21000
+      ],
+      "query_s": 0.118508,
+      "first_frame_s": 0.18631,
+      "truth": [
+        [
+          23000,
+          33000
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-028",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          5000,
+          10000
+        ],
+        [
+          14000,
+          16000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          18000,
+          19000
+        ]
+      ],
+      "citation_ms": [
+        9009,
+        15015,
+        3003,
+        18018
+      ],
+      "query_s": 0.120092,
+      "first_frame_s": 0.235506,
+      "truth": [
+        [
+          11300,
+          16800
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-029",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          4000
+        ],
+        [
+          5000,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        1001,
+        7007
+      ],
+      "query_s": 0.142912,
+      "first_frame_s": 0.19272,
+      "truth": [
+        [
+          0,
+          10800
+        ]
+      ],
+      "evidence": [
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-030",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          6000
+        ],
+        [
+          7000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        0,
+        9000
+      ],
+      "query_s": 0.130711,
+      "first_frame_s": 0.171997,
+      "truth": [
+        [
+          0,
+          15900
+        ]
+      ],
+      "evidence": [
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-032",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          3000
+        ],
+        [
+          20000,
+          22000
+        ]
+      ],
+      "citation_ms": [
+        0,
+        21123
+      ],
+      "query_s": 0.122503,
+      "first_frame_s": 0.148162,
+      "truth": [
+        [
+          0,
+          8000
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-033",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          24000,
+          31000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          32000,
+          33000
+        ],
+        [
+          12000,
+          15000
+        ],
+        [
+          17000,
+          18000
+        ]
+      ],
+      "citation_ms": [
+        24000,
+        6000,
+        32000,
+        13000,
+        17000
+      ],
+      "query_s": 0.11675,
+      "first_frame_s": 0.151198,
+      "truth": [
+        [
+          9500,
+          16000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-034",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          17000,
+          24000
+        ],
+        [
+          27000,
+          30000
+        ],
+        [
+          25000,
+          26000
+        ]
+      ],
+      "citation_ms": [
+        20020,
+        28028,
+        25025
+      ],
+      "query_s": 0.122619,
+      "first_frame_s": 0.158388,
+      "truth": [
+        [
+          2200,
+          16800
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-035",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          4000
+        ],
+        [
+          5000,
+          8000
+        ],
+        [
+          24000,
+          26000
+        ]
+      ],
+      "citation_ms": [
+        1002,
+        5012,
+        24025
+      ],
+      "query_s": 0.125424,
+      "first_frame_s": 0.148683,
+      "truth": [
+        [
+          0,
+          4500
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-036",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          4000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          7000,
+          10000
+        ],
+        [
+          29000,
+          30000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        3000,
+        13000,
+        9000,
+        29000,
+        5000
+      ],
+      "query_s": 0.127724,
+      "first_frame_s": 0.179226,
+      "truth": [
+        [
+          0,
+          15000
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-037",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          4000,
+          5000
+        ],
+        [
+          29000,
+          30000
+        ],
+        [
+          23000,
+          26000
+        ],
+        [
+          27000,
+          28000
+        ],
+        [
+          20000,
+          21000
+        ]
+      ],
+      "citation_ms": [
+        4000,
+        29000,
+        23000,
+        27000,
+        20000
+      ],
+      "query_s": 0.140429,
+      "first_frame_s": 0.181041,
+      "truth": [
+        [
+          24700,
+          31000
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-038",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          20000,
+          27000
+        ],
+        [
+          9000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        25100,
+        11139
+      ],
+      "query_s": 0.115193,
+      "first_frame_s": 0.247937,
+      "truth": [
+        [
+          5600,
+          13200
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-039",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          51000,
+          54150
+        ],
+        [
+          39000,
+          41000
+        ],
+        [
+          46000,
+          47000
+        ]
+      ],
+      "citation_ms": [
+        53000,
+        39000,
+        46000
+      ],
+      "query_s": 0.12567,
+      "first_frame_s": 0.160263,
+      "truth": [
+        [
+          46500,
+          55000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-040",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          7000,
+          11000
+        ],
+        [
+          12000,
+          17000
+        ],
+        [
+          3000,
+          6000
+        ],
+        [
+          28000,
+          30000
+        ]
+      ],
+      "citation_ms": [
+        9046,
+        16071,
+        3086,
+        28097
+      ],
+      "query_s": 0.134677,
+      "first_frame_s": 0.215112,
+      "truth": [
+        [
+          22200,
+          36000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-041",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          2000,
+          3000
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          7000,
+          8000
+        ]
+      ],
+      "citation_ms": [
+        2043,
+        16044,
+        0,
+        7030
+      ],
+      "query_s": 0.125048,
+      "first_frame_s": 0.177138,
+      "truth": [
+        [
+          14500,
+          20000
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-042",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          19000,
+          20000
+        ],
+        [
+          24000,
+          27000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        19004,
+        24083,
+        16055,
+        9010,
+        13106
+      ],
+      "query_s": 0.123355,
+      "first_frame_s": 0.292408,
+      "truth": [
+        [
+          11700,
+          22600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-043",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          17000,
+          18000
+        ],
+        [
+          2000,
+          3000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          28000,
+          30330
+        ],
+        [
+          8000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        17017,
+        2002,
+        19019,
+        30030,
+        10010
+      ],
+      "query_s": 0.122575,
+      "first_frame_s": 0.202151,
+      "truth": [
+        [
+          8900,
+          14300
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-045",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          28000,
+          30770
+        ],
+        [
+          25000,
+          27000
+        ],
+        [
+          6000,
+          7000
+        ]
+      ],
+      "citation_ms": [
+        29000,
+        25000,
+        6000
+      ],
+      "query_s": 0.122349,
+      "first_frame_s": 0.184654,
+      "truth": [
+        [
+          24000,
+          32000
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-047",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          31000,
+          32000
+        ],
+        [
+          18000,
+          22000
+        ],
+        [
+          29000,
+          30000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          7000,
+          8000
+        ]
+      ],
+      "citation_ms": [
+        31000,
+        18000,
+        29000,
+        3000,
+        7000
+      ],
+      "query_s": 0.122352,
+      "first_frame_s": 0.552475,
+      "truth": [
+        [
+          24800,
+          29700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-048",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          25000,
+          33000
+        ],
+        [
+          21000,
+          23000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          4000,
+          5000
+        ]
+      ],
+      "citation_ms": [
+        31016,
+        21001,
+        0,
+        4019
+      ],
+      "query_s": 0.127523,
+      "first_frame_s": 0.329234,
+      "truth": [
+        [
+          4600,
+          9800
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-049",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          4000,
+          10000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          16000,
+          18000
+        ]
+      ],
+      "citation_ms": [
+        7007,
+        12012,
+        17017
+      ],
+      "query_s": 0.143841,
+      "first_frame_s": 0.238701,
+      "truth": [
+        [
+          3000,
+          8900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-050",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          30000,
+          35000
+        ],
+        [
+          20000,
+          24000
+        ],
+        [
+          27000,
+          28000
+        ],
+        [
+          25000,
+          26000
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "citation_ms": [
+        31031,
+        22022,
+        27027,
+        25025,
+        0
+      ],
+      "query_s": 0.11951,
+      "first_frame_s": 0.234811,
+      "truth": [
+        [
+          2500,
+          10600
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-051",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          1000,
+          2000
+        ],
+        [
+          32000,
+          35000
+        ],
+        [
+          20000,
+          22000
+        ],
+        [
+          12000,
+          14000
+        ],
+        [
+          9000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        1027,
+        34010,
+        20087,
+        12098,
+        9016
+      ],
+      "query_s": 0.125624,
+      "first_frame_s": 0.173547,
+      "truth": [
+        [
+          4800,
+          9700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-052",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          3000
+        ],
+        [
+          6000,
+          7000
+        ]
+      ],
+      "citation_ms": [
+        0,
+        6053
+      ],
+      "query_s": 0.121003,
+      "first_frame_s": 0.169083,
+      "truth": [
+        [
+          1900,
+          7400
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-053",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          21000,
+          34000
+        ],
+        [
+          17000,
+          20000
+        ],
+        [
+          3000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        25059,
+        19035,
+        5060
+      ],
+      "query_s": 0.121173,
+      "first_frame_s": 0.22353,
+      "truth": [
+        [
+          20800,
+          36900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-054",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          8000,
+          12000
+        ],
+        [
+          15000,
+          16000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        8024,
+        15053,
+        13065
+      ],
+      "query_s": 0.120624,
+      "first_frame_s": 0.23985,
+      "truth": [
+        [
+          5200,
+          10600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-055",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          26000,
+          31000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          35000,
+          35160
+        ]
+      ],
+      "citation_ms": [
+        28001,
+        12018,
+        0,
+        35032
+      ],
+      "query_s": 0.120192,
+      "first_frame_s": 0.236405,
+      "truth": [
+        [
+          23000,
+          31900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-056",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          3000
+        ],
+        [
+          30000,
+          30280
+        ]
+      ],
+      "citation_ms": [
+        0,
+        30025
+      ],
+      "query_s": 0.125228,
+      "first_frame_s": 0.163306,
+      "truth": [
+        [
+          0,
+          3400
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-057",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          25000,
+          30230
+        ]
+      ],
+      "citation_ms": [
+        27012
+      ],
+      "query_s": 0.147645,
+      "first_frame_s": 0.508369,
+      "truth": [
+        [
+          22900,
+          31000
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-058",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          9000,
+          24000
+        ],
+        [
+          7000,
+          8000
+        ]
+      ],
+      "citation_ms": [
+        18025,
+        7029
+      ],
+      "query_s": 0.120712,
+      "first_frame_s": 0.546098,
+      "truth": [
+        [
+          400,
+          7400
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-060",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          3000,
+          9000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          28000,
+          30000
+        ],
+        [
+          24000,
+          25000
+        ]
+      ],
+      "citation_ms": [
+        7000,
+        19000,
+        29000,
+        24000
+      ],
+      "query_s": 0.305264,
+      "first_frame_s": 0.579245,
+      "truth": [
+        [
+          0,
+          7100
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-062",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          10000,
+          14000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          25000,
+          26000
+        ]
+      ],
+      "citation_ms": [
+        10032,
+        3027,
+        23023,
+        0,
+        25030
+      ],
+      "query_s": 0.123226,
+      "first_frame_s": 0.276194,
+      "truth": [
+        [
+          17100,
+          22300
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-063",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          20000,
+          25800
+        ]
+      ],
+      "citation_ms": [
+        22057
+      ],
+      "query_s": 0.130828,
+      "first_frame_s": 0.228501,
+      "truth": [
+        [
+          19700,
+          26000
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-064",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          7000,
+          8000
+        ],
+        [
+          19000,
+          25000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          32000,
+          33000
+        ]
+      ],
+      "citation_ms": [
+        7007,
+        20020,
+        13013,
+        17017,
+        32032
+      ],
+      "query_s": 0.122444,
+      "first_frame_s": 0.267521,
+      "truth": [
+        [
+          14200,
+          19400
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-065",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          6000,
+          11000
+        ],
+        [
+          13000,
+          15000
+        ],
+        [
+          20000,
+          21000
+        ]
+      ],
+      "citation_ms": [
+        6000,
+        13000,
+        20000
+      ],
+      "query_s": 0.124481,
+      "first_frame_s": 0.258215,
+      "truth": [
+        [
+          1900,
+          14300
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-122",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          15000,
+          18000
+        ],
+        [
+          21000,
+          30050
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          12000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        17000,
+        25000,
+        19000,
+        12000
+      ],
+      "query_s": 0.121089,
+      "first_frame_s": 0.195087,
+      "truth": [
+        [
+          11500,
+          18800
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-066",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          5000,
+          8000
+        ],
+        [
+          27000,
+          28000
+        ],
+        [
+          18000,
+          19000
+        ],
+        [
+          10000,
+          11000
+        ],
+        [
+          3000,
+          4000
+        ]
+      ],
+      "citation_ms": [
+        6000,
+        27000,
+        18000,
+        10000,
+        3000
+      ],
+      "query_s": 0.121354,
+      "first_frame_s": 0.443292,
+      "truth": [
+        [
+          3100,
+          17700
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-067",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          6000,
+          10000
+        ],
+        [
+          11000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        9009,
+        13013
+      ],
+      "query_s": 0.122313,
+      "first_frame_s": 0.375609,
+      "truth": [
+        [
+          4100,
+          11900
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-068",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          6000,
+          9000
+        ],
+        [
+          21000,
+          22000
+        ],
+        [
+          25000,
+          27000
+        ],
+        [
+          12000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        8000,
+        21000,
+        25000,
+        12000
+      ],
+      "query_s": 0.123307,
+      "first_frame_s": 0.197361,
+      "truth": [
+        [
+          3200,
+          10800
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-069",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          1000,
+          8000
+        ],
+        [
+          13000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        6000,
+        13000
+      ],
+      "query_s": 0.121551,
+      "first_frame_s": 0.212099,
+      "truth": [
+        [
+          1400,
+          9400
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-070",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        11094
+      ],
+      "query_s": 0.122812,
+      "first_frame_s": 0.154265,
+      "truth": [
+        [
+          8900,
+          15900
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-103",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          5000,
+          13000
+        ],
+        [
+          0,
+          4000
+        ]
+      ],
+      "citation_ms": [
+        9044,
+        1085
+      ],
+      "query_s": 0.131745,
+      "first_frame_s": 0.210306,
+      "truth": [
+        [
+          0,
+          15400
+        ]
+      ],
+      "evidence": [
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-072",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          19000,
+          26000
+        ],
+        [
+          27000,
+          29000
+        ],
+        [
+          30000,
+          30600
+        ],
+        [
+          14000,
+          17000
+        ]
+      ],
+      "citation_ms": [
+        20000,
+        27000,
+        30000,
+        15000
+      ],
+      "query_s": 0.128335,
+      "first_frame_s": 0.169565,
+      "truth": [
+        [
+          12700,
+          20700
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-073",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          31000,
+          34670
+        ],
+        [
+          19000,
+          30000
+        ]
+      ],
+      "citation_ms": [
+        34000,
+        29000
+      ],
+      "query_s": 0.124947,
+      "first_frame_s": 0.230869,
+      "truth": [
+        [
+          26400,
+          36000
+        ]
+      ],
+      "evidence": [
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-074",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          1000,
+          2000
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          24000,
+          26000
+        ],
+        [
+          10000,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        1004,
+        17031,
+        14019,
+        24024,
+        10004
+      ],
+      "query_s": 0.147404,
+      "first_frame_s": 0.229381,
+      "truth": [
+        [
+          0,
+          3400
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-076",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          26000,
+          27000
+        ],
+        [
+          0,
+          5000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          22000,
+          25000
+        ],
+        [
+          14000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        26000,
+        1000,
+        16000,
+        22000,
+        14000
+      ],
+      "query_s": 0.123616,
+      "first_frame_s": 0.208145,
+      "truth": [
+        [
+          7700,
+          23500
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-077",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          3000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          28000,
+          28100
+        ],
+        [
+          26000,
+          27000
+        ]
+      ],
+      "citation_ms": [
+        1000,
+        23000,
+        28000,
+        26000
+      ],
+      "query_s": 0.118865,
+      "first_frame_s": 0.155454,
+      "truth": [
+        [
+          0,
+          3500
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-078",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          2000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          14000,
+          18000
+        ],
+        [
+          4000,
+          10000
+        ],
+        [
+          11000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        1142,
+        23013,
+        15016,
+        6039,
+        11098
+      ],
+      "query_s": 0.124497,
+      "first_frame_s": 0.156056,
+      "truth": [
+        [
+          20400,
+          26900
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-079",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          25000,
+          28000
+        ],
+        [
+          1000,
+          6000
+        ],
+        [
+          22000,
+          23000
+        ],
+        [
+          18000,
+          19000
+        ],
+        [
+          20000,
+          21000
+        ]
+      ],
+      "citation_ms": [
+        25006,
+        2011,
+        22022,
+        18000,
+        20011
+      ],
+      "query_s": 0.119996,
+      "first_frame_s": 0.465244,
+      "truth": [
+        [
+          20300,
+          25900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-080",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          22000,
+          27260
+        ],
+        [
+          13000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        26026,
+        14014
+      ],
+      "query_s": 0.122312,
+      "first_frame_s": 0.302813,
+      "truth": [
+        [
+          6900,
+          12600
+        ]
+      ],
+      "evidence": [
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-081",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          23000,
+          27000
+        ],
+        [
+          30000,
+          31000
+        ],
+        [
+          10000,
+          12000
+        ],
+        [
+          14000,
+          16000
+        ],
+        [
+          32000,
+          34000
+        ]
+      ],
+      "citation_ms": [
+        25015,
+        30035,
+        10039,
+        15017,
+        33014
+      ],
+      "query_s": 0.155789,
+      "first_frame_s": 0.323914,
+      "truth": [
+        [
+          0,
+          5500
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-082",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          9000,
+          12000
+        ],
+        [
+          1000,
+          3000
+        ],
+        [
+          4000,
+          8000
+        ]
+      ],
+      "citation_ms": [
+        11011,
+        2002,
+        4004
+      ],
+      "query_s": 0.130899,
+      "first_frame_s": 0.170609,
+      "truth": [
+        [
+          500,
+          11000
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-083",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          1000,
+          2000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          6000,
+          10000
+        ],
+        [
+          22000,
+          23000
+        ]
+      ],
+      "citation_ms": [
+        1000,
+        3000,
+        7000,
+        22000
+      ],
+      "query_s": 0.117626,
+      "first_frame_s": 0.192718,
+      "truth": [
+        [
+          0,
+          6300
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-084",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          6000,
+          8000
+        ],
+        [
+          10000,
+          14000
+        ],
+        [
+          34000,
+          35000
+        ],
+        [
+          17000,
+          20000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        7007,
+        12012,
+        34034,
+        17017,
+        15015
+      ],
+      "query_s": 0.123037,
+      "first_frame_s": 0.150114,
+      "truth": [
+        [
+          15500,
+          23700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-085",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          18000,
+          19000
+        ],
+        [
+          0,
+          4000
+        ],
+        [
+          20000,
+          24000
+        ],
+        [
+          12000,
+          14000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        18000,
+        0,
+        22000,
+        12000,
+        15000
+      ],
+      "query_s": 0.12321,
+      "first_frame_s": 0.232884,
+      "truth": [
+        [
+          0,
+          4300
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-086",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          18000,
+          20000
+        ],
+        [
+          14000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        19074,
+        14021
+      ],
+      "query_s": 0.139414,
+      "first_frame_s": 0.554383,
+      "truth": [
+        [
+          16000,
+          22000
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-087",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          29000,
+          32000
+        ],
+        [
+          34000,
+          39000
+        ],
+        [
+          50000,
+          52000
+        ],
+        [
+          6000,
+          8000
+        ],
+        [
+          18000,
+          21000
+        ]
+      ],
+      "citation_ms": [
+        29020,
+        35011,
+        51118,
+        7055,
+        19036
+      ],
+      "query_s": 0.132784,
+      "first_frame_s": 0.21967,
+      "truth": [
+        [
+          20100,
+          44400
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-088",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          5000,
+          8000
+        ],
+        [
+          14000,
+          17000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          18000,
+          19000
+        ],
+        [
+          21000,
+          22000
+        ]
+      ],
+      "citation_ms": [
+        5008,
+        14016,
+        11026,
+        18015,
+        21005
+      ],
+      "query_s": 0.120791,
+      "first_frame_s": 0.161005,
+      "truth": [
+        [
+          11700,
+          22100
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-089",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          18000,
+          23000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          10000,
+          11000
+        ],
+        [
+          4000,
+          7000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        22022,
+        16016,
+        10010,
+        4004,
+        1001
+      ],
+      "query_s": 0.127997,
+      "first_frame_s": 0.203937,
+      "truth": [
+        [
+          16100,
+          21700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-090",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        3000
+      ],
+      "query_s": 0.129417,
+      "first_frame_s": 0.153002,
+      "truth": [
+        [
+          0,
+          14100
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-091",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          6000,
+          9000
+        ],
+        [
+          28000,
+          30000
+        ],
+        [
+          1000,
+          4000
+        ],
+        [
+          39000,
+          39780
+        ]
+      ],
+      "citation_ms": [
+        6000,
+        29000,
+        3000,
+        39000
+      ],
+      "query_s": 0.121393,
+      "first_frame_s": 0.391993,
+      "truth": [
+        [
+          600,
+          7000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-092",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          9000,
+          17000
+        ],
+        [
+          18000,
+          20000
+        ]
+      ],
+      "citation_ms": [
+        11000,
+        19025
+      ],
+      "query_s": 0.153453,
+      "first_frame_s": 0.22986,
+      "truth": [
+        [
+          5700,
+          14700
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-093",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          3000,
+          6000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          12000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        4000,
+        31000,
+        12000
+      ],
+      "query_s": 0.117232,
+      "first_frame_s": 0.26462,
+      "truth": [
+        [
+          18100,
+          27200
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-094",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          25000,
+          26000
+        ],
+        [
+          1000,
+          3000
+        ],
+        [
+          20000,
+          21000
+        ],
+        [
+          28000,
+          30000
+        ]
+      ],
+      "citation_ms": [
+        25021,
+        2040,
+        20025,
+        28018
+      ],
+      "query_s": 0.127098,
+      "first_frame_s": 0.35396,
+      "truth": [
+        [
+          17700,
+          27700
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-095",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          18000,
+          20000
+        ],
+        [
+          4000,
+          8000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        19008,
+        5031,
+        9019,
+        1006
+      ],
+      "query_s": 0.127304,
+      "first_frame_s": 0.210968,
+      "truth": [
+        [
+          0,
+          6400
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-104",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          19000,
+          20000
+        ],
+        [
+          4000,
+          6000
+        ],
+        [
+          7000,
+          10000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        19008,
+        5031,
+        7007,
+        1006
+      ],
+      "query_s": 0.156501,
+      "first_frame_s": 0.288707,
+      "truth": [
+        [
+          0,
+          11500
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-096",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          13000,
+          14540
+        ],
+        [
+          0,
+          3000
+        ]
+      ],
+      "citation_ms": [
+        13000,
+        0
+      ],
+      "query_s": 0.301448,
+      "first_frame_s": 0.583939,
+      "truth": [
+        [
+          0,
+          5600
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-097",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          15000,
+          16000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          20000,
+          21000
+        ],
+        [
+          11000,
+          13000
+        ],
+        [
+          31000,
+          31230
+        ]
+      ],
+      "citation_ms": [
+        15000,
+        9000,
+        20000,
+        12000,
+        31000
+      ],
+      "query_s": 0.126176,
+      "first_frame_s": 0.403582,
+      "truth": [
+        [
+          13700,
+          20400
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-098",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          25000,
+          27000
+        ],
+        [
+          15000,
+          20000
+        ],
+        [
+          29000,
+          30140
+        ]
+      ],
+      "citation_ms": [
+        25019,
+        17025,
+        29033
+      ],
+      "query_s": 0.129654,
+      "first_frame_s": 0.220195,
+      "truth": [
+        [
+          13400,
+          19500
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-099",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          8000,
+          12000
+        ],
+        [
+          1000,
+          2000
+        ],
+        [
+          14000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        10000,
+        1000,
+        14000
+      ],
+      "query_s": 0.121219,
+      "first_frame_s": 0.38894,
+      "truth": [
+        [
+          1000,
+          6400
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-100",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          26000,
+          27000
+        ],
+        [
+          33000,
+          35000
+        ],
+        [
+          30000,
+          32000
+        ],
+        [
+          2000,
+          3000
+        ]
+      ],
+      "citation_ms": [
+        26000,
+        33000,
+        31000,
+        2000
+      ],
+      "query_s": 0.127477,
+      "first_frame_s": 0.206145,
+      "truth": [
+        [
+          28900,
+          35800
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-101",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          7000
+        ],
+        [
+          17000,
+          18000
+        ],
+        [
+          21000,
+          22000
+        ]
+      ],
+      "citation_ms": [
+        1000,
+        17000,
+        21000
+      ],
+      "query_s": 0.123216,
+      "first_frame_s": 0.143014,
+      "truth": [
+        [
+          0,
+          5900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-102",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          2000,
+          10000
+        ]
+      ],
+      "citation_ms": [
+        4033
+      ],
+      "query_s": 0.140901,
+      "first_frame_s": 0.186425,
+      "truth": [
+        [
+          2400,
+          9200
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-105",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          5000
+        ],
+        [
+          6000,
+          11000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        0,
+        8000,
+        13000
+      ],
+      "query_s": 0.156245,
+      "first_frame_s": 0.19578,
+      "truth": [
+        [
+          9800,
+          15700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-106",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          28000,
+          30700
+        ],
+        [
+          25000,
+          26000
+        ],
+        [
+          12000,
+          14000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        28001,
+        25012,
+        13056,
+        16045,
+        1101
+      ],
+      "query_s": 0.127307,
+      "first_frame_s": 0.216896,
+      "truth": [
+        [
+          15700,
+          20400
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-107",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          22000,
+          23000
+        ],
+        [
+          28000,
+          33810
+        ],
+        [
+          25000,
+          26000
+        ]
+      ],
+      "citation_ms": [
+        22000,
+        33000,
+        25000
+      ],
+      "query_s": 0.12371,
+      "first_frame_s": 0.430318,
+      "truth": [
+        [
+          31600,
+          35000
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-109",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          13000,
+          21000
+        ],
+        [
+          22000,
+          23590
+        ],
+        [
+          10000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        18000,
+        23000,
+        10000
+      ],
+      "query_s": 0.148465,
+      "first_frame_s": 0.491058,
+      "truth": [
+        [
+          8900,
+          20300
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-110",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          21000,
+          28000
+        ],
+        [
+          29000,
+          30000
+        ],
+        [
+          35000,
+          37450
+        ],
+        [
+          32000,
+          34000
+        ]
+      ],
+      "citation_ms": [
+        22019,
+        29028,
+        35040,
+        32013
+      ],
+      "query_s": 0.127308,
+      "first_frame_s": 0.185146,
+      "truth": [
+        [
+          18800,
+          23700
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-111",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          14000,
+          19000
+        ],
+        [
+          0,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        15022,
+        1022
+      ],
+      "query_s": 0.12675,
+      "first_frame_s": 0.320831,
+      "truth": [
+        [
+          13800,
+          19800
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-112",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          27000,
+          33140
+        ],
+        [
+          12000,
+          15000
+        ],
+        [
+          25000,
+          26000
+        ]
+      ],
+      "citation_ms": [
+        31000,
+        12000,
+        25000
+      ],
+      "query_s": 0.120461,
+      "first_frame_s": 0.168744,
+      "truth": [
+        [
+          24000,
+          34000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-113",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          24000,
+          30000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          20000,
+          22000
+        ],
+        [
+          10000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        29090,
+        16016,
+        21082,
+        10132
+      ],
+      "query_s": 0.118118,
+      "first_frame_s": 0.24551,
+      "truth": [
+        [
+          0,
+          8300
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-114",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          12000,
+          15000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        13007,
+        1007
+      ],
+      "query_s": 0.118195,
+      "first_frame_s": 0.234535,
+      "truth": [
+        [
+          9400,
+          16400
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-115",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          15000,
+          22000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          11000,
+          13000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          6000,
+          8000
+        ]
+      ],
+      "citation_ms": [
+        18018,
+        23023,
+        11011,
+        9009,
+        6006
+      ],
+      "query_s": 0.146161,
+      "first_frame_s": 0.211267,
+      "truth": [
+        [
+          21400,
+          37600
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-116",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          5000,
+          7000
+        ],
+        [
+          8000,
+          9000
+        ]
+      ],
+      "citation_ms": [
+        5005,
+        8008
+      ],
+      "query_s": 0.145797,
+      "first_frame_s": 0.261266,
+      "truth": [
+        [
+          1800,
+          7800
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-117",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          5000,
+          7000
+        ],
+        [
+          8000,
+          11000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        5047,
+        8052,
+        15022
+      ],
+      "query_s": 0.119452,
+      "first_frame_s": 0.157604,
+      "truth": [
+        [
+          1700,
+          9500
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-118",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          6000
+        ],
+        [
+          7000,
+          9000
+        ]
+      ],
+      "citation_ms": [
+        2002,
+        7007
+      ],
+      "query_s": 0.161576,
+      "first_frame_s": 0.189494,
+      "truth": [
+        [
+          0,
+          6500
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-119",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          7000,
+          9000
+        ],
+        [
+          29000,
+          31000
+        ],
+        [
+          17000,
+          23000
+        ],
+        [
+          1000,
+          3000
+        ],
+        [
+          4000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        8000,
+        30000,
+        19000,
+        2000,
+        4000
+      ],
+      "query_s": 0.121819,
+      "first_frame_s": 0.210543,
+      "truth": [
+        [
+          9300,
+          17600
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-120",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          18000,
+          20000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          10000,
+          12000
+        ],
+        [
+          13000,
+          16000
+        ],
+        [
+          3000,
+          4000
+        ]
+      ],
+      "citation_ms": [
+        18000,
+        22000,
+        11000,
+        15000,
+        3000
+      ],
+      "query_s": 0.123228,
+      "first_frame_s": 0.255895,
+      "truth": [
+        [
+          16800,
+          23800
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-121",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          1000,
+          5000
+        ],
+        [
+          17000,
+          19000
+        ],
+        [
+          8000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        4038,
+        18027,
+        15030
+      ],
+      "query_s": 0.129147,
+      "first_frame_s": 0.219667,
+      "truth": [
+        [
+          0,
+          10100
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-123",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          5000,
+          6000
+        ],
+        [
+          25000,
+          26000
+        ],
+        [
+          8000,
+          11000
+        ],
+        [
+          27000,
+          29000
+        ],
+        [
+          14000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        5027,
+        25014,
+        9000,
+        27000,
+        14027
+      ],
+      "query_s": 0.122664,
+      "first_frame_s": 0.335285,
+      "truth": [
+        [
+          20600,
+          26900
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-124",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        3017
+      ],
+      "query_s": 0.14252,
+      "first_frame_s": 0.162589,
+      "truth": [
+        [
+          0,
+          4500
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-125",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          7000
+        ]
+      ],
+      "citation_ms": [
+        4026
+      ],
+      "query_s": 0.122161,
+      "first_frame_s": 0.152322,
+      "truth": [
+        [
+          0,
+          6400
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-126",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          1000,
+          4000
+        ],
+        [
+          7000,
+          9000
+        ],
+        [
+          14000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        3000,
+        8000,
+        14000
+      ],
+      "query_s": 0.122096,
+      "first_frame_s": 0.217997,
+      "truth": [
+        [
+          0,
+          4600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-127",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          6000
+        ],
+        [
+          9000,
+          14000
+        ],
+        [
+          7000,
+          8000
+        ]
+      ],
+      "citation_ms": [
+        1001,
+        10010,
+        7007
+      ],
+      "query_s": 0.121465,
+      "first_frame_s": 0.150179,
+      "truth": [
+        [
+          0,
+          3900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-128",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          9000,
+          19000
+        ]
+      ],
+      "citation_ms": [
+        18017
+      ],
+      "query_s": 0.12231,
+      "first_frame_s": 0.292118,
+      "truth": [
+        [
+          6300,
+          11700
+        ]
+      ],
+      "evidence": [
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-129",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          2000,
+          4000
+        ],
+        [
+          7000,
+          10000
+        ]
+      ],
+      "citation_ms": [
+        3055,
+        8037
+      ],
+      "query_s": 0.117904,
+      "first_frame_s": 0.244512,
+      "truth": [
+        [
+          7200,
+          12000
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-131",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          21000,
+          22000
+        ],
+        [
+          6000,
+          9000
+        ],
+        [
+          24000,
+          26000
+        ],
+        [
+          30000,
+          31000
+        ],
+        [
+          10000,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        21034,
+        8021,
+        25015,
+        30006,
+        10042
+      ],
+      "query_s": 0.144013,
+      "first_frame_s": 0.181971,
+      "truth": [
+        [
+          15300,
+          24600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-132",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          6000,
+          7000
+        ],
+        [
+          1000,
+          5000
+        ],
+        [
+          25000,
+          28000
+        ],
+        [
+          8000,
+          9000
+        ]
+      ],
+      "citation_ms": [
+        6033,
+        1017,
+        26026,
+        8032
+      ],
+      "query_s": 0.121907,
+      "first_frame_s": 0.382103,
+      "truth": [
+        [
+          0,
+          11200
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-133",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          22000,
+          24000
+        ],
+        [
+          17000,
+          21000
+        ],
+        [
+          25000,
+          27000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        23023,
+        20020,
+        25025,
+        6006,
+        15015
+      ],
+      "query_s": 0.122813,
+      "first_frame_s": 0.24342,
+      "truth": [
+        [
+          24900,
+          30000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-134",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          15000
+        ],
+        [
+          18000,
+          19000
+        ],
+        [
+          16000,
+          17000
+        ]
+      ],
+      "citation_ms": [
+        6000,
+        18000,
+        16000
+      ],
+      "query_s": 0.129493,
+      "first_frame_s": 0.174853,
+      "truth": [
+        [
+          0,
+          15900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-135",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          7000,
+          8000
+        ],
+        [
+          22000,
+          26000
+        ],
+        [
+          20000,
+          21000
+        ],
+        [
+          5000,
+          6000
+        ],
+        [
+          12000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        7028,
+        22029,
+        20036,
+        5035,
+        12064
+      ],
+      "query_s": 0.122289,
+      "first_frame_s": 0.192622,
+      "truth": [
+        [
+          22300,
+          33000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-136",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          16000,
+          21000
+        ]
+      ],
+      "citation_ms": [
+        17000
+      ],
+      "query_s": 0.122029,
+      "first_frame_s": 0.192193,
+      "truth": [
+        [
+          14100,
+          20700
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-137",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          25000,
+          27000
+        ],
+        [
+          20000,
+          24000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          28000,
+          29000
+        ]
+      ],
+      "citation_ms": [
+        26000,
+        23000,
+        31000,
+        28000
+      ],
+      "query_s": 0.128027,
+      "first_frame_s": 0.170592,
+      "truth": [
+        [
+          17000,
+          30700
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-138",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          12000,
+          15000
+        ],
+        [
+          18000,
+          21000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          8000,
+          9000
+        ],
+        [
+          3000,
+          5000
+        ]
+      ],
+      "citation_ms": [
+        14014,
+        20020,
+        23023,
+        8008,
+        4004
+      ],
+      "query_s": 0.127408,
+      "first_frame_s": 0.216722,
+      "truth": [
+        [
+          0,
+          11900
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-139",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          5000
+        ]
+      ],
+      "citation_ms": [
+        4084
+      ],
+      "query_s": 0.157204,
+      "first_frame_s": 0.189114,
+      "truth": [
+        [
+          0,
+          5200
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-140",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          15000,
+          23990
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        20009,
+        13027
+      ],
+      "query_s": 0.116295,
+      "first_frame_s": 0.187417,
+      "truth": [
+        [
+          18600,
+          23700
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-141",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          7000,
+          15000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        14030,
+        16014,
+        5013
+      ],
+      "query_s": 0.126452,
+      "first_frame_s": 0.208112,
+      "truth": [
+        [
+          6700,
+          16400
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-142",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          5000,
+          9000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          17000,
+          18000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        5047,
+        13039,
+        23014,
+        17005,
+        1022
+      ],
+      "query_s": 0.123031,
+      "first_frame_s": 0.219255,
+      "truth": [
+        [
+          6900,
+          11500
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-143",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          26000,
+          31000
+        ],
+        [
+          21000,
+          22000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          19000,
+          20000
+        ]
+      ],
+      "citation_ms": [
+        29022,
+        21013,
+        13003,
+        19002
+      ],
+      "query_s": 0.122163,
+      "first_frame_s": 0.339333,
+      "truth": [
+        [
+          22700,
+          32000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-144",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          21000,
+          26000
+        ],
+        [
+          2000,
+          4000
+        ],
+        [
+          14000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        24030,
+        3062,
+        14045
+      ],
+      "query_s": 0.125863,
+      "first_frame_s": 0.337226,
+      "truth": [
+        [
+          17800,
+          27200
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-145",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          5000,
+          12000
+        ],
+        [
+          25000,
+          26000
+        ],
+        [
+          19000,
+          20000
+        ]
+      ],
+      "citation_ms": [
+        9010,
+        25020,
+        19025
+      ],
+      "query_s": 0.156641,
+      "first_frame_s": 0.436279,
+      "truth": [
+        [
+          4700,
+          18200
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-146",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          16000,
+          17530
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          10000,
+          12000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        17017,
+        13013,
+        10010,
+        5005
+      ],
+      "query_s": 0.121,
+      "first_frame_s": 0.168768,
+      "truth": [
+        [
+          14000,
+          18000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-147",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          2000
+        ],
+        [
+          5000,
+          8000
+        ],
+        [
+          3000,
+          4000
+        ]
+      ],
+      "citation_ms": [
+        1033,
+        7022,
+        3029
+      ],
+      "query_s": 0.122423,
+      "first_frame_s": 0.153352,
+      "truth": [
+        [
+          0,
+          8500
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-148",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        4019
+      ],
+      "query_s": 0.123002,
+      "first_frame_s": 0.153929,
+      "truth": [
+        [
+          0,
+          14500
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "diagnostic": null,
+      "name": "sta-149",
+      "method": "vidxp_scene",
+      "task": "description",
+      "predictions": [
+        [
+          0,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        1143
+      ],
+      "query_s": 0.121739,
+      "first_frame_s": 0.148808,
+      "truth": [
+        [
+          16800,
+          30400
+        ]
+      ],
+      "evidence": [
+        false
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "method": "vidxp_scene",
+      "task": "description",
+      "metrics": {
+        "groups": 150,
+        "gold": 150,
+        "reported": 500,
+        "tp": 50,
+        "fp": 450,
+        "fn": 100,
+        "precision": 0.1,
+        "recall": 0.333333,
+        "matched_iou": 0.70344,
+        "iou_per_reference": 0.23448,
+        "mean_best_iou_at_1": 0.308724,
+        "supported_fraction": 0.098
+      }
+    }
+  ],
+  "corpus": {
+    "split": "charades-sta-test-small",
+    "revision": "64f4545c5c6d15e0983ca50d7af0ec3282b79e33",
+    "labels_sha256": "1ad4fbe39e819761c7b456fb30650ed8a2f3cd64b38e1043fdf2066e1ca8911e",
+    "videos_sha256": "434b2388e356342c3cda766bdda810d48413fadd2235ff63cd65a9a54d025808",
+    "videos": {
+      "sta-000": "WM2J7.mp4",
+      "sta-001": "FAO7J.mp4",
+      "sta-002": "KCRQU.mp4",
+      "sta-003": "SW5TC.mp4",
+      "sta-004": "4BEZX.mp4",
+      "sta-005": "VU996.mp4",
+      "sta-006": "JVLAZ.mp4",
+      "sta-007": "NBKCK.mp4",
+      "sta-008": "F66WG.mp4",
+      "sta-009": "SVIXG.mp4",
+      "sta-010": "CG83G.mp4",
+      "sta-011": "A3XXB.mp4",
+      "sta-012": "P8G8V.mp4",
+      "sta-013": "K8OB6.mp4",
+      "sta-014": "874F1.mp4",
+      "sta-015": "E002I.mp4",
+      "sta-016": "LFPWI.mp4",
+      "sta-017": "BFH78.mp4",
+      "sta-018": "RKJ0C.mp4",
+      "sta-019": "PAW5E.mp4",
+      "sta-020": "QQMY8.mp4",
+      "sta-021": "C1DK7.mp4",
+      "sta-022": "OZ02A.mp4",
+      "sta-023": "DCRI5.mp4",
+      "sta-024": "XRG9K.mp4",
+      "sta-025": "UOZES.mp4",
+      "sta-026": "HXUI5.mp4",
+      "sta-027": "PXY5Q.mp4",
+      "sta-028": "WM6RQ.mp4",
+      "sta-029": "XSVLL.mp4",
+      "sta-030": "V1WN7.mp4",
+      "sta-031": "P8G8V.mp4",
+      "sta-032": "TZ9FE.mp4",
+      "sta-033": "MA6GY.mp4",
+      "sta-034": "BZ5N5.mp4",
+      "sta-035": "ZPRJH.mp4",
+      "sta-036": "C46TD.mp4",
+      "sta-037": "3YQE2.mp4",
+      "sta-038": "UQJ5W.mp4",
+      "sta-039": "CIUVA.mp4",
+      "sta-040": "T63X2.mp4",
+      "sta-041": "UMTLM.mp4",
+      "sta-042": "TFWNO.mp4",
+      "sta-043": "WD35N.mp4",
+      "sta-044": "XRG9K.mp4",
+      "sta-045": "J6JNK.mp4",
+      "sta-046": "VU996.mp4",
+      "sta-047": "BYP85.mp4",
+      "sta-048": "BI6Y4.mp4",
+      "sta-049": "X8JVY.mp4",
+      "sta-050": "G30NS.mp4",
+      "sta-051": "120YL.mp4",
+      "sta-052": "0WYBK.mp4",
+      "sta-053": "OWRDE.mp4",
+      "sta-054": "30K2N.mp4",
+      "sta-055": "3LN8C.mp4",
+      "sta-056": "VXJS4.mp4",
+      "sta-057": "0O6RK.mp4",
+      "sta-058": "UR5TU.mp4",
+      "sta-059": "VU996.mp4",
+      "sta-060": "URK3G.mp4",
+      "sta-061": "RKJ0C.mp4",
+      "sta-062": "7V4NJ.mp4",
+      "sta-063": "LLE9B.mp4",
+      "sta-064": "C6INR.mp4",
+      "sta-065": "O1LMX.mp4",
+      "sta-066": "BO12I.mp4",
+      "sta-067": "12XD3.mp4",
+      "sta-068": "TESF6.mp4",
+      "sta-069": "YMJ6E.mp4",
+      "sta-070": "ZNQVC.mp4",
+      "sta-071": "E002I.mp4",
+      "sta-072": "ATV2F.mp4",
+      "sta-073": "YOCRB.mp4",
+      "sta-074": "1F706.mp4",
+      "sta-075": "UOZES.mp4",
+      "sta-076": "UKSCV.mp4",
+      "sta-077": "BEAAA.mp4",
+      "sta-078": "U502L.mp4",
+      "sta-079": "VXZBA.mp4",
+      "sta-080": "DUSJO.mp4",
+      "sta-081": "NB0IB.mp4",
+      "sta-082": "RVVDR.mp4",
+      "sta-083": "7IPW7.mp4",
+      "sta-084": "1FIGA.mp4",
+      "sta-085": "WKVWF.mp4",
+      "sta-086": "TNDT2.mp4",
+      "sta-087": "QMHK8.mp4",
+      "sta-088": "EZRQW.mp4",
+      "sta-089": "14HG1.mp4",
+      "sta-090": "X817Z.mp4",
+      "sta-091": "VFAE3.mp4",
+      "sta-092": "3VH9O.mp4",
+      "sta-093": "DAA3F.mp4",
+      "sta-094": "MZ3X9.mp4",
+      "sta-095": "RX7TC.mp4",
+      "sta-096": "OB660.mp4",
+      "sta-097": "URAIM.mp4",
+      "sta-098": "PTAZ9.mp4",
+      "sta-099": "H608V.mp4",
+      "sta-100": "D01MJ.mp4",
+      "sta-101": "1NJOQ.mp4",
+      "sta-102": "KJRR9.mp4",
+      "sta-103": "ZNQVC.mp4",
+      "sta-104": "RX7TC.mp4",
+      "sta-105": "48XER.mp4",
+      "sta-106": "51N2C.mp4",
+      "sta-107": "OQ54Y.mp4",
+      "sta-108": "LFPWI.mp4",
+      "sta-109": "Y44TV.mp4",
+      "sta-110": "4BIMI.mp4",
+      "sta-111": "8SXHK.mp4",
+      "sta-112": "36T5X.mp4",
+      "sta-113": "9O0NP.mp4",
+      "sta-114": "F3M1Q.mp4",
+      "sta-115": "NBMH9.mp4",
+      "sta-116": "ZX37G.mp4",
+      "sta-117": "GH19N.mp4",
+      "sta-118": "ZF7YA.mp4",
+      "sta-119": "VAV4C.mp4",
+      "sta-120": "735W9.mp4",
+      "sta-121": "OPSF8.mp4",
+      "sta-122": "O1LMX.mp4",
+      "sta-123": "F1LTO.mp4",
+      "sta-124": "KWHPI.mp4",
+      "sta-125": "YLEEO.mp4",
+      "sta-126": "U2AO1.mp4",
+      "sta-127": "OE243.mp4",
+      "sta-128": "S444Y.mp4",
+      "sta-129": "2AG8W.mp4",
+      "sta-130": "4BEZX.mp4",
+      "sta-131": "GG3K5.mp4",
+      "sta-132": "95GB4.mp4",
+      "sta-133": "AFCDN.mp4",
+      "sta-134": "X9M5B.mp4",
+      "sta-135": "OHOFG.mp4",
+      "sta-136": "X37P1.mp4",
+      "sta-137": "LLQBB.mp4",
+      "sta-138": "ZZ4GP.mp4",
+      "sta-139": "CQ435.mp4",
+      "sta-140": "4PEL7.mp4",
+      "sta-141": "17P5V.mp4",
+      "sta-142": "FQS7O.mp4",
+      "sta-143": "JDZV7.mp4",
+      "sta-144": "YQT32.mp4",
+      "sta-145": "PC7H2.mp4",
+      "sta-146": "6TC5G.mp4",
+      "sta-147": "OVFR0.mp4",
+      "sta-148": "4CAB5.mp4",
+      "sta-149": "W8CWW.mp4"
+    }
+  },
+  "job_id": 153435389184
+}

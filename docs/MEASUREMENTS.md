@@ -1,0 +1,172 @@
+# Event Lens measurements
+
+Rebuild these tables with `python -m bench.report` from the checked-in [numeric evidence](results). Read the [protocol](../bench/PROTOCOL.md) for inputs, model revisions, timing boundaries, failed attempts and label provenance. These are separate experiments. Do not pool their queries.
+
+## What changed the result
+
+On the 150 independent description queries, the Event Lens visual ranker hit **27** reference intervals, the one-frame-per-second control hit **28** and VidXP scene hit **50**. General visual descriptions need review. Open a candidate and check its evidence before treating it as a confirmed event.
+
+On the generated signal sequences, enforcing order removed **12 false positives**. Indexing preserved all the same intervals as a fresh decode. The gain from persistence was avoiding repeat analysis when changing the rule.
+
+## How to read the tables
+
+A hit is a one-to-one assignment with temporal intersection over union (IoU) of at least 0.50. Extra results, including duplicates, count against precision. Missing results count against recall. Hit IoU averages matched pairs. IoU per reference assigns zero to misses. Top 1 IoU uses the first return, even below the threshold. A dash is undefined or unavailable.
+
+Public citation support requires a hit with an actual returned evidence timestamp inside its **assigned** reference. We show that count over all results. This tests temporal support only. It does not verify the content of a frame, the words in a transcript or human judgments of explanation quality. Methods without citation points receive no fabricated evidence score.
+
+The query median includes empty returns. First-frame latency includes search plus decoding the first proposed position as JPEG, among nonempty returns only. It is a proxy for access to a frame. The [desktop test](#desktop-playback) separately measures when a real player is ready. p50 and p95 denote the median and 95th percentile.
+
+## Independent description test
+
+All 150 queries from a [published Charades-STA test subset](https://huggingface.co/datasets/jwnt4/charades-sta-test/tree/64f4545c5c6d15e0983ca50d7af0ec3282b79e33) cover 138 recordings and 4,165.01 seconds of unique video. The systems never receive the target times. The subset was held out from application development. Training exposure for pretrained models is unknown. Only the annotated target video is searched for each query.
+
+| Method | Hits / results | Precision | Recall | Hit IoU | IoU / ref | Top 1 IoU | Cited hits / results |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Event Lens · visual ranking | 27/610 | 0.044 | 0.180 | 0.677 | 0.122 | 0.174 | 26/610 |
+| CLIP · one frame/s | 28/610 | 0.046 | 0.187 | 0.671 | 0.125 | 0.174 | 27/610 |
+| Whisper · word overlap | 1/34 | 0.029 | 0.007 | 0.753 | 0.005 | 0.024 | 1/34 |
+| Frame + transcript | 28/607 | 0.046 | 0.187 | 0.660 | 0.123 | 0.175 | 27/607 |
+| VidXP · scene | 50/500 | 0.100 | 0.333 | 0.703 | 0.234 | 0.309 | 49/500 |
+
+| Method | Queries with results | Query p50 ms | First frame p50 ms | First frame p95 ms |
+| --- | --- | --- | --- | --- |
+| Event Lens · visual ranking | 150/150 | 5.8 | 89.2 | 287.1 |
+| CLIP · one frame/s | 150/150 | 5.7 | 90.7 | 290.0 |
+| Whisper · word overlap | 27/150 | 0.8 | 64.4 | 334.5 |
+| Frame + transcript | 150/150 | 5.8 | 90.4 | 298.3 |
+| VidXP · scene | 150/150 | 123.3 | 215.9 | 490.7 |
+
+### Resource cost on the description set
+
+| System and raw measurements | Setup s | Index s | Media / time | App MiB | Process tree MiB |
+| --- | --- | --- | --- | --- | --- |
+| [Event Lens + frame and speech controls](results/charades-lens.json) | 12.1 | 403.19 | 10.33× | 545.5 | 688.3 |
+| [VidXP scene](results/charades-vidxp.json) | 22.1 | 2393.60 | 1.74× | 1,984.7 | 2,260.4 |
+
+Event Lens reported 387 ms of uncovered time in 4,165.01 seconds. Decode coverage describes availability to the detector. It is not recall. Other systems do not expose a comparable gap ledger. [First pass and timestamp repair](../bench/PROTOCOL.md#held-out-descriptions).
+
+All public adapters ran on separate hosted Linux CPU jobs. Hardware, models, throughput and sampling differ. App memory is the sampled peak Python process RSS. Process-tree RSS sums the parent and children every 200 ms and may count shared pages twice. Both include evaluation code. Model setup includes initialization and fetching where needed. The Event Lens benchmark enables signals, speech and scene indexing. The frame, word-overlap and late-fusion controls share that index. Their separate indexing times are unknown. VidXP runs its CPU [scene and action implementations](https://github.com/grayhatdevelopers/vidxp/tree/3acd301a75dd5e17da4c8b1fd83a945a6f78f649) independently. These timings cannot isolate an algorithmic speed advantage.
+
+## Initial public pilot
+
+Do not use this small pilot to select a winner. The first comparison used one QVHighlights description and six motion queries from a different source. The visual-only native video models receive the full video through their processors with a 32-frame sampling request, without a transcript or stored index.
+
+### One QVHighlights description
+
+The [Moment-DETR example](https://github.com/jayleicn/moment_detr/tree/b7e553ac3b0c898ee6b85e03ee507c064eab89ca/run_on_video/example) has one external reference spanning seconds 106–122. The frame control's top interval was closer than the Event Lens candidate. Direct Qwen returned one interval and met the overlap threshold.
+
+| Method | Hits / results | Precision | Recall | Hit IoU | IoU / ref | Top 1 IoU | Cited hits / results |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Event Lens · visual ranking | 1/5 | 0.200 | 1.000 | 0.882 | 0.882 | 0.882 | 1/5 |
+| CLIP · one frame/s | 1/5 | 0.200 | 1.000 | 0.938 | 0.938 | 0.938 | 1/5 |
+| Whisper · word overlap | 0/5 | 0.000 | 0.000 | — | 0.000 | 0.067 | 0/5 |
+| Frame + transcript | 0/5 | 0.000 | 0.000 | — | 0.000 | 0.400 | 0/5 |
+| VidXP · scene | 1/5 | 0.200 | 1.000 | 0.889 | 0.889 | 0.889 | 1/5 |
+| VidXP · action | 1/5 | 0.200 | 1.000 | 0.500 | 0.500 | 0.500 | — |
+| Qwen3-VL-2B · direct | 1/1 | 1.000 | 1.000 | 0.653 | 0.653 | 0.653 | — |
+| SmolVLM2-256M · direct | 0/0 | — | 0.000 | — | 0.000 | 0.000 | — |
+
+| Method | Queries with results | Query p50 ms | First frame p50 ms | First frame p95 ms |
+| --- | --- | --- | --- | --- |
+| Event Lens · visual ranking | 1/1 | 12.8 | 56.1 | 56.1 |
+| CLIP · one frame/s | 1/1 | 9.9 | 35.2 | 35.2 |
+| Whisper · word overlap | 1/1 | 1.4 | 68.9 | 68.9 |
+| Frame + transcript | 1/1 | 8.1 | 34.6 | 34.6 |
+| VidXP · scene | 1/1 | 74.7 | 97.4 | 97.4 |
+| VidXP · action | 1/1 | 101.1 | 123.0 | 123.0 |
+| Qwen3-VL-2B · direct | 1/1 | 40,007.5 | 40,040.5 | 40,040.5 |
+| SmolVLM2-256M · direct | 0/1 | 65,651.0 | — | — |
+
+### Six image-plane motion queries
+
+Three [OpenCV sequences](https://github.com/opencv/opencv_extra/tree/8044e5099303044e14312b13557c0da98a379bee/testdata/cv/tracking) have external box annotations. Movement of the annotated center by at least 5% of the frame width in a second defines a positive cell. The 25 merged intervals are derived labels. They do not establish human judgments of deliberate actions.
+
+| Method | Hits / results | Precision | Recall | Hit IoU | IoU / ref | Top 1 IoU | Cited hits / results |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Event Lens · motion rule | 7/19 | 0.368 | 0.280 | 0.738 | 0.207 | 0.167 | 7/19 |
+| CLIP · one frame/s | 4/27 | 0.148 | 0.160 | 0.625 | 0.100 | 0.139 | 3/27 |
+| VidXP · scene | 2/22 | 0.091 | 0.080 | 0.750 | 0.060 | 0.147 | 2/22 |
+| VidXP · action | 0/24 | 0.000 | 0.000 | — | 0.000 | 0.104 | — |
+| Qwen3-VL-2B · direct | 1/4 | 0.250 | 0.040 | 1.000 | 0.040 | 0.244 | — |
+| SmolVLM2-256M · direct | 0/0 | — | 0.000 | — | 0.000 | 0.000 | — |
+
+| Method | Queries with results | Query p50 ms | First frame p50 ms | First frame p95 ms |
+| --- | --- | --- | --- | --- |
+| Event Lens · motion rule | 4/6 | 3.1 | 38.7 | 62.0 |
+| CLIP · one frame/s | 6/6 | 5.0 | 54.5 | 61.5 |
+| VidXP · scene | 6/6 | 64.9 | 102.1 | 120.7 |
+| VidXP · action | 6/6 | 105.1 | 141.4 | 149.5 |
+| Qwen3-VL-2B · direct | 4/6 | 29,929.4 | 34,253.4 | 38,642.0 |
+| SmolVLM2-256M · direct | 0/6 | 65,378.7 | — | — |
+
+### Pilot resource cost
+
+| System and raw measurements | Setup s | Index s | Media / time | App MiB | Process tree MiB |
+| --- | --- | --- | --- | --- | --- |
+| [Event Lens + frame and speech controls](results/public-lens.json) | 14.0 | 22.97 | 10.76× | 540.7 | 652.6 |
+| [VidXP scene](results/public-vidxp.json) | 15.1 | 50.94 | 4.85× | 1,686.3 | 2,081.5 |
+| [VidXP action](results/public-vidxp-action.json) | 16.2 | 440.73 | 0.56× | 3,297.7 | 3,297.7 |
+| [Qwen3-VL-2B](results/public-qwen.json) | 26.7 | — | — | 8,372.3 | 8,422.9 |
+| [SmolVLM2-256M](results/public-smolvlm2.json) | 15.2 | — | — | 6,843.8 | 6,843.8 |
+
+An initial prompt caused SmolVLM2 to repeat sample numbers. The [invalid control](results/public-prompt-control.json) remains available. The two later direct-video runs used a neutral prompt. The pilot labels were known before adding those follow-ups. The subsequent Charades experiment used the frozen neutral prompt.
+
+## Sequence rules and indexing
+
+Six generated sources test the same two timing limits at 0.77×, 1×, 1.17×, 1.33×, 1.81× and 2.37×. The speeds vary the physical delay, so the expected set also changes. The 12 query groups share recordings. The fixture generator supplies the labels. [Cases](results/temporal-cases.json) · [Totals](results/temporal-macos.json).
+
+| Condition | Hits / results | Precision | Recall | Hit IoU | IoU / ref | Supported fraction |
+| --- | --- | --- | --- | --- | --- | --- |
+| Indexed rule | 18/18 | 1.000 | 1.000 | 0.977 | 0.977 | 1.000 |
+| Uncached rule | 18/18 | 1.000 | 1.000 | 0.977 | 0.977 | 1.000 |
+| Simulated stream | 18/18 | 1.000 | 1.000 | 0.977 | 0.977 | 1.000 |
+| Order removed | 18/30 | 0.600 | 1.000 | 0.977 | 0.977 | — |
+
+14 of 18 expected pairs crossed transaction boundaries. Indexed retrieval, an uncached pass for each rule and simulated streaming returned identical interval endpoints. The unordered control pairs a tone with the closest eligible flash on either side. Generated evidence support requires both specific modalities, each onset within 100 ms and each observation ready by the alert decision.
+
+On macOS arm64, 119.84 seconds of unique video took 146.20 seconds to index. The 12 warm searches together took 1.706 seconds, excluding playback. Two full uncached queries per recording took 248.98 seconds. Median warm search through first-frame decode was 1,282.3 ms. Peak sampled application RSS was 47.4 MiB. These wall times include unrelated host load.
+
+## Desktop playback
+
+The [installer measurements](results/desktop.json) come from fresh source installations. The first click generates and indexes the 24-second signal sample. The first timer stops on the player's `canplay` event. The second starts on the second result click and stops on `seeked` in the already-open recording. Both are single observations. They exclude the one-time software and model downloads.
+
+| Window and job | Sample to playable ms | Second match seek ms | Playback |
+| --- | --- | --- | --- |
+| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49805149784/job/153447208259) | 2418 | 149 | MP4 |
+| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49805149784/job/153447209243) | 1466 | 3 | WebM |
+| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49805149784/job/153447208884) | 2419 | 42 | MP4 |
+
+The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. Windows rejected Python socket connections during inference. The Windows guard does not rule out native-library connections. No OS-wide network trace was collected.
+
+## Two-hour indexing
+
+| Index · raw data | fps | Frames | Seconds | Rate | Coverage | Gap ms | App MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Mac · first](results/long-macos.json) | 3.99 | 28,726 | 2865.7 | 2.51× | 99.9911% | 640 | 45.0 |
+| [Mac · revised](results/long-revised-macos.json) | 3.99 | 28,726 | 1262.1 | 5.71× | 99.9911% | 640 | 45.8 |
+
+Both Mac runs decoded the same repeated 4 fps signal fixture from scratch. Each found 300 short pairs and reported the 640 ms uncovered tail. The revised run overlapped simulated capture. The results are sensitive to machine load. Mac memory excludes FFmpeg and the webview because the process-tree sampler lacked access.
+
+## Sustained simulated capture
+
+Each Mac arm64 run offered one hour of 10 fps JPEG and 16 kHz PCM from a repeating 24.2-second file to the in-process capture API. CPU signal detection, 100 ms batches, a 1.5-second overflow threshold and five retained clips were used. This exercises the application without physical sensors. The benchmark is synthetic. Zero false alerts here says little about field reliability.
+
+| Run · summary | Hits / expected | Precision | Recall | False / h | Dropped | Lost % | App MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Initial, concurrent index](results/capture-first-loaded.json) | 13/149 | 1.000 | 0.087 | 0.000 | 2,329.7 s | 64.714% | 55.1 |
+| [Revised, capture alone](results/capture-revised.json) | 148/149 | 1.000 | 0.993 | 0.000 | 12.1 s | 0.336% | 54.0 |
+| [Revised, concurrent index](results/capture-revised-loaded.json) | 145/149 | 1.000 | 0.973 | 0.000 | 46.6 s | 1.294% | 34.5 |
+
+| Run · event records | Alert p50 ms | Alert p95 ms | File p50 s | File p95 s | Lost packets | Peak backlog ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Initial, concurrent index](results/alerts/first-loaded.json) | 838 | 1391 | 3.00 | 4.58 | 69891 | 2464 |
+| [Revised, capture alone](results/alerts/revised.json) | 161 | 527 | 4.01 | 7.99 | 363 | 4127 |
+| [Revised, concurrent index](results/alerts/revised-loaded.json) | 118 | 919 | 2.25 | 67.96 | 1398 | 3910 |
+
+Alert delay starts at the scheduled flash that makes the rule decidable and ends at the event callback. It includes delivery and processing time. File latency starts at the same instant and ends at the first poll that finds an MP4. It does not measure first paint. A clip can be delayed even when the alert is timely. Dropped time is the union of reported gaps. False alerts per hour use offered source time, including drops.
+
+The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. Load and indexing duration differed, so these are engineering observations rather than a controlled causal effect.
+
+## Reproduce
+
+Follow the [evaluation protocol](../bench/PROTOCOL.md) and the [verification notes](EVIDENCE.md). Use `python -m pytest tests/test_comparisons.py tests/test_measurements.py` to rescore without media or model downloads. All timings are observations of the recorded jobs. They are not service guarantees.

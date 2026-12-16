@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -74,6 +75,32 @@ def collect(records):
     return data
 
 
+def log_blocks(text):
+    # The annotations endpoint may truncate a long message at 4 KiB.
+    # The evaluator also emits each unabridged block on its own log line.
+    pattern = r'^\S+Z\s+(\{"digest":"[0-9a-f]{64}","offset":\d+,"block":"[A-Za-z0-9+/=]+"\})\s*$'
+    return [json.loads(m) for m in re.findall(pattern, text, re.MULTILINE)]
+
+
+def get_records(repo, check):
+    base = f"repos/{repo}"
+    lines = subprocess.check_output(
+        [
+            "gh",
+            "api",
+            f"{base}/check-runs/{check}/annotations",
+            "--jq",
+            '.[]|select(.title=="Public evaluation")|.message',
+        ],
+        text=True,
+    ).splitlines()
+    try:
+        return [json.loads(line) for line in lines if line.strip()]
+    except json.JSONDecodeError:
+        logs = subprocess.check_output(["gh", "api", f"{base}/actions/jobs/{check}/logs"], text=True)
+        return log_blocks(logs)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("check", type=int)
@@ -83,18 +110,10 @@ def main():
     args = p.parse_args()
     if args.from_jsonl:
         lines = args.from_jsonl.read_text().splitlines()
+        records = [json.loads(line) for line in lines if line.strip()]
     else:
-        lines = subprocess.check_output(
-            [
-                "gh",
-                "api",
-                f"repos/{args.repo}/check-runs/{args.check}/annotations",
-                "--jq",
-                '.[]|select(.title=="Public evaluation")|.message',
-            ],
-            text=True,
-        ).splitlines()
-    data = collect([json.loads(line) for line in lines if line.strip()])
+        records = get_records(args.repo, args.check)
+    data = collect(records)
     data["job_id"] = args.check
     args.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     print(args.out, data["system"], len(data["cases"]), "verified cases")

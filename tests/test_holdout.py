@@ -4,6 +4,7 @@ import zipfile
 import pytest
 
 from bench import charades
+from bench.collect import log_blocks
 
 
 def test_held_out_times_do_not_go_to_models(tmp_path, monkeypatch):
@@ -30,3 +31,7 @@ def test_score_roundtrip():
     assert charades.unpack(json.loads(json.dumps(parts[::-1]))) == payload
     with pytest.raises(ValueError):
         charades.unpack(parts[1:])
+    recorded = "\n".join(
+        "2026-12-16T12:57:00.4869600Z " + json.dumps(p, separators=(",", ":")) for p in parts
+    )
+    assert charades.unpack(log_blocks(recorded)) == payload

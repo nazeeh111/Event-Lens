@@ -122,7 +122,7 @@ def chunks(outcome):
     """A compressed, checksummed copy of numeric results for the check log."""
     raw = json.dumps(outcome, separators=(",", ":"), allow_nan=False).encode("utf8")
     data = base64.b64encode(zlib.compress(raw, level=9)).decode("ascii")
-    size = max(6000, (len(data) + 6) // 7)
+    size = max(3850, (len(data) + 6) // 7)
     checksum = hashlib.sha256(raw).hexdigest()
     for index in range(0, len(data), size):
         yield dict(digest=checksum, offset=index, block=data[index : index + size])
