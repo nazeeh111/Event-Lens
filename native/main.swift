@@ -244,13 +244,13 @@ final class Desktop: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWith
     private func verify(_ step:Int,_ tries:Int) {
         guard let dir=smokeFolder else {return}
         if tries>300 {
-            self.view.evaluateJavaScript("document.querySelector('#toast')?.textContent || document.body.innerText.slice(0,450)") { text,_ in
+            self.view.evaluateJavaScript("['toast','answer','reply','job','processor','stats'].map(id=>document.getElementById(id)?.innerText).join(' · ').slice(0,700)") { text,_ in
                 self.fail("Desktop check timed out at step "+String(step)+" · "+String(describing:text))
             }
             return
         }
         let checks=[
-            "document.querySelectorAll('#steps .step').length===2 && !!document.querySelector('#demo')",
+            "document.querySelectorAll('#steps .step').length===2 && document.getElementById('processor').textContent.includes('5 models')",
             "document.querySelectorAll('#results .hit').length===1 && document.querySelectorAll('#citations button').length===2",
             "document.querySelectorAll('#results .hit').length===2 && document.querySelector('#player').videoWidth>0",
             "document.querySelector('#player').currentTime>0.5 && document.querySelectorAll('#reply .hit').length===4"
@@ -277,7 +277,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWith
                 return
             }
             let actions=[
-                "if(!document.getElementById('welcome').hidden){document.getElementById('apply').click()}else{document.getElementById('demo').click()}",
+                "if (!document.getElementById('welcome').hidden) document.getElementById('demo').click()",
                 "document.getElementById('max').value=5;document.getElementById('max').dispatchEvent(new Event('input'));document.getElementById('apply').click()",
                 "document.getElementById('player').muted=true;document.getElementById('playRange').click();document.querySelector('[data-tab=answers]').click();document.getElementById('askForm').requestSubmit()"
             ]
