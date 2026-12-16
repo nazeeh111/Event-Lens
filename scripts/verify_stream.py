@@ -11,13 +11,18 @@ from pathlib import Path
 import numpy as np
 import webview
 
+from bench.endurance import Monitor
 from eventlens import media
 from eventlens.server import Server
 
 
 def run(cycles):
     assert 1 <= cycles <= 180
-    with tempfile.TemporaryDirectory() as d, Server(Path(d) / "desk").launch() as server:
+    with (
+        Monitor() as resources,
+        tempfile.TemporaryDirectory() as d,
+        Server(Path(d) / "desk").launch() as server,
+    ):
         duration = 20 * cycles
         win = webview.create_window(
             "Event Lens generated camera test", server.url, width=1300, height=870
@@ -71,12 +76,24 @@ def run(cycles):
                 monitor = server.app.monitor
                 monitor.notify = events.append
                 tick = time.monotonic()
+                checkpoint = 60000
                 read("document.querySelector('[data-view=search]').click()")
                 jswait("!document.getElementById('globalStop').hidden")
                 while True:
                     stamp = read("Math.floor(window.lensFixture.elapsed*1000)")
                     if stamp >= duration * 1000 - 100:
                         break
+                    if stamp >= checkpoint:
+                        info = monitor.status()
+                        print(
+                            "Observed",
+                            stamp,
+                            info["alerts"],
+                            info["gap_count"],
+                            resources.info(),
+                            flush=True,
+                        )
+                        checkpoint += 60000
                     if monitor.done or time.monotonic() - tick > duration + 30:
                         raise RuntimeError("Generated camera stalled")
                     time.sleep(0.25)
@@ -129,11 +146,16 @@ def run(cycles):
                     if events
                     else [],
                     evidence_errors=final["evidence_errors"],
+                    resources=resources.info(),
                     occurrences=[
                         [e["start"], e["end"], e["decision"], e["wall_delay_ms"]] for e in events
                     ],
                 )
                 Path("camera-result.json").write_text(json.dumps(metric, indent=2) + "\n")
+                print(
+                    "Generated observations " + json.dumps(metric["occurrences"], separators=(",", ":")),
+                    flush=True,
+                )
                 print(
                     "::notice title=Generated capture::"
                     + json.dumps({k: v for k, v in metric.items() if k != "occurrences"}),

@@ -23,6 +23,8 @@ jobs:
       - name: Set up the desktop CPU profile
         run: |
           sh install.sh --signal
+          uvtool="$(command -v uv || echo .runtime/uv)"
+          "$uvtool" pip install --python .runtime/app/bin/python psutil
           sudo apt-get update -q
           sudo apt-get install -y -q xvfb xauth libegl1 libopengl0 libnss3 libxkbcommon0 libxcb-xinerama0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xkb1
       - name: Exercise an explicit start with only synthetic devices on loopback
@@ -31,7 +33,7 @@ jobs:
           sudo unshare --net -- bash -ceu '
             ip link set lo up
             test "$(ip -o link show | wc -l)" = 1
-            exec setpriv --reuid "$1" --regid "$2" --clear-groups env HOME="$3" EVENT_LENS_HOME="$4" PYWEBVIEW_GUI=qt QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu --autoplay-policy=no-user-gesture-required" xvfb-run -a .runtime/app/bin/python scripts/verify_stream.py --cycles "$5"
+            exec setpriv --reuid "$1" --regid "$2" --clear-groups env HOME="$3" EVENT_LENS_HOME="$4" PYWEBVIEW_GUI=qt QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu --autoplay-policy=no-user-gesture-required" xvfb-run -a .runtime/app/bin/python -m scripts.verify_stream --cycles "$5"
           ' _ "$(id -u)" "$(id -g)" "$HOME" "$EVENT_LENS_HOME" "$CYCLES" >capture.log 2>&1
           status=$?
           cat capture.log
