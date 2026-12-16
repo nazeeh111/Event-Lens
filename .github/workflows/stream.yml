@@ -1,0 +1,49 @@
+name: Generated camera stream
+on:
+  workflow_dispatch:
+    inputs:
+      cycles:
+        description: Number of twenty-second trials
+        default: "2"
+        type: choice
+        options: ["2", "15", "180"]
+permissions:
+  contents: read
+jobs:
+  generated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 78
+    env:
+      CYCLES: ${{ inputs.cycles }}
+      EVENT_LENS_HOME: ${{ github.workspace }}/.work/generated
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up the desktop CPU profile
+        run: |
+          sh install.sh --signal
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb xauth libegl1 libopengl0 libnss3 libxkbcommon0 libxcb-xinerama0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xkb1
+      - name: Exercise an explicit start with only synthetic devices on loopback
+        run: |
+          set +e
+          sudo unshare --net -- bash -ceu '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" = 1
+            exec setpriv --reuid "$1" --regid "$2" --clear-groups env HOME="$3" EVENT_LENS_HOME="$4" PYWEBVIEW_GUI=qt QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu --autoplay-policy=no-user-gesture-required" xvfb-run -a .runtime/app/bin/python scripts/verify_stream.py --cycles "$5"
+          ' _ "$(id -u)" "$(id -g)" "$HOME" "$EVENT_LENS_HOME" "$CYCLES" >capture.log 2>&1
+          status=$?
+          cat capture.log
+          if [ "$status" != 0 ]; then
+            printf '::error title=Generated capture::'
+            tail -c 1700 capture.log | sed -E 's@https?://[^ ]+@[url]@g' | tr '\n' ' '
+            echo
+          fi
+          exit "$status"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: generated-stream
+          path: camera-result.json
+          if-no-files-found: ignore
