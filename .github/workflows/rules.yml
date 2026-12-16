@@ -1,0 +1,38 @@
+name: Held-out event rules and example clips
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: First position in the fixed ordering of eligible videos
+        type: choice
+        options: ['0', '64', '128']
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      EVENT_LENS_HOME: ${{ github.workspace }}/.work/runtime
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+      OFFSET: ${{ inputs.offset }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch the pinned test bundle and CPU vision model
+        run: |
+          python -m pip install uv
+          uv pip install --system . psutil onnxruntime "tokenizers<1"
+          python -m bench.rule_eval prepare .work/eval --offset "$OFFSET"
+      - name: Search, replay and query the complete collection while disconnected
+        run: sudo unshare --net --setuid="$(id -u)" --setgid="$(id -g)" -- env EVENT_LENS_HOME="$EVENT_LENS_HOME" HOME="$HOME" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "$(command -v python)" -m bench.rule_eval run .work/eval --offset "$OFFSET"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: event-scores
+          path: .work/eval/events.json

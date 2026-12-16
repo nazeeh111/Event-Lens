@@ -29,6 +29,7 @@ Eleven recordings have multiple queries. Rows 12 and 31 share a video and refere
 | Whisper · word overlap | 1/34 | 0.029 | 0.007 | 0.753 | 0.005 | 0.024 | — |
 | Frame + transcript | 28/607 | 0.046 | 0.187 | 0.660 | 0.123 | 0.175 | 27/607 |
 | VidXP · scene | 50/500 | 0.100 | 0.333 | 0.703 | 0.234 | 0.309 | 49/500 |
+| Qwen3-VL-2B · direct | 45/119 | 0.378 | 0.300 | 0.699 | 0.210 | 0.311 | — |
 
 | Method | Queries with results | Query p50 ms | First frame p50 ms | First frame p95 ms |
 | --- | --- | --- | --- | --- |
@@ -37,6 +38,7 @@ Eleven recordings have multiple queries. Rows 12 and 31 share a video and refere
 | Whisper · word overlap | 27/150 | 0.8 | 64.4 | 334.5 |
 | Frame + transcript | 150/150 | 5.8 | 90.4 | 298.3 |
 | VidXP · scene | 150/150 | 123.3 | 215.9 | 490.7 |
+| Qwen3-VL-2B · direct | 119/150 | 42,001.3 | 42,422.2 | 45,809.7 |
 
 ### Resource cost on the description set
 
@@ -44,6 +46,7 @@ Eleven recordings have multiple queries. Rows 12 and 31 share a video and refere
 | --- | --- | --- | --- | --- | --- |
 | [Event Lens + frame and speech controls](results/charades-lens.json) | 12.1 | 403.19 | 10.33× | 545.5 | 688.3 |
 | [VidXP scene](results/charades-vidxp.json) | 22.1 | 2393.60 | 1.74× | 1,984.7 | 2,260.4 |
+| [Qwen3-VL-2B](results/charades-qwen.json) | 27.6 | — | — | 15,117.0 | 15,117.0 |
 
 Event Lens reported 387 ms of uncovered time in 4,165.01 seconds. Decode coverage describes availability to the detector. It is not recall. Other systems do not expose a comparable gap ledger. [First pass and timestamp repair](../bench/PROTOCOL.md#held-out-descriptions).
 
@@ -157,8 +160,11 @@ The jobs also exercised the five models, backward seeking, four linked observati
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Mac · first](results/long-macos.json) | 3.99 | 28,726 | 2865.7 | 2.51× | 99.9911% | 640 | 45.0 |
 | [Mac · revised](results/long-revised-macos.json) | 3.99 | 28,726 | 1262.1 | 5.71× | 99.9911% | 640 | 45.8 |
+| [Linux · five models](results/long-linux.json) | 29.97 | 215,777 | 4971.5 | 1.45× | 100.0000% | 0 | 808.1 |
 
 Both Mac runs decoded the same repeated 4 fps signal fixture from scratch. Each found 300 short pairs and reported the 640 ms uncovered tail. The revised run overlapped simulated capture. The results are sensitive to machine load. Mac memory excludes FFmpeg and the webview because the process-tree sampler lacked access.
+
+The Linux run used all five models with network access removed. It looped one public video to exercise decoding and storage, paused at 3,600.0 seconds, recreated model and project objects, and resumed without duplicate frame, speech or scene rows. The index occupied 66.2 MiB. Process-tree RSS peaked at 975.6 MiB. The workload measures duration with a repeated scene.
 
 ## Sustained simulated capture
 
