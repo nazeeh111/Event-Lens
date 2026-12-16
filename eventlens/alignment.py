@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from .project import require_current
+from .project import relevant_gap, require_current
 from .rules import unpack_vector
 
 
@@ -107,7 +107,9 @@ def compare(project, left, right):
     for sid in (left, right):
         row = project.row(sid)
         require_current(row)
-        if not row["complete"] or next(project.facts(sid, ["gap"]), None):
+        if not row["complete"] or any(
+            relevant_gap(f, row["duration"]) for f in project.facts(sid, ["gap"])
+        ):
             return dict(a=left, b=right, divergence=None, reason="Coverage is incomplete", path=[])
         spans.append(list(project.facts(sid, ["frame"])))
     return dict(a=left, b=right, **align(*spans))

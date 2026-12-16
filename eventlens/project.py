@@ -42,6 +42,14 @@ CREATE TABLE IF NOT EXISTS rebuild_facts(
     lane TEXT, text TEXT, start INTEGER, end INTEGER, ready INTEGER, score REAL, vector TEXT
 );
 CREATE INDEX IF NOT EXISTS rebuild_source ON rebuild_facts(source);
+-- Historic builds allowed 100 ms at the tail. Use persisted audio
+-- frontiers to recover only demonstrably missing time, once per recording.
+INSERT INTO facts(source,lane,text,start,end,ready,score,vector)
+SELECT s.id,'gap','audio',f.audio,s.duration,s.duration,1,''
+FROM sources s JOIN frontiers f ON f.source=s.id
+WHERE s.complete=1 AND s.audio=1 AND f.audio>=0 AND f.audio<s.duration
+AND NOT EXISTS (SELECT 1 FROM facts g WHERE g.source=s.id AND g.lane='gap'
+    AND g.text='audio' AND g.start<=f.audio AND g.end>=s.duration);
 PRAGMA user_version=1;
 """
 
@@ -116,6 +124,19 @@ def coverage(row, gaps, status=None):
         profile=row["profile"],
         has_audio=bool(row["audio"]),
     )
+
+
+def relevant_gap(fact, duration, *, audio=False, video=True, recognition=False):
+    """A short or delayed soundtrack cannot invalidate independent visual evidence."""
+    if fact.text == "recognition":
+        return recognition
+    if fact.start == 0 or fact.end >= duration:
+        if fact.text == "audio":
+            return audio
+        if fact.text == "video":
+            return video
+    # Internal breaks reset the shared state of the feature extractors.
+    return True
 
 
 def partial_channels(rule, row):
@@ -433,7 +454,7 @@ class Project:
                 facts = engine.process(p)
                 if p.ready <= prior:
                     continue
-                if first and prior < 0 and p.start > 100:
+                if first and prior < 0 and p.start > (0 if p.kind == "audio" else 100):
                     facts.append(Fact("gap", p.kind, 0, p.start, p.ready))
                 pending.extend(facts)
                 now = max(now, p.ready)
@@ -447,7 +468,7 @@ class Project:
             duration = row["duration"]
             for kind in ["video", "audio"] if row["audio"] else ["video"]:
                 end = end_by_kind.get(kind, 0)
-                if duration - end > (engine.limit if kind == "video" else 100):
+                if duration - end > (engine.limit if kind == "video" else 0):
                     pending.append(Fact("gap", kind, end, duration, duration))
             # The final frame and the last received audio sample can differ.
             # Never enlarge an ASR result to cover missing audio at the tail.
@@ -494,11 +515,15 @@ class Project:
         for row in selected:
             ident = row["id"]
             slow = needs_windows(rule, row)
-            gaps = [
-                (f.start, f.end)
-                for f in self._facts(db, ident, ["gap"])
-                if slow or f.text != "recognition"
-            ]
+            needs_audio = bool(row["audio"] and lanes.intersection({"speech", "sound"}))
+            needs_video = bool(lanes - {"speech", "sound", "gap"})
+
+            def applies(fact):
+                return relevant_gap(
+                    fact, row["duration"], audio=needs_audio, video=needs_video, recognition=slow
+                )
+
+            gaps = [(f.start, f.end) for f in self._facts(db, ident, ["gap"]) if applies(f)]
             closed = [f.end for f in self._facts(db, ident, ["window"])] if slow else []
             available = row["checkpoint"]
             settled_audio = row["checkpoint"]
@@ -511,9 +536,9 @@ class Project:
                 else:
                     settled_audio = min(settled_audio, frontier["settled"])
                     stops = [row["checkpoint"]]
-                    if lanes - {"speech", "sound", "gap"}:
+                    if needs_video:
                         stops.append(frontier["video"] + 1)
-                    if row["audio"] and lanes.intersection({"speech", "sound"}):
+                    if needs_audio:
                         stops.append(frontier["audio"])
                     if slow:
                         stops.append(frontier["settled"])
@@ -570,11 +595,7 @@ class Project:
                         )
                         matches.append(hit)
 
-            facts = (
-                f
-                for f in self._facts(db, ident, lanes)
-                if slow or f.lane != "gap" or f.text != "recognition"
-            )
+            facts = (f for f in self._facts(db, ident, lanes) if f.lane != "gap" or applies(f))
             if joined:
                 facts = heapq.merge(facts, joined, key=lambda f: f.start)
             for t, group in groupby(facts, key=lambda f: f.start):
@@ -692,7 +713,11 @@ class Project:
             for row in selection:
                 if "scene" not in row["profile"].split("+") or state(row) not in ("paused", "ready"):
                     continue
-                gaps = [(f.start, f.end) for f in self._facts(db, row["id"], ["gap"])]
+                gaps = [
+                    (f.start, f.end)
+                    for f in self._facts(db, row["id"], ["gap"])
+                    if relevant_gap(f, row["duration"])
+                ]
                 suggestions = []
                 for i, (a, b, t, score) in enumerate(self._visual_choices(db, row, vector, mode), 1):
                     if any(left < b and a < right for left, right in gaps):

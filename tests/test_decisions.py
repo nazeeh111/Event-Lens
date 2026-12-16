@@ -296,3 +296,62 @@ def test_ordered_rules_at_varied_window_and_commit_boundaries(tmp_path, monkeypa
                     # The video takes one sample every 100 ms.
                     assert h["decision"] + 100 >= e["decision"], (index, text)
                     assert all(f["ready"] <= e["decision"] for f in e["evidence"])
+
+
+def test_short_unobserved_tail_cannot_clear_a_veto_and_survives_transfer(tmp_path, monkeypatch):
+    db, path, _ = recording(tmp_path, monkeypatch, duration=8100, flashes=(8050,), audio_end=8000)
+    sid = db.index(path)
+    rule = Rule.parse("flash without tone")
+    saved = db.search(rule)
+    assert not saved["complete"]
+    assert saved["sources"][0]["gaps"] == [[8000, 8100]]
+    assert saved["count"] == live.replay(path, rule, source=sid)["alerts"] == 0
+    # The light itself is observable without a soundtrack.
+    visual = db.search(Rule.parse("flash"))
+    assert visual["count"] == 1 and visual["complete"]
+    assert db.sources()[0]["coverage"]["gap_ms"] == 100
+    with db.connect() as conn:
+        conn.execute("DELETE FROM facts WHERE source=? AND lane='gap'", (sid,))
+    for _ in range(2):
+        db = Project(db.root)
+        assert len(list(db.facts(sid, ["gap"]))) == 1
+        assert db.search(rule) == saved
+    bundle = tmp_path / "edge.eventlens"
+    db.transfer(bundle)
+    new = Project(tmp_path / "destination")
+    new.restore(bundle)
+    new.relink(sid, path)
+    assert new.search(rule) == saved
+
+
+def test_late_audio_start_cannot_certify_earlier_frame(tmp_path, monkeypatch):
+    path = tmp_path / "delayed.mp4"
+    path.write_bytes(b"controlled late audio")
+    db = Project(tmp_path / "delayed")
+    info = dict(duration=100, audio=True, fps=40)
+    packets = [
+        media.Packet("video", 0, 0, bytes(320 * 180 * 3)),
+        media.Packet("video", 25, 25, bytes([255]) * (320 * 180 * 3)),
+        media.Packet("audio", 50, 100, bytes(1600)),
+    ]
+    for module in (media, live):
+        monkeypatch.setattr(module, "probe", lambda path: info)
+        monkeypatch.setattr(module, "packets", lambda *args, **kw: (p for p in packets))
+    sid = db.index(path)
+    assert db.search(Rule.parse("tone"))["sources"][0]["gaps"] == [[0, 50]]
+    flash = db.search(Rule.parse("flash"))
+    assert flash["complete"] and flash["count"] == 1
+    blocked = Rule.parse("flash without tone")
+    assert db.search(blocked)["count"] == live.replay(path, blocked)["alerts"] == 0
+    assert [f.end for f in db.facts(sid, ["gap"])] == [50]
+
+
+def test_missing_continuation_is_not_a_verified_absence(tmp_path, monkeypatch):
+    db, path, _ = recording(tmp_path, monkeypatch, duration=4100, audio_end=4000)
+    model = Recognizer({0: "red"})
+    rule = Rule.parse('flash without "red door"')
+    db.index(path, models=model)
+    result = db.search(rule)
+    stream = live.replay(path, rule, models=model)
+    assert result["count"] == stream["alerts"] == 0
+    assert result["analyzed_ms"] == stream["covered_ms"] == 0

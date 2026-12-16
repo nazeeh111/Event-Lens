@@ -325,6 +325,8 @@ class Monitor:
             self.peak_lag = max(self.peak_lag, self.lag)
             last = self._last_packet.get(p.kind, self._coverage_start)
             threshold = self.engine.limit if p.kind == "video" else 5
+            if p.kind == "audio" and self.audio_required and last == 0:
+                threshold = 0
             if p.start - last > threshold:
                 self.gap(last, p.start, p.kind + " timestamp gap")
             self._last_packet[p.kind] = p.ready
@@ -386,7 +388,7 @@ class Monitor:
                 or self.now - video_end > self.engine.limit
             ):
                 through = min(through, video_end)
-            if self.audio and self.now - audio_end > 5:
+            if self.audio and self.now > audio_end:
                 self._record_gap(dict(start=audio_end, end=self.now, reason="audio missing at stop"))
             if self.now - video_end > self.engine.limit:
                 self._record_gap(dict(start=video_end, end=self.now, reason="video missing at stop"))
@@ -397,7 +399,11 @@ class Monitor:
             else:
                 fs = [f for f in self.engine.finish(audio_end) if f.start > self.timeline.watermark]
                 settled = max(self.timeline.watermark, through)
-                self._publish(self.timeline.advance(fs, self.now, settled, final=True), time.monotonic())
+                tail_missing = self.audio_required and self.now > audio_end
+                hits = self.timeline.advance(fs, self.now, settled, final=not tail_missing)
+                if tail_missing:
+                    self._lost_recognition(audio_end)
+                self._publish(hits, time.monotonic())
             self.timeline.pending.clear()
             self._finish_jobs(self.now, True)
             self.done = True
