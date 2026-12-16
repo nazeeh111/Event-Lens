@@ -1,6 +1,11 @@
 name: macOS app bundle
 on:
   workflow_dispatch:
+    inputs:
+      include_preview:
+        description: Include generated workbench screenshots in verification log
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -39,8 +44,25 @@ jobs:
             fi
             test -s "$RUNNER_TEMP/smoke/Event-Lens.png"
             cp "$RUNNER_TEMP/smoke/Event-Lens.png" "preview-$n.png"
+            if [ "$n" = 1 ]; then
+              cp "$RUNNER_TEMP/smoke/Welcome.png" preview-welcome.png
+              cp "$RUNNER_TEMP/smoke/Matches.png" preview-matches.png
+            fi
             echo "::notice title=macOS launch::$n $(tail -1 test.log)"
           done
+      - name: Record reproducible pictures from the generated sample
+        if: inputs.include_preview
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, hashlib
+          for name in ["welcome","matches"]:
+              data = Path("preview-"+name+".png").read_bytes()
+              assert data[:4]==b"\x89PNG" and len(data)<2000000
+              print("Snapshot",name,hashlib.sha256(data).hexdigest())
+              for i in range(0,len(data),3000):
+                  print("Snapshot",name,i,base64.b64encode(data[i:i+3000]).decode())
+          PY
       - uses: actions/upload-artifact@v6
         with:
           name: macOS-bundle-verification

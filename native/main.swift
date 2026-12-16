@@ -45,7 +45,9 @@ final class Desktop: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWith
         }
         NSApp.mainMenu = menu
         let size = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1440, height: 900)
-        let rect=NSRect(x:0,y:0,width:min(1376,size.width-32),height:min(890,size.height-70))
+        let rect=smokeFolder == nil
+            ? NSRect(x:0,y:0,width:min(1376,size.width-32),height:min(890,size.height-70))
+            : NSRect(x:0,y:0,width:1376,height:890)
         window=NSWindow(contentRect: rect,styleMask:[.closable,.titled,.resizable,.miniaturizable],
                         backing:.buffered,defer:false)
         window.isReleasedWhenClosed=false
@@ -215,7 +217,8 @@ final class Desktop: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWith
             let panel=NSOpenPanel()
             panel.allowsMultipleSelection=purpose=="index"
             panel.canChooseDirectories=false
-            panel.allowedContentTypes=purpose=="restore" ? [UTType(filenameExtension:"eventlens") ?? .data] : [.movie,.video,.audiovisualContent]
+            let videos=["mkv","webm","ogv","wmv","m4v","ts","flv","avi"].compactMap{ UTType(filenameExtension:$0) }
+            panel.allowedContentTypes=purpose=="restore" ? [UTType(filenameExtension:"eventlens") ?? .data] : [.movie,.video,.audiovisualContent]+videos
             panel.beginSheetModal(for:window){response in
                 answer(response == .OK ? panel.urls.map{$0.path}:[],nil)
             }
@@ -241,6 +244,19 @@ final class Desktop: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWith
         verify(0,0)
     }
 
+    private func savePreview(_ url:URL, completion:@escaping ()->Void) {
+        // The test observes the generated document only, never the desktop.
+        guard smokeFolder != nil else {return}
+        view.takeSnapshot(with:nil) {image,error in
+            guard let tiff=image?.tiffRepresentation,let bitmap=NSBitmapImageRep(data:tiff),
+                  let png=bitmap.representation(using:.png,properties:[:]) else {
+                self.fail(error?.localizedDescription ?? "Cannot render app image");return
+            }
+            do { try png.write(to:url); completion() }
+            catch {self.fail(error.localizedDescription)}
+        }
+    }
+
     private func verify(_ step:Int,_ tries:Int) {
         guard let dir=smokeFolder else {return}
         if tries>300 {
@@ -263,16 +279,9 @@ final class Desktop: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWith
             }
             if step==3 {
                 self.view.evaluateJavaScript("document.querySelector('#player').pause()")
-                self.view.takeSnapshot(with:nil) {image,error in
-                    guard let tiff=image?.tiffRepresentation,let bitmap=NSBitmapImageRep(data:tiff),
-                          let png=bitmap.representation(using:.png,properties:[:]) else {
-                        self.fail(error?.localizedDescription ?? "Cannot render app image");return
-                    }
-                    do {
-                        try png.write(to:dir.appendingPathComponent("Event-Lens.png"))
-                        print("Desktop bundle opened, indexed, changed timing, played and cited the sample.")
-                        NSApp.terminate(nil)
-                    } catch {self.fail(error.localizedDescription)}
+                self.savePreview(dir.appendingPathComponent("Event-Lens.png")) {
+                    print("Desktop bundle opened, indexed, changed timing, played and cited the sample.")
+                    NSApp.terminate(nil)
                 }
                 return
             }
@@ -281,9 +290,17 @@ final class Desktop: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWith
                 "document.getElementById('max').value=5;document.getElementById('max').dispatchEvent(new Event('input'));document.getElementById('apply').click()",
                 "document.getElementById('player').muted=true;document.getElementById('playRange').click();document.querySelector('[data-tab=answers]').click();document.getElementById('askForm').requestSubmit()"
             ]
-            self.view.evaluateJavaScript(actions[step]) { _,error in
-                if let error=error { self.fail(error.localizedDescription);return }
-                self.verify(step+1,0)
+            let advance: () -> Void = {
+                self.view.evaluateJavaScript(actions[step]) { _,error in
+                    if let error=error { self.fail(error.localizedDescription);return }
+                    self.verify(step+1,0)
+                }
+            }
+            if step == 0 || step == 2 {
+                let url=dir.appendingPathComponent(step==0 ? "Welcome.png" : "Matches.png")
+                DispatchQueue.main.asyncAfter(deadline:.now()+0.6) {self.savePreview(url,completion:advance)}
+            } else {
+                advance()
             }
         }
     }
