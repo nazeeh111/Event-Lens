@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15, windows-latest]
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     steps:
@@ -31,16 +31,14 @@ jobs:
         with:
           name: replay-${{ matrix.os }}
           path: ${{ runner.temp }}/acceptance/acceptance.json
-      - name: Create a portable index on Linux
-        if: runner.os == 'Linux'
+      - name: Transfer the generated recording indexes and saved rule
         shell: bash
         run: |
           cd "$RUNNER_TEMP"
           event-lens --project acceptance/review transfer review.eventlens
       - uses: actions/upload-artifact@v6
-        if: runner.os == 'Linux'
         with:
-          name: portable-fixture
+          name: portable-fixture-${{ runner.os }}
           retention-days: 2
           path: |
             ${{ runner.temp }}/review.eventlens
@@ -50,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, windows-latest]
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -63,6 +61,7 @@ jobs:
       - run: python -m pip install .
       - uses: actions/download-artifact@v7
         with:
-          name: portable-fixture
+          pattern: portable-fixture-*
           path: incoming
-      - run: python scripts/check_transfer.py incoming
+      - name: Replay projects from both other operating systems
+        run: python scripts/check_transfer.py incoming --destination "${{ runner.os }}"
