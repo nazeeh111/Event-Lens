@@ -5,7 +5,7 @@ on:
       method:
         description: Benchmark adapter
         type: choice
-        options: [all, lens, vidxp, action, native, qwen, control, additional, baselines]
+        options: [all, lens, vidxp, action, native, qwen, control, additional, baselines, timestamps]
         default: all
       dataset:
         description: Public test set
@@ -47,7 +47,9 @@ jobs:
           python -m pip install uv
           set -o pipefail
           function install_adapter() {
-            if [ "$METHOD" = "lens" ]; then
+            if [ "$METHOD" = "timestamps" ]; then
+              uv pip install . psutil
+            elif [ "$METHOD" = "lens" ]; then
               uv pip install ".[models]" psutil
             elif [ "$METHOD" = "vidxp" ] || [ "$METHOD" = "action" ]; then
               uv pip install --torch-backend cpu . psutil "vidxp[scene,action,storage] @ git+https://github.com/grayhatdevelopers/vidxp.git@3acd301a75dd5e17da4c8b1fd83a945a6f78f649"
@@ -62,7 +64,11 @@ jobs:
             exit 1
           fi
           python -m pip list > versions.txt
+      - name: Check audio and video packet boundaries on Charades
+        if: inputs.method == 'timestamps'
+        run: python -m bench.timestamps
       - name: Evaluate pinned footage
+        if: inputs.method != 'timestamps'
         run: python -m bench.score_public "$METHOD" results --dataset "$DATASET"
       - uses: actions/upload-artifact@v6
         if: always()

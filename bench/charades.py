@@ -16,6 +16,7 @@ from pathlib import Path
 from eventlens import media
 
 SHA = "64f4545c5c6d15e0983ca50d7af0ec3282b79e33"
+LABELS_SHA = "1ad4fbe39e819761c7b456fb30650ed8a2f3cd64b38e1043fdf2066e1ca8911e"
 BUNDLE_SHA = "434b2388e356342c3cda766bdda810d48413fadd2235ff63cd65a9a54d025808"
 ROOT = f"https://huggingface.co/datasets/jwnt4/charades-sta-test/resolve/{SHA}/"
 SPLIT = "charades-sta-test-small"
@@ -99,7 +100,7 @@ def inputs(annotations, bundle, root):
 def prepare(folder):
     root = Path(folder) / SPLIT
     root.mkdir(exist_ok=True, parents=True)
-    annotations = fetch(root, SPLIT + ".csv", 100_000)
+    annotations = fetch(root, SPLIT + ".csv", 100_000, LABELS_SHA)
     bundle = fetch(root, "videos_small.zip", 750_000_000, BUNDLE_SHA)
     records, truth = inputs(annotations, bundle, root)
     if len(records) != 150 or len({r["path"] for r in records}) != 138:

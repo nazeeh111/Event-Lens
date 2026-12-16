@@ -40,6 +40,7 @@ def validate(data):
             corpus["split"] != charades.SPLIT
             or corpus["revision"] != charades.SHA
             or corpus["videos_sha256"] != charades.BUNDLE_SHA
+            or corpus["labels_sha256"] != charades.LABELS_SHA
         ):
             raise ValueError("Unpinned benchmark inputs")
         expected = {f"sta-{i:03d}" for i in range(150)}
