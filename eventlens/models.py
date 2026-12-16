@@ -22,6 +22,7 @@ from .rules import FAST, Fact, pack_vector
 
 SHERPA = "https://github.com/k2-fsa/sherpa-onnx/releases/download/"
 CLIP = "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/d15189d7028b43f1d3e65039190477f6af591c2a/"
+TOKENIZER_SHA = "f7f3b7af117d467b58374797691a6438d3e6b9e9cef800dfd5dced7f697a90cd"
 ASR = "sherpa-onnx-whisper-tiny.en"
 TAG = "sherpa-onnx-ced-tiny-audio-tagging-2024-04-19"
 ARTIFACTS = {
@@ -60,7 +61,7 @@ ARTIFACTS = {
             "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a",
             [],
         ),
-        (CLIP + "tokenizer.json", "", []),
+        (CLIP + "tokenizer.json", TOKENIZER_SHA, []),
     ],
     "text": [],  # RapidOCR's detection, angle and recognition weights are installed in its wheel.
 }
@@ -115,7 +116,14 @@ def installed(channel, root, deep=False):
         return True
     try:
         record = json.loads((root / (channel + ".json")).read_text())
-        if record["version"] != signature(channel):
+        # Earlier preview receipts already contain this exact pinned tokenizer.
+        # Preserve those working installations without a second download.
+        verified_old = (
+            channel == "scene"
+            and record["version"] == "fc03ad091786ca3a"
+            and record["files"]["tokenizer.json"] == TOKENIZER_SHA
+        )
+        if record["version"] != signature(channel) and not verified_old:
             return False
         return all(
             (root / filename).is_file()

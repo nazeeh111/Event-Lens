@@ -1,6 +1,6 @@
 # Inputs, models and storage
 
-Setup can download CPU model files from public upstream releases. [The installer](../eventlens/models.py) checks pinned digests for the model archives and ONNX networks, uses a pinned revision for the tokenizer, and records the installed file hashes. The OCR models are supplied by the RapidOCR package. No remote inference, model hub calls or account tokens are used during analysis.
+Setup can download CPU model files from public upstream releases. [The installer](../eventlens/models.py) checks pinned digests for the model archives, ONNX networks and tokenizer, then records the installed file hashes. The OCR models are supplied by the RapidOCR package. No remote inference, model hub calls or account tokens are used during analysis.
 
 Event Lens has no analytics or update service. It sets `ORT_DISABLE_TELEMETRY=1`, `HF_HUB_DISABLE_TELEMETRY=1` and `DO_NOT_TRACK=1` before loading inference libraries. It also calls the [ONNX Runtime telemetry control](https://onnxruntime.ai/docs/api/python/api_summary.html#telemetry-events) for Python sessions. See [the runtime's privacy notes](https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md#disabling-telemetry). OS diagnostics, browsers and package managers have separate settings.
 

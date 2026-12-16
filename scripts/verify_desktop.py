@@ -87,6 +87,9 @@ def run():
                     "Second match click to seeked ms " + str(read("Math.round(window.secondPlayable)"))
                 )
                 read("document.querySelectorAll('#results .hit')[0].click();true")
+                wait_for(
+                    "!document.getElementById('player').seeking && document.getElementById('player').currentTime<6"
+                )
                 wait_for("document.getElementById('player').readyState>=1", 45)
                 response = read("document.getElementById('player').readyState")
                 notice(f"Initial player readyState {response}")
@@ -135,6 +138,11 @@ def run():
                     + str(traceback.extract_tb(e.__traceback__)[-1].lineno)
                 )
                 try:
+                    notice(
+                        read(
+                            "JSON.stringify(['currentTime','seeking','paused','readyState','videoWidth','muted'].map(k=>[k,document.getElementById('player')?.[k]]))"
+                        )
+                    )
                     notice(
                         read(
                             "document.getElementById('toast')?.textContent || document.body.innerText.slice(0,400)"

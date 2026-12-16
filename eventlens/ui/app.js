@@ -370,9 +370,25 @@ function clearVideo(video){
   video.onerror=null
   video.onloadedmetadata=null
   video.onended=null
+  video.onseeked=null
   video.pause()
   video.removeAttribute('src')
   video.load()
+}
+function positionPlayer(video,data){
+  const target=Math.max(0,data.time-data.offset)/1000
+  const ready=()=>{
+    if(streams.get(video)!==data||video.seeking)return
+    video.onseeked=null
+    if(data.play)video.play().catch(e=>{
+      if(e.name!=='AbortError'&&streams.get(video)===data)fail(e)
+    })
+  }
+  video.onseeked=ready
+  if(Math.abs(video.currentTime-target)>.002){
+    video.pause()
+    video.currentTime=target
+  }else ready()
 }
 async function seek(video,kind,key,time=0,play=false,force=false){
   const last=streams.get(video)
@@ -380,10 +396,7 @@ async function seek(video,kind,key,time=0,play=false,force=false){
        (!last.alt || time<last.offset+44000)){
     last.time=time
     last.play=play
-    if(video.readyState>0) {
-      video.currentTime=(time-last.offset)/1000
-      if(play)video.play().catch(fail)
-    }
+    if(video.readyState>0)positionPlayer(video,last)
     return
   }
   const mp4=!!video.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')
@@ -404,8 +417,7 @@ async function seek(video,kind,key,time=0,play=false,force=false){
     if(streams.get(video)!==data)return
     video.onloadedmetadata=()=>{
       if(streams.get(video)!==data)return
-      video.currentTime=Math.max(0,data.time-data.offset)/1000
-      if(data.play)video.play().catch(fail)
+      positionPlayer(video,data)
     }
     video.onerror=()=>{
       if(streams.get(video)!==data)return
@@ -460,7 +472,7 @@ async function select(hit,play=false) {
     const ms=displayedMs($player)
     $('clock').textContent=clock(ms)
     needle.style.left=Math.min(99.95,ms/duration*100)+'%'
-    if(!$player.paused&&ms>=playEnd){$player.pause();playEnd=Infinity}
+    if(!$player.seeking&&!$player.paused&&ms>=playEnd){$player.pause();playEnd=Infinity}
   }
   $('clock').textContent=clock(hit.play_from)
 }
