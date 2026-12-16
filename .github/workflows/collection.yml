@@ -1,0 +1,31 @@
+name: Whole collection visual review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      EVENT_LENS_HOME: ${{ github.workspace }}/.work/runtime
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch the pinned test bundle and CPU vision model
+        run: |
+          python -m pip install uv
+          uv pip install --system . psutil onnxruntime "tokenizers<1"
+          python -m bench.collection prepare .work/eval
+      - name: Time all 150 real API queries across 138 recordings without networking
+        run: sudo unshare --net --setuid="$(id -u)" --setgid="$(id -g)" -- env EVENT_LENS_HOME="$EVENT_LENS_HOME" HOME="$HOME" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "$(command -v python)" -m bench.collection run .work/eval
+      - uses: actions/upload-artifact@v6
+        with:
+          name: collection-scores
+          path: .work/eval/collection.json
