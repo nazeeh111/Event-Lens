@@ -90,6 +90,7 @@ class Service:
         self.monitor = None
         self.previews = {}
         self._handoff = None
+        self.chooser = None
         self.captures = self.root / "evidence"
         self.captures.mkdir(exist_ok=True, mode=0o700)
         self.downloads = {}
@@ -140,6 +141,7 @@ class Service:
         with self.lock:
             return dict(
                 job=self.job.copy(),
+                file_picker=callable(self.chooser),
                 live=self.monitor.status() if self.monitor else self.latest,
                 models=self.models,
                 sources=self.project.sources(),
@@ -193,6 +195,18 @@ class Service:
             return {"start": start, container: base64.b64encode(data).decode("ascii")}
         if op == "status":
             return self._status()
+        if op == "choose":
+            purpose = obj.get("purpose")
+            if not self.chooser or purpose not in (
+                "index",
+                "clip",
+                "export",
+                "restore",
+                "transfer",
+                "relink",
+            ):
+                raise ValueError("No matching desktop dialog")
+            return self.chooser(purpose)
         if op == "device":
             with self.lock:
                 return self.monitor.status() if self.monitor else {}

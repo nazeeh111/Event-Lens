@@ -14,6 +14,10 @@ from .service import Service
 class Dialogs(Native):
     _window = None
 
+    def __init__(self, service):
+        super().__init__(service)
+        service.chooser = self.choose
+
     def choose(self, purpose):
         import webview
 
@@ -72,7 +76,7 @@ def main(folder=None):
         dialogs._window = webview.create_window(
             "Event Lens",
             **target,
-            js_api=dialogs,
+            js_api=dialogs if "html" in target else None,
             width=1350,
             height=870,
             min_size=(840, 620),

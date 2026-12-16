@@ -34,6 +34,18 @@ def test_bridge(tmp_path):
     assert not json.loads(bridge.invoke("status", "{}"))["job"]["busy"]
 
 
+def test_bound_desktop_picker_is_only_used_when_attached(tmp_path):
+    app = Service(tmp_path)
+    assert not app.control("status", {})["file_picker"]
+    with pytest.raises(ValueError):
+        app.control("choose", {"purpose": "index"})
+    app.chooser = lambda purpose: [purpose + ".mp4"]
+    assert app.control("status", {})["file_picker"]
+    assert app.control("choose", {"purpose": "index"}) == ["index.mp4"]
+    with pytest.raises(ValueError):
+        app.control("choose", {"purpose": "unknown"})
+
+
 def test_transient_downloads_are_removed_and_named_outputs_stay(tmp_path):
     service = Service(tmp_path / "store")
     keep = tmp_path / "saved.eventlens"

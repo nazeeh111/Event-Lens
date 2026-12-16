@@ -7,9 +7,11 @@ import time
 import traceback
 from pathlib import Path
 from threading import Timer
+from types import SimpleNamespace
 
 import webview
 
+from eventlens import media
 from eventlens.desktop import Dialogs
 from eventlens.server import Server
 
@@ -24,7 +26,7 @@ def notice(msg):
 def run(visual=None):
     with tempfile.TemporaryDirectory() as d, Server(Path(d) / "test").launch() as server:
         bridge = Dialogs(server.app)
-        win = webview.create_window("Event Lens test", server.url, js_api=bridge, width=1350, height=875)
+        win = webview.create_window("Event Lens test", server.url, width=1350, height=875)
         bridge._window = win
         ok = []
         finished = []
@@ -102,8 +104,6 @@ def run(visual=None):
                     "!document.getElementById('player').seeking && document.getElementById('player').currentTime<6"
                 )
                 wait_for("document.getElementById('player').readyState>=1", 45)
-                response = read("document.getElementById('player').readyState")
-                notice(f"Initial player readyState {response}")
                 notice(
                     "Local WebM fallback "
                     + str(read("document.getElementById('player').src.startsWith('blob:')"))
@@ -115,13 +115,12 @@ def run(visual=None):
                     "document.getElementById('player').currentTime > 0.45 && document.getElementById('player').currentTime < 6 && document.getElementById('player').videoWidth > 0",
                     20,
                 )
-                notice("Decoded video advanced in the native player")
                 read("document.querySelector('[data-tab=coverage]').click()")
                 wait_for("document.getElementById('coverage').innerText.includes('100.0%')")
                 read("document.querySelector('[data-tab=answers]').click()")
                 read("document.getElementById('askForm').requestSubmit()")
                 wait_for("document.querySelectorAll('#reply .hit').length===4")
-                notice("The two occurrences produced four linked observations")
+                print("The two occurrences produced four linked observations")
                 press("toLive")
                 read(
                     "window.lensAlerts=[];"
@@ -168,11 +167,17 @@ def run(visual=None):
                     "Visible two-window search, citations, coverage, consent preview, paced replay and two clips passed"
                 )
                 if visual is not None:
-                    server.app.control("index", dict(path=str(visual), models=["scene"]))
-                    server.app.thread.join(60)
-                    assert not server.app.job.get("busy") and not server.app.job.get("error")
-                    press("verify")
+                    # Supply controlled file-dialog responses instead of opening
+                    # a system picker or interacting with personal media.
+                    target = Path(d) / "local result.mp4"
+                    chosen = iter([(str(visual.resolve()),), str(target)])
+                    bridge._window = SimpleNamespace(create_file_dialog=lambda *a, **k: next(chosen))
+                    press("add")
                     wait_for("document.querySelectorAll('#sources .item b').length===2")
+                    wait_for(
+                        "document.getElementById('job').hidden && Array.from(document.querySelectorAll('#sources small')).filter(s=>s.textContent.includes('ready')).length===2"
+                    )
+                    assert not server.app.job.get("error")
                     read(
                         "Array.from(document.querySelectorAll('#sources .item')).find(b=>b.textContent.includes('object-text.mp4')).click();true"
                     )
@@ -195,7 +200,12 @@ def run(visual=None):
                     assert read(
                         "document.getElementById('answer').textContent.includes('0 observed matches') && document.querySelectorAll('#results .hit').length===0"
                     )
-                    notice("A below-threshold candidate opens for review without incrementing counts")
+                    press("export")
+                    wait(target.is_file)
+                    assert media.probe(target)["duration"] > 0
+                    notice(
+                        "Added a video and exported an uncounted review candidate through simulated dialog responses"
+                    )
                 ok.append(True)
             except Exception as e:
                 traceback.print_exc()

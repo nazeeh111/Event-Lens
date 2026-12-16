@@ -99,7 +99,8 @@ function dialog(title,copy,value=null,label='Continue',actions=[]) {
   })
 }
 async function choose(purpose) {
-  if(window.pywebview?.api?.choose)return (await window.pywebview.api.choose(purpose))||[]
+  if(info.file_picker)return await api('choose',{purpose})
+  if(native&&window.pywebview?.api?.choose)return (await window.pywebview.api.choose(purpose))||[]
   const target=purpose==='restore'?'an .eventlens project':'a video'
   const value=await dialog('Open '+target,'Enter the full local path. The file will stay in place.', '', 'Open')
   return value?[value.replace(/^["']|["']$/g,'')]:[]
@@ -597,7 +598,7 @@ function downloadLink(href,name) {
   const link=el('a');link.href=href;link.download=name;document.body.append(link);link.click();link.remove()
 }
 async function output(op,data){
-  if(window.pywebview?.api?.choose){
+  if(info.file_picker||native){
     const [path]=await choose(op)
     if(!path)return
     data.path=path
