@@ -364,6 +364,61 @@ def index_table():
     )
 
 
+def paired_table(earlier):
+    from .visual_encoder import ARCHIVE, LABELS, N
+
+    rows, inputs = [], None
+    prior = set(earlier["corpus"]["videos"].values())
+    for kind, title in (("clip", "CLIP"), ("siglip2", "SigLIP2 INT8")):
+        name = "paired-" + kind
+        data = read(name)
+        cases = data["cases"]
+        assert (
+            data["encoder"] == kind
+            and len(cases) == N
+            and data["labels_sha256"] == LABELS
+            and data["archive_sha256"] == ARCHIVE
+        )
+        files = {item["file"] for item in cases}
+        assert len(files) == N and files.isdisjoint(prior)
+        current = [(r["source"], r["annotation_row"], r["truth"]) for r in cases]
+        if inputs is not None:
+            assert inputs == current
+        inputs = current
+        metric = summary(cases)
+        assert metric == data["metrics"]
+        assert abs(sum(r["index_s"] for r in cases) - data["index_s"]) < 0.001
+        rows.append(
+            [
+                raw(name, title),
+                f"{metric['tp']}/{metric['reported']}",
+                fmt(metric["precision"]),
+                fmt(metric["recall"]),
+                fmt(metric["mean_best_iou_at_1"]),
+                fmt(metric["matched_iou"]),
+                fmt(metric["supported_fraction"]),
+                ms([r["first_frame_s"] for r in cases if r["first_frame_s"] is not None]),
+                f"{data['index_s']:.1f}",
+                mib(data["resources"]["sampled_tree_rss"]),
+            ]
+        )
+    return table(
+        [
+            "Encoder",
+            "Hits / results",
+            "Precision",
+            "Recall",
+            "Top 1 IoU",
+            "Hit IoU",
+            "Support",
+            "Frame p50 ms",
+            "Index s",
+            "Tree MiB",
+        ],
+        rows,
+    )
+
+
 def make_report():
     pilot = resultsets("public")
     results = resultsets("charades")
@@ -403,6 +458,10 @@ def make_report():
         timing(results),
         f"Event Lens reported {gaps} ms of uncovered time in {sec:,.2f} seconds. Decode coverage describes availability to the detector. It is not recall. Other systems do not expose a comparable gap ledger. [First pass and timestamp repair](../bench/PROTOCOL.md#held-out-descriptions).",
         "All public adapters ran on separate hosted Linux CPU jobs. Hardware, models, throughput and sampling differ. App memory is the sampled peak Python process RSS. Process-tree RSS sums the parent and children every 200 ms and may count shared pages twice. Both include evaluation code. Model setup includes initialization and fetching where needed. The Event Lens benchmark enables signals, speech and scene indexing. The frame, word-overlap and late-fusion controls share that index. Their separate indexing times are unknown. VidXP runs its CPU [scene and action implementations](https://github.com/grayhatdevelopers/vidxp/tree/3acd301a75dd5e17da4c8b1fd83a945a6f78f649) independently. These timings cannot isolate an algorithmic speed advantage.",
+        "## Follow-up on 128 other recordings",
+        "The first comparison prompted a [separate CPU experiment](https://github.com/nazeeh111/Event-Lens/actions/runs/49815887397) on one query per new recording. We fixed frame selection, indexing, search, clustering, scoring and the choice of videos before scoring either model. Only the visual encoder and its preprocessing changed. Both ran without network access on the same host. CLIP ran first, so disk cache conditions can differ. These 3,755.5 seconds were indexed without speech.",
+        paired_table(results[0][1]),
+        "We kept CLIP. The tested quantized SigLIP2 variant missed the [selection criteria](../bench/PROTOCOL.md#follow-up-visual-encoder-test) on hits, precision and top-one overlap. This result applies to the tested export and preprocessing. VidXP uses a different implementation and pipeline.",
         "## Initial public pilot",
         "Do not use this small pilot to select a winner. The first comparison used one QVHighlights description and six motion queries from a different source. The visual-only native video models receive the full video through their processors with a 32-frame sampling request, without a transcript or stored index.",
         "### One QVHighlights description",
@@ -448,10 +507,10 @@ def make_report():
         )
     text += [
         "## Sustained simulated capture",
-        "Each Mac arm64 run offered one hour of 10 fps JPEG and 16 kHz PCM from a repeating 24.2-second file to the in-process capture API. CPU signal detection, 100 ms batches, a 1.5-second overflow threshold and five retained clips were used. This exercises the application without physical sensors. The benchmark is synthetic. Zero false alerts here says little about field reliability.",
+        "Each Mac run used an Apple M4 MacBook Air with 32 GiB of memory and built-in graphics. It offered one hour of 10 fps JPEG and 16 kHz PCM from a repeating 24.2-second file to the in-process capture API. CPU signal detection, 100 ms batches, a 1.5-second overflow threshold and five retained clips were used. This exercises the application without physical sensors. The benchmark is synthetic. Zero false alerts here says little about field reliability.",
         capture_rows(),
         "Alert delay starts at the scheduled flash that makes the rule decidable and ends at the event callback. It includes delivery and processing time. File latency starts at the same instant and ends at the first poll that finds an MP4. It does not measure first paint. A clip can be delayed even when the alert is timely. Dropped time is the union of reported gaps. False alerts per hour use offered source time, including drops.",
-        "The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. Load and indexing duration differed, so these are engineering observations rather than a controlled causal effect.",
+        "The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. In the final solo hour all 149 MP4 files appeared. The writer never needed to coalesce a queued prefix on that run. Differences in host load and overlapping work prevent attributing the latency change to the writer alone.",
     ]
     if (ROOT / "results/generated-stream.json").exists():
         d = read("generated-stream")

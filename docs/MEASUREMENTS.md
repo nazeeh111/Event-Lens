@@ -49,6 +49,17 @@ Event Lens reported 387 ms of uncovered time in 4,165.01 seconds. Decode coverag
 
 All public adapters ran on separate hosted Linux CPU jobs. Hardware, models, throughput and sampling differ. App memory is the sampled peak Python process RSS. Process-tree RSS sums the parent and children every 200 ms and may count shared pages twice. Both include evaluation code. Model setup includes initialization and fetching where needed. The Event Lens benchmark enables signals, speech and scene indexing. The frame, word-overlap and late-fusion controls share that index. Their separate indexing times are unknown. VidXP runs its CPU [scene and action implementations](https://github.com/grayhatdevelopers/vidxp/tree/3acd301a75dd5e17da4c8b1fd83a945a6f78f649) independently. These timings cannot isolate an algorithmic speed advantage.
 
+## Follow-up on 128 other recordings
+
+The first comparison prompted a [separate CPU experiment](https://github.com/nazeeh111/Event-Lens/actions/runs/49815887397) on one query per new recording. We fixed frame selection, indexing, search, clustering, scoring and the choice of videos before scoring either model. Only the visual encoder and its preprocessing changed. Both ran without network access on the same host. CLIP ran first, so disk cache conditions can differ. These 3,755.5 seconds were indexed without speech.
+
+| Encoder | Hits / results | Precision | Recall | Top 1 IoU | Hit IoU | Support | Frame p50 ms | Index s | Tree MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [CLIP](results/paired-clip.json) | 19/515 | 0.037 | 0.148 | 0.165 | 0.618 | 0.035 | 89.0 | 224.5 | 453.5 |
+| [SigLIP2 INT8](results/paired-siglip2.json) | 12/533 | 0.023 | 0.094 | 0.130 | 0.671 | 0.021 | 111.5 | 262.2 | 804.5 |
+
+We kept CLIP. The tested quantized SigLIP2 variant missed the [selection criteria](../bench/PROTOCOL.md#follow-up-visual-encoder-test) on hits, precision and top-one overlap. This result applies to the tested export and preprocessing. VidXP uses a different implementation and pipeline.
+
 ## Initial public pilot
 
 Do not use this small pilot to select a winner. The first comparison used one QVHighlights description and six motion queries from a different source. The visual-only native video models receive the full video through their processors with a 32-frame sampling request, without a transcript or stored index.
@@ -134,9 +145,9 @@ The [installer measurements](results/desktop.json) come from fresh source instal
 
 | Window and job | Sample to playable ms | Second match seek ms | Playback |
 | --- | --- | --- | --- |
-| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49812375288/job/153472540614) | 2472 | 131 | MP4 |
-| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49812375288/job/153472541275) | 1497 | 7 | WebM |
-| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49812375288/job/153472541366) | 2293 | 35 | MP4 |
+| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49816513977/job/153487152466) | 2477 | 120 | MP4 |
+| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49816513977/job/153487152893) | 1488 | 3 | WebM |
+| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49816513977/job/153487152994) | 2264 | 35 | MP4 |
 
 The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. Windows rejected Python socket connections during inference. The Windows guard does not rule out native-library connections. No OS-wide network trace was collected.
 
@@ -151,23 +162,25 @@ Both Mac runs decoded the same repeated 4 fps signal fixture from scratch. Each 
 
 ## Sustained simulated capture
 
-Each Mac arm64 run offered one hour of 10 fps JPEG and 16 kHz PCM from a repeating 24.2-second file to the in-process capture API. CPU signal detection, 100 ms batches, a 1.5-second overflow threshold and five retained clips were used. This exercises the application without physical sensors. The benchmark is synthetic. Zero false alerts here says little about field reliability.
+Each Mac run used an Apple M4 MacBook Air with 32 GiB of memory and built-in graphics. It offered one hour of 10 fps JPEG and 16 kHz PCM from a repeating 24.2-second file to the in-process capture API. CPU signal detection, 100 ms batches, a 1.5-second overflow threshold and five retained clips were used. This exercises the application without physical sensors. The benchmark is synthetic. Zero false alerts here says little about field reliability.
 
 | Run · summary | Hits / expected | Precision | Recall | False / h | Dropped | Lost % | App MiB |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Initial, concurrent index](results/capture-first-loaded.json) | 13/149 | 1.000 | 0.087 | 0.000 | 2,329.7 s | 64.714% | 55.1 |
 | [Revised, capture alone](results/capture-revised.json) | 148/149 | 1.000 | 0.993 | 0.000 | 12.1 s | 0.336% | 54.0 |
 | [Revised, concurrent index](results/capture-revised-loaded.json) | 145/149 | 1.000 | 0.973 | 0.000 | 46.6 s | 1.294% | 34.5 |
+| [Revised clip writer](results/capture-encoder.json) | 149/149 | 1.000 | 1.000 | 0.000 | 0.0 s | 0.000% | 64.4 |
 
 | Run · event records | Alert p50 ms | Alert p95 ms | Files / alerts | File p50 s | File p95 s | Lost packets | Peak backlog ms |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Initial, concurrent index](results/alerts/first-loaded.json) | 838 | 1391 | 13/13 | 3.00 | 4.58 | 69891 | 2464 |
 | [Revised, capture alone](results/alerts/revised.json) | 161 | 527 | 148/148 | 4.01 | 7.99 | 363 | 4127 |
 | [Revised, concurrent index](results/alerts/revised-loaded.json) | 118 | 919 | 145/145 | 2.25 | 67.96 | 1398 | 3910 |
+| [Revised clip writer](results/alerts/encoder.json) | 108 | 112 | 149/149 | 0.21 | 0.31 | 0 | 155 |
 
 Alert delay starts at the scheduled flash that makes the rule decidable and ends at the event callback. It includes delivery and processing time. File latency starts at the same instant and ends at the first poll that finds an MP4. It does not measure first paint. A clip can be delayed even when the alert is timely. Dropped time is the union of reported gaps. False alerts per hour use offered source time, including drops.
 
-The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. Load and indexing duration differed, so these are engineering observations rather than a controlled causal effect.
+The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. In the final solo hour all 149 MP4 files appeared. The writer never needed to coalesce a queued prefix on that run. Differences in host load and overlapping work prevent attributing the latency change to the writer alone.
 
 ## Reproduce
 

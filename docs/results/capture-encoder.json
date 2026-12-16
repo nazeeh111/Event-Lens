@@ -1,0 +1,50 @@
+{
+  "simulated": true,
+  "transport": "in-process JSON JPEG + PCM",
+  "video_fps": 10,
+  "hardware": "arm64",
+  "platform": "Darwin",
+  "python": "3.12.13",
+  "period_ms": 24200,
+  "source_ms": 3600000,
+  "wall_ms": 3600014.918,
+  "offered_packets": 108001,
+  "delivered_frames": 36001,
+  "delivered_audio_ms": 3600000,
+  "dropped_packets": 0,
+  "gaps": 0,
+  "dropped_ms": 0,
+  "dropped_fraction": 0.0,
+  "peak_backlog_ms": 155,
+  "backlog_ms": {
+    "p50": 6.661,
+    "p95": 10.86,
+    "max": 154.984
+  },
+  "matched": 149,
+  "false_alerts": 0,
+  "missed": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_alerts_per_source_hour": 0.0,
+  "alert_delay_from_decidable_ms": {
+    "p50": 107.521,
+    "p95": 111.743,
+    "max": 112.299
+  },
+  "first_mp4_file_ms": {
+    "p50": 212.895,
+    "p95": 310.809,
+    "max": 412.064
+  },
+  "max_retained": 5,
+  "retained": 5,
+  "first_files_observed": 149,
+  "coalesced_writes": 0,
+  "evidence_errors": 0,
+  "resources": {
+    "peak_process_rss": 67502080,
+    "sampled_tree_rss": null,
+    "elapsed_s": 3600.0151
+  }
+}

@@ -1,0 +1,5921 @@
+{
+  "encoder": "siglip2",
+  "labels_sha256": "fab341679c20b0917173dcffffde367a71113fe63f3a645558cef2ebfbfefb55",
+  "archive_sha256": "86857f45f73792d5d313680ddbe95608d510b3dc2316cddb8eeca95adbe8e950",
+  "setup_s": 1.402495,
+  "index_s": 262.156903,
+  "versions": {
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "imageio-ffmpeg": "0.8.2",
+    "pillow": "13.0.0"
+  },
+  "resources": {
+    "peak_process_rss": 694394880,
+    "sampled_tree_rss": 843530240,
+    "elapsed_s": 281.9998
+  },
+  "metrics": {
+    "groups": 128,
+    "gold": 128,
+    "reported": 533,
+    "tp": 12,
+    "fp": 521,
+    "fn": 116,
+    "precision": 0.022514,
+    "recall": 0.09375,
+    "matched_iou": 0.670643,
+    "iou_per_reference": 0.062873,
+    "mean_best_iou_at_1": 0.129997,
+    "supported_fraction": 0.020638
+  },
+  "cases": [
+    {
+      "file": "W3NN2.mp4",
+      "source": "aa81e02f8ae21406cb4c92cb5c3507adaa41c0609a53daec4fd79f16c7c12657",
+      "annotation_row": 1986,
+      "duration_ms": 29720,
+      "predictions": [
+        [
+          26000,
+          27000
+        ],
+        [
+          23000,
+          25000
+        ],
+        [
+          29000,
+          29720
+        ],
+        [
+          18000,
+          20000
+        ]
+      ],
+      "citation_ms": [
+        26000,
+        23000,
+        29000,
+        18000
+      ],
+      "query_s": 0.020621,
+      "index_s": 1.886826,
+      "first_frame_s": 0.045117,
+      "truth": [
+        [
+          26700,
+          31000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "T9Y1N.mp4",
+      "source": "ad6061b1733ac5c292e2e9137794d978d5eddaf31fc96f1c2b6dd8803201028b",
+      "annotation_row": 459,
+      "duration_ms": 30560,
+      "predictions": [
+        [
+          19000,
+          20000
+        ],
+        [
+          23000,
+          25000
+        ],
+        [
+          21000,
+          22000
+        ],
+        [
+          5000,
+          6000
+        ],
+        [
+          7000,
+          8000
+        ]
+      ],
+      "citation_ms": [
+        19017,
+        23039,
+        21008,
+        5039,
+        7030
+      ],
+      "query_s": 0.018845,
+      "index_s": 2.257205,
+      "first_frame_s": 0.343701,
+      "truth": [
+        [
+          22400,
+          32000
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "SJ51G.mp4",
+      "source": "1078bc9d6feb4982543a7c9279fe1cb1fcd6c2fc428055d4319385138964d446",
+      "annotation_row": 476,
+      "duration_ms": 30980,
+      "predictions": [
+        [
+          3000,
+          6000
+        ],
+        [
+          17000,
+          18000
+        ],
+        [
+          1000,
+          2000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          19000,
+          21000
+        ]
+      ],
+      "citation_ms": [
+        4076,
+        17118,
+        1141,
+        23150,
+        20052
+      ],
+      "query_s": 0.021926,
+      "index_s": 1.608565,
+      "first_frame_s": 0.082467,
+      "truth": [
+        [
+          16000,
+          21700
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "AWR2R.mp4",
+      "source": "b89627de59912220ac6d1b686809185d7eaa392b6667ef16285da5b60f91f602",
+      "annotation_row": 1327,
+      "duration_ms": 35130,
+      "predictions": [
+        [
+          30000,
+          33000
+        ],
+        [
+          4000,
+          5000
+        ],
+        [
+          11000,
+          13000
+        ],
+        [
+          1000,
+          2000
+        ],
+        [
+          25000,
+          26000
+        ]
+      ],
+      "citation_ms": [
+        31023,
+        4004,
+        12012,
+        1009,
+        25000
+      ],
+      "query_s": 0.019419,
+      "index_s": 2.372514,
+      "first_frame_s": 0.130236,
+      "truth": [
+        [
+          2700,
+          11700
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "K0FAG.mp4",
+      "source": "28f778f7a5aa37e4d381a7e2084e1a3c303697a7ec70ca971b193387fd0302c5",
+      "annotation_row": 472,
+      "duration_ms": 29790,
+      "predictions": [
+        [
+          15000,
+          17000
+        ],
+        [
+          6000,
+          8000
+        ],
+        [
+          3000,
+          5000
+        ],
+        [
+          29000,
+          29790
+        ],
+        [
+          11000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        15023,
+        7011,
+        4006,
+        29045,
+        12018
+      ],
+      "query_s": 0.021909,
+      "index_s": 1.717323,
+      "first_frame_s": 0.209428,
+      "truth": [
+        [
+          11000,
+          21100
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "LDNE2.mp4",
+      "source": "e19f356105a29a9f43dd938f6e019bb79a33dfc66d558f612cb2c1660b8b4ba8",
+      "annotation_row": 1169,
+      "duration_ms": 31930,
+      "predictions": [
+        [
+          11000,
+          23000
+        ],
+        [
+          24000,
+          25000
+        ]
+      ],
+      "citation_ms": [
+        18000,
+        24000
+      ],
+      "query_s": 0.019283,
+      "index_s": 2.68089,
+      "first_frame_s": 0.239942,
+      "truth": [
+        [
+          23000,
+          33000
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "file": "K9EAZ.mp4",
+      "source": "0f56232507f5a5e927d1c20fc3c772ce521d3384ac2a8f56707d954ff330ad26",
+      "annotation_row": 1662,
+      "duration_ms": 33200,
+      "predictions": [
+        [
+          0,
+          8000
+        ],
+        [
+          22000,
+          23000
+        ],
+        [
+          24000,
+          25000
+        ]
+      ],
+      "citation_ms": [
+        4000,
+        22000,
+        24000
+      ],
+      "query_s": 0.022409,
+      "index_s": 2.134093,
+      "first_frame_s": 0.042027,
+      "truth": [
+        [
+          0,
+          10000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "DO48Z.mp4",
+      "source": "3b596d6d14b0112c9c07499d377419e35256bdae11c08c14a301b24628b6f269",
+      "annotation_row": 961,
+      "duration_ms": 31250,
+      "predictions": [
+        [
+          31000,
+          31250
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          22000,
+          27000
+        ]
+      ],
+      "citation_ms": [
+        31031,
+        0,
+        6006,
+        19019,
+        24024
+      ],
+      "query_s": 0.019324,
+      "index_s": 2.041753,
+      "first_frame_s": 0.06376,
+      "truth": [
+        [
+          800,
+          9000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "3Q6N1.mp4",
+      "source": "243e9b1572f4296a0d5c812ba1f5de8575ba50316fd0cdd17f4be35b64d7b5bd",
+      "annotation_row": 650,
+      "duration_ms": 13420,
+      "predictions": [
+        [
+          6000,
+          8000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          12000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        7000,
+        0,
+        12000
+      ],
+      "query_s": 0.018548,
+      "index_s": 1.005786,
+      "first_frame_s": 0.203718,
+      "truth": [
+        [
+          0,
+          4400
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "7KW31.mp4",
+      "source": "4c9413df022da8e271a3509a0d54b695fb6f7748bf5266e9926853b6a8932141",
+      "annotation_row": 3052,
+      "duration_ms": 11470,
+      "predictions": [
+        [
+          7000,
+          10000
+        ],
+        [
+          11000,
+          11470
+        ]
+      ],
+      "citation_ms": [
+        8032,
+        11023
+      ],
+      "query_s": 0.019565,
+      "index_s": 1.012778,
+      "first_frame_s": 0.367576,
+      "truth": [
+        [
+          0,
+          3400
+        ]
+      ],
+      "evidence": [
+        false,
+        false
+      ]
+    },
+    {
+      "file": "41T8C.mp4",
+      "source": "60a1d1e50ea6bb8e1041db6b1f0bde02d4797daec01727df7a61afddd51f691c",
+      "annotation_row": 2093,
+      "duration_ms": 21270,
+      "predictions": [
+        [
+          17000,
+          19000
+        ],
+        [
+          0,
+          2000
+        ],
+        [
+          14000,
+          16000
+        ],
+        [
+          6000,
+          7000
+        ]
+      ],
+      "citation_ms": [
+        17000,
+        0,
+        15000,
+        6000
+      ],
+      "query_s": 0.019533,
+      "index_s": 1.388852,
+      "first_frame_s": 0.049588,
+      "truth": [
+        [
+          5100,
+          11700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "FYYFX.mp4",
+      "source": "bb7cf267d6aefa571a7ace59b053c26dbd5a9db150736c74477f1aea4dcb7f83",
+      "annotation_row": 132,
+      "duration_ms": 31050,
+      "predictions": [
+        [
+          28000,
+          31000
+        ],
+        [
+          4000,
+          5000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          26000,
+          27000
+        ],
+        [
+          12000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        30000,
+        4000,
+        23000,
+        26000,
+        12000
+      ],
+      "query_s": 0.019408,
+      "index_s": 1.97474,
+      "first_frame_s": 0.061046,
+      "truth": [
+        [
+          2000,
+          11200
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "RBQ9Y.mp4",
+      "source": "867cc15ab6770dc6be7e6d3e0413e28142f1fe189a115e1564863c2cd466ed5d",
+      "annotation_row": 2297,
+      "duration_ms": 58400,
+      "predictions": [
+        [
+          0,
+          3000
+        ],
+        [
+          38000,
+          42000
+        ],
+        [
+          50000,
+          51000
+        ],
+        [
+          13000,
+          16000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        2030,
+        40019,
+        50032,
+        15020,
+        5007
+      ],
+      "query_s": 0.020097,
+      "index_s": 3.849015,
+      "first_frame_s": 0.045433,
+      "truth": [
+        [
+          47900,
+          54900
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "G6ZOB.mp4",
+      "source": "ea386ff8bd959b6071e670219bbfc7d3c56b9300cf09d1a724739bb80d07d7b6",
+      "annotation_row": 2618,
+      "duration_ms": 31440,
+      "predictions": [
+        [
+          9000,
+          11000
+        ],
+        [
+          27000,
+          28000
+        ],
+        [
+          4000,
+          5000
+        ],
+        [
+          29000,
+          31000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        9043,
+        27037,
+        4009,
+        29042,
+        15010
+      ],
+      "query_s": 0.019274,
+      "index_s": 1.959667,
+      "first_frame_s": 0.145443,
+      "truth": [
+        [
+          7000,
+          14900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "FAJEA.mp4",
+      "source": "3d2de6ca54c19f1726f841a2707fecc7a8bbe33c55a0a48c779b3f85b53f6823",
+      "annotation_row": 274,
+      "duration_ms": 30120,
+      "predictions": [
+        [
+          0,
+          3000
+        ],
+        [
+          17000,
+          19000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          20000,
+          21000
+        ]
+      ],
+      "citation_ms": [
+        1001,
+        17017,
+        12012,
+        20020
+      ],
+      "query_s": 0.021916,
+      "index_s": 1.899302,
+      "first_frame_s": 0.041491,
+      "truth": [
+        [
+          14300,
+          23500
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "S7JTZ.mp4",
+      "source": "d3fabdaf4c070fe9d4d68b9dcec77aa75ced1c6f3be3826b427a25744eb07288",
+      "annotation_row": 509,
+      "duration_ms": 28400,
+      "predictions": [
+        [
+          1000,
+          2000
+        ],
+        [
+          24000,
+          28400
+        ],
+        [
+          22000,
+          23000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        1003,
+        28025,
+        22005,
+        5016
+      ],
+      "query_s": 0.022253,
+      "index_s": 2.312176,
+      "first_frame_s": 0.093196,
+      "truth": [
+        [
+          3000,
+          14500
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "07TCM.mp4",
+      "source": "8653bba4116d190274b30ad3d78f531c3838aa85b779b81e2863e5257cd2cf17",
+      "annotation_row": 3682,
+      "duration_ms": 33900,
+      "predictions": [
+        [
+          12000,
+          13000
+        ],
+        [
+          32000,
+          33900
+        ],
+        [
+          5000,
+          7000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          0,
+          4000
+        ]
+      ],
+      "citation_ms": [
+        12000,
+        33000,
+        6000,
+        9000,
+        1000
+      ],
+      "query_s": 0.022308,
+      "index_s": 2.533044,
+      "first_frame_s": 0.17427,
+      "truth": [
+        [
+          6000,
+          15900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "BIJYC.mp4",
+      "source": "b4a7c0ed8e60e60e85b99c280b7573a4c5f23583501e7d2305466ebdfcd543a5",
+      "annotation_row": 1578,
+      "duration_ms": 35250,
+      "predictions": [
+        [
+          29000,
+          32000
+        ],
+        [
+          25000,
+          28000
+        ],
+        [
+          34000,
+          35000
+        ],
+        [
+          18000,
+          20000
+        ]
+      ],
+      "citation_ms": [
+        30030,
+        26026,
+        34001,
+        18018
+      ],
+      "query_s": 0.018829,
+      "index_s": 2.270486,
+      "first_frame_s": 0.107725,
+      "truth": [
+        [
+          20600,
+          36000
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "SR8IK.mp4",
+      "source": "b404b6d0b628724524c2662c2ebcf9fc21aed71331e5cb11bc10e0c5e56be116",
+      "annotation_row": 1402,
+      "duration_ms": 30620,
+      "predictions": [
+        [
+          28000,
+          29000
+        ],
+        [
+          15000,
+          17000
+        ],
+        [
+          8000,
+          11000
+        ],
+        [
+          23000,
+          25000
+        ],
+        [
+          21000,
+          22000
+        ]
+      ],
+      "citation_ms": [
+        28011,
+        16025,
+        9014,
+        23003,
+        21000
+      ],
+      "query_s": 0.022768,
+      "index_s": 3.800888,
+      "first_frame_s": 0.350635,
+      "truth": [
+        [
+          4600,
+          14900
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "X9LP4.mp4",
+      "source": "93dd4a2cfa6089a7c27d46e2c1748a22dc3633580541d68c81eac95e3127c6b9",
+      "annotation_row": 1626,
+      "duration_ms": 30910,
+      "predictions": [
+        [
+          19000,
+          30000
+        ],
+        [
+          14000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        28000,
+        14000
+      ],
+      "query_s": 0.02258,
+      "index_s": 2.461351,
+      "first_frame_s": 0.214383,
+      "truth": [
+        [
+          16700,
+          30700
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "file": "C10FA.mp4",
+      "source": "8ad88a175f7449bd16151252f42ab875d2143ae33b3d49646267f5110b9fb0cb",
+      "annotation_row": 2084,
+      "duration_ms": 36800,
+      "predictions": [
+        [
+          12000,
+          17000
+        ],
+        [
+          8000,
+          9000
+        ],
+        [
+          2000,
+          6000
+        ],
+        [
+          32000,
+          33000
+        ],
+        [
+          23000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        16016,
+        8008,
+        4004,
+        32032,
+        23023
+      ],
+      "query_s": 0.022411,
+      "index_s": 2.322555,
+      "first_frame_s": 0.093312,
+      "truth": [
+        [
+          16400,
+          32200
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "file": "XYJYK.mp4",
+      "source": "70ae05da380cc18fac7f68adde041f0d852f38b950bc4273cd6b3ebe0b11dabc",
+      "annotation_row": 3260,
+      "duration_ms": 32650,
+      "predictions": [
+        [
+          26000,
+          28000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          0,
+          4000
+        ],
+        [
+          8000,
+          10000
+        ],
+        [
+          12000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        26000,
+        31000,
+        1000,
+        9000,
+        12000
+      ],
+      "query_s": 0.021938,
+      "index_s": 2.014045,
+      "first_frame_s": 0.051079,
+      "truth": [
+        [
+          25300,
+          33500
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "N0ODO.mp4",
+      "source": "4c3082a9d3666aaf51d64797b58241bab2234f8f1e768f97472655e11780e671",
+      "annotation_row": 2947,
+      "duration_ms": 30740,
+      "predictions": [
+        [
+          15000,
+          18000
+        ],
+        [
+          12000,
+          14000
+        ],
+        [
+          30000,
+          30740
+        ],
+        [
+          26000,
+          27000
+        ],
+        [
+          21000,
+          22000
+        ]
+      ],
+      "citation_ms": [
+        16000,
+        12000,
+        30000,
+        26000,
+        21000
+      ],
+      "query_s": 0.020781,
+      "index_s": 1.96889,
+      "first_frame_s": 0.112638,
+      "truth": [
+        [
+          9200,
+          16800
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "PJDUN.mp4",
+      "source": "75411f0bab09446d951d0fe9881ebf2152b0ae9c5e1d05f21e4ee8a60a837b3c",
+      "annotation_row": 2405,
+      "duration_ms": 31150,
+      "predictions": [
+        [
+          28000,
+          31000
+        ],
+        [
+          12000,
+          16000
+        ],
+        [
+          18000,
+          20000
+        ],
+        [
+          26000,
+          27000
+        ],
+        [
+          24000,
+          25000
+        ]
+      ],
+      "citation_ms": [
+        30000,
+        15000,
+        18000,
+        26000,
+        24000
+      ],
+      "query_s": 0.022529,
+      "index_s": 2.040578,
+      "first_frame_s": 0.104455,
+      "truth": [
+        [
+          7900,
+          14600
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "UETQS.mp4",
+      "source": "9cf8e2ccfa788ce79ecc216aed70c1ba7891b3fdba1a1e331376d51adf46b0da",
+      "annotation_row": 3439,
+      "duration_ms": 31070,
+      "predictions": [
+        [
+          21000,
+          26000
+        ],
+        [
+          27000,
+          28000
+        ],
+        [
+          2000,
+          3000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          4000,
+          5000
+        ]
+      ],
+      "citation_ms": [
+        22021,
+        27103,
+        2033,
+        12084,
+        4066
+      ],
+      "query_s": 0.019034,
+      "index_s": 1.80101,
+      "first_frame_s": 0.05665,
+      "truth": [
+        [
+          1400,
+          11200
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "OJYDD.mp4",
+      "source": "238b108ffa4ce55286b5927ebe3c716df7ea34f328105ef4f4d0f13eef54192e",
+      "annotation_row": 1728,
+      "duration_ms": 36110,
+      "predictions": [
+        [
+          32000,
+          36110
+        ],
+        [
+          5000,
+          7000
+        ],
+        [
+          20000,
+          24000
+        ],
+        [
+          11000,
+          13000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        32032,
+        6006,
+        21021,
+        12012,
+        1001
+      ],
+      "query_s": 0.022528,
+      "index_s": 2.530693,
+      "first_frame_s": 0.273326,
+      "truth": [
+        [
+          21100,
+          33200
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "VIN5T.mp4",
+      "source": "c39db7ec6826b91e44fb2b5c974a32d7e1d8b055f734eaef03e666be2ddf9c22",
+      "annotation_row": 837,
+      "duration_ms": 20060,
+      "predictions": [
+        [
+          5000,
+          8000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        6000,
+        13055
+      ],
+      "query_s": 0.022311,
+      "index_s": 1.343483,
+      "first_frame_s": 0.1894,
+      "truth": [
+        [
+          2000,
+          8800
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "file": "0FM93.mp4",
+      "source": "3ac62bec68755e3233eacbc5f47bb844085e6a215bf6cfd2c98d6ec7283ebc33",
+      "annotation_row": 1434,
+      "duration_ms": 38200,
+      "predictions": [
+        [
+          28000,
+          33000
+        ],
+        [
+          19000,
+          22000
+        ],
+        [
+          23000,
+          27000
+        ]
+      ],
+      "citation_ms": [
+        29021,
+        19022,
+        25014
+      ],
+      "query_s": 0.019671,
+      "index_s": 2.505223,
+      "first_frame_s": 0.124082,
+      "truth": [
+        [
+          23000,
+          39000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "3P055.mp4",
+      "source": "b77d6857c598fb39755e3f8908201e833a4621e2bf20fd49b276e4f6a5959e31",
+      "annotation_row": 2357,
+      "duration_ms": 43140,
+      "predictions": [
+        [
+          39000,
+          42000
+        ],
+        [
+          19000,
+          24000
+        ],
+        [
+          28000,
+          30000
+        ],
+        [
+          3000,
+          5000
+        ],
+        [
+          26000,
+          27000
+        ]
+      ],
+      "citation_ms": [
+        40022,
+        21033,
+        29011,
+        3033,
+        26044
+      ],
+      "query_s": 0.020403,
+      "index_s": 2.397948,
+      "first_frame_s": 0.078348,
+      "truth": [
+        [
+          7500,
+          27700
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "T5SI3.mp4",
+      "source": "8c6bfe432fc3f34af24e51861e840f71cd64691f0254bd60f53418c89b4148d5",
+      "annotation_row": 2393,
+      "duration_ms": 13650,
+      "predictions": [
+        [
+          3000,
+          6000
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "citation_ms": [
+        4000,
+        0
+      ],
+      "query_s": 0.018916,
+      "index_s": 1.158148,
+      "first_frame_s": 0.167141,
+      "truth": [
+        [
+          1600,
+          6600
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "file": "CM6T8.mp4",
+      "source": "cdeea6b6e2d151be62fc744a0e9cebe1e8b0baa17c714250a623694177e80365",
+      "annotation_row": 883,
+      "duration_ms": 12120,
+      "predictions": [
+        [
+          8000,
+          10000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        8049,
+        11042,
+        5056
+      ],
+      "query_s": 0.019458,
+      "index_s": 0.853987,
+      "first_frame_s": 0.333172,
+      "truth": [
+        [
+          0,
+          3200
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "SANRG.mp4",
+      "source": "d2f936a3bae7b0910663c451ad00c977970fb246d600df38046513336f14619e",
+      "annotation_row": 2376,
+      "duration_ms": 31970,
+      "predictions": [
+        [
+          10000,
+          18000
+        ],
+        [
+          7000,
+          9000
+        ],
+        [
+          1000,
+          4000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        15128,
+        8027,
+        2007,
+        5094
+      ],
+      "query_s": 0.022595,
+      "index_s": 1.670559,
+      "first_frame_s": 0.139457,
+      "truth": [
+        [
+          13300,
+          21200
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "TUJF4.mp4",
+      "source": "4eee189612e0f6b05adb3de884e4bb69f4b675fa977f67ed0c67876a5da9e82c",
+      "annotation_row": 596,
+      "duration_ms": 29440,
+      "predictions": [
+        [
+          7000,
+          12000
+        ],
+        [
+          18000,
+          21000
+        ],
+        [
+          13000,
+          15000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          16000,
+          17000
+        ]
+      ],
+      "citation_ms": [
+        8008,
+        20020,
+        13013,
+        22022,
+        16016
+      ],
+      "query_s": 0.022451,
+      "index_s": 1.932282,
+      "first_frame_s": 0.153853,
+      "truth": [
+        [
+          900,
+          8200
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "FLLUJ.mp4",
+      "source": "56df0eae5b176cd1c0403ee5262a287ecd25806d4d86560a7803802162299641",
+      "annotation_row": 1453,
+      "duration_ms": 30650,
+      "predictions": [
+        [
+          4000,
+          9000
+        ],
+        [
+          0,
+          3000
+        ],
+        [
+          10000,
+          11000
+        ],
+        [
+          13000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        4000,
+        0,
+        10000,
+        13000
+      ],
+      "query_s": 0.021832,
+      "index_s": 1.902314,
+      "first_frame_s": 0.081267,
+      "truth": [
+        [
+          12900,
+          26800
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "99B6U.mp4",
+      "source": "d305c92456db8f3b1f5e329de0513c87fba16c143b6bd9dd755d5dfca06c2e9c",
+      "annotation_row": 1412,
+      "duration_ms": 27930,
+      "predictions": [
+        [
+          7000,
+          11000
+        ],
+        [
+          24000,
+          26000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          15000,
+          16000
+        ],
+        [
+          27000,
+          27930
+        ]
+      ],
+      "citation_ms": [
+        9000,
+        24000,
+        13000,
+        15000,
+        27000
+      ],
+      "query_s": 0.022433,
+      "index_s": 1.759404,
+      "first_frame_s": 0.110306,
+      "truth": [
+        [
+          16900,
+          22500
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "7RXMM.mp4",
+      "source": "89014183e247524560fec3b303b576912ebc977529f041352754bd48e0cba307",
+      "annotation_row": 1085,
+      "duration_ms": 25120,
+      "predictions": [
+        [
+          3000,
+          5000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          23000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        4026,
+        19048,
+        6009,
+        23014
+      ],
+      "query_s": 0.018728,
+      "index_s": 1.538594,
+      "first_frame_s": 0.078944,
+      "truth": [
+        [
+          0,
+          8000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "1GGRY.mp4",
+      "source": "a5dcd20d4aa58db30bc0c9eff00e2b3dfdf43b0ef8274c824a7bd70c7c4df911",
+      "annotation_row": 2884,
+      "duration_ms": 21080,
+      "predictions": [
+        [
+          3000,
+          5000
+        ],
+        [
+          12000,
+          15000
+        ]
+      ],
+      "citation_ms": [
+        4009,
+        14032
+      ],
+      "query_s": 0.022624,
+      "index_s": 1.644961,
+      "first_frame_s": 0.133917,
+      "truth": [
+        [
+          800,
+          6100
+        ]
+      ],
+      "evidence": [
+        true,
+        false
+      ]
+    },
+    {
+      "file": "OWCJT.mp4",
+      "source": "245bccff92e037aa676b1f55b02cefdd3fc100a37818577a253e71ef7dfa13a1",
+      "annotation_row": 3337,
+      "duration_ms": 15420,
+      "predictions": [
+        [
+          4000,
+          6000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          12000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        5000,
+        9000,
+        14000,
+        12000
+      ],
+      "query_s": 0.021565,
+      "index_s": 1.137294,
+      "first_frame_s": 0.170259,
+      "truth": [
+        [
+          7600,
+          11900
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "ZDV60.mp4",
+      "source": "d5c87d16115fef675f160064ad9a7b9a78e53d90319957ae7e95eb16f1b4bff3",
+      "annotation_row": 191,
+      "duration_ms": 30840,
+      "predictions": [
+        [
+          7000,
+          13000
+        ],
+        [
+          25000,
+          27000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          17000,
+          18000
+        ]
+      ],
+      "citation_ms": [
+        11093,
+        26101,
+        23002,
+        19086,
+        17129
+      ],
+      "query_s": 0.022471,
+      "index_s": 1.688382,
+      "first_frame_s": 0.094578,
+      "truth": [
+        [
+          300,
+          9200
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "S4P5J.mp4",
+      "source": "d64704f14e9cdde53a4c911bf48a9e2978c2863b81196465f3b920c08b621387",
+      "annotation_row": 2025,
+      "duration_ms": 41520,
+      "predictions": [
+        [
+          35000,
+          36000
+        ],
+        [
+          6000,
+          8000
+        ],
+        [
+          23000,
+          28000
+        ],
+        [
+          38000,
+          41000
+        ],
+        [
+          30000,
+          31000
+        ]
+      ],
+      "citation_ms": [
+        35002,
+        7007,
+        25025,
+        40007,
+        30030
+      ],
+      "query_s": 0.022295,
+      "index_s": 2.447102,
+      "first_frame_s": 0.049096,
+      "truth": [
+        [
+          5900,
+          24800
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "3W1GP.mp4",
+      "source": "f9786b99fdb14ff7b625e2f33ea14f10fef8d5b9dbad4dbc99b634446b146f7e",
+      "annotation_row": 1273,
+      "duration_ms": 35090,
+      "predictions": [
+        [
+          8000,
+          13000
+        ],
+        [
+          35000,
+          35090
+        ],
+        [
+          14000,
+          18000
+        ],
+        [
+          24000,
+          25000
+        ],
+        [
+          22000,
+          23000
+        ]
+      ],
+      "citation_ms": [
+        9009,
+        35002,
+        16016,
+        24024,
+        22022
+      ],
+      "query_s": 0.021768,
+      "index_s": 2.326585,
+      "first_frame_s": 0.068154,
+      "truth": [
+        [
+          25200,
+          31300
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "NDDHA.mp4",
+      "source": "a92703947279ddfefa5ee0c08b79a6f0bf6181605fbbf51e74ee853e2fc8e19a",
+      "annotation_row": 705,
+      "duration_ms": 26030,
+      "predictions": [
+        [
+          16000,
+          20000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          21000,
+          22000
+        ],
+        [
+          11000,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        16000,
+        14000,
+        9000,
+        21000,
+        11000
+      ],
+      "query_s": 0.018879,
+      "index_s": 2.010923,
+      "first_frame_s": 0.13283,
+      "truth": [
+        [
+          11800,
+          24300
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "T06AT.mp4",
+      "source": "a4a11fcf7e1c26fb6257b700d9e8478035a96505d797274e789e1317691bd9c6",
+      "annotation_row": 517,
+      "duration_ms": 30910,
+      "predictions": [
+        [
+          11000,
+          14000
+        ],
+        [
+          4000,
+          5000
+        ],
+        [
+          8000,
+          9000
+        ],
+        [
+          25000,
+          27000
+        ],
+        [
+          22000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        13000,
+        4000,
+        8000,
+        25000,
+        23000
+      ],
+      "query_s": 0.019168,
+      "index_s": 1.894068,
+      "first_frame_s": 0.069925,
+      "truth": [
+        [
+          0,
+          13400
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "LSCMZ.mp4",
+      "source": "edc2c7665304740fffd2c437394792ef5381cec43b94c7e54263320b54d934bc",
+      "annotation_row": 1393,
+      "duration_ms": 18510,
+      "predictions": [
+        [
+          3000,
+          4000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        3000,
+        11000,
+        13000,
+        5000
+      ],
+      "query_s": 0.021868,
+      "index_s": 1.743305,
+      "first_frame_s": 0.217154,
+      "truth": [
+        [
+          0,
+          7600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "MHAGN.mp4",
+      "source": "7a040f69733fce011e9655c07280eb7b600cda430d9869dc3ac62e1be422983d",
+      "annotation_row": 1068,
+      "duration_ms": 21040,
+      "predictions": [
+        [
+          0,
+          1000
+        ],
+        [
+          17000,
+          18000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          2000,
+          3000
+        ]
+      ],
+      "citation_ms": [
+        0,
+        17003,
+        19046,
+        12016,
+        2043
+      ],
+      "query_s": 0.022076,
+      "index_s": 1.28458,
+      "first_frame_s": 0.0491,
+      "truth": [
+        [
+          7000,
+          12600
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "KZR42.mp4",
+      "source": "8cbbe41b8c2f011f3cd107ff0bbff9b7ec833cf4740166e6d96478714235f418",
+      "annotation_row": 1484,
+      "duration_ms": 30910,
+      "predictions": [
+        [
+          4000,
+          7000
+        ],
+        [
+          0,
+          2000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          27000,
+          28000
+        ],
+        [
+          24000,
+          25000
+        ]
+      ],
+      "citation_ms": [
+        4030,
+        0,
+        14005,
+        27003,
+        24013
+      ],
+      "query_s": 0.018774,
+      "index_s": 2.424782,
+      "first_frame_s": 0.209397,
+      "truth": [
+        [
+          8400,
+          16700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "L39A4.mp4",
+      "source": "02233b965a8315f367e8e5367ddd4ec37d78aa2c1ae7197b6290538cb5882dda",
+      "annotation_row": 395,
+      "duration_ms": 37610,
+      "predictions": [
+        [
+          27000,
+          33000
+        ],
+        [
+          11000,
+          13000
+        ],
+        [
+          7000,
+          9000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          4000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        30000,
+        11000,
+        7000,
+        23000,
+        4000
+      ],
+      "query_s": 0.019433,
+      "index_s": 2.180913,
+      "first_frame_s": 0.151388,
+      "truth": [
+        [
+          600,
+          7800
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "0KZYF.mp4",
+      "source": "4c6547e6104b3818c625733f4ee79b6b82c28ab695e3cc8aa09f6310496ce859",
+      "annotation_row": 1515,
+      "duration_ms": 30740,
+      "predictions": [
+        [
+          3000,
+          9000
+        ],
+        [
+          17000,
+          18000
+        ]
+      ],
+      "citation_ms": [
+        4004,
+        17017
+      ],
+      "query_s": 0.018908,
+      "index_s": 2.288884,
+      "first_frame_s": 0.13997,
+      "truth": [
+        [
+          5800,
+          12300
+        ]
+      ],
+      "evidence": [
+        false,
+        false
+      ]
+    },
+    {
+      "file": "93REJ.mp4",
+      "source": "d0a654680e3ae53d876afef291180c639c9a1252aba0098ab24bee2df0a4317c",
+      "annotation_row": 2980,
+      "duration_ms": 30810,
+      "predictions": [
+        [
+          3000,
+          5000
+        ],
+        [
+          8000,
+          10000
+        ],
+        [
+          6000,
+          7000
+        ],
+        [
+          15000,
+          17000
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "citation_ms": [
+        3000,
+        8000,
+        6000,
+        16000,
+        0
+      ],
+      "query_s": 0.018864,
+      "index_s": 1.889827,
+      "first_frame_s": 0.071057,
+      "truth": [
+        [
+          3400,
+          10500
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "V0ZD9.mp4",
+      "source": "39b43ff5964e6beca409d3d818494083306b6975d417bf4024611a7da7a7e043",
+      "annotation_row": 150,
+      "duration_ms": 37830,
+      "predictions": [
+        [
+          32000,
+          36000
+        ],
+        [
+          25000,
+          28000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          6000,
+          7000
+        ]
+      ],
+      "citation_ms": [
+        35045,
+        27058,
+        9128,
+        11084,
+        6031
+      ],
+      "query_s": 0.022321,
+      "index_s": 2.10816,
+      "first_frame_s": 0.065725,
+      "truth": [
+        [
+          500,
+          16000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "file": "FRGXE.mp4",
+      "source": "42f04a66425494040c305898241579e7535f8e3ea80a630e7d3ec472c01cba16",
+      "annotation_row": 1303,
+      "duration_ms": 21570,
+      "predictions": [
+        [
+          7000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        8048
+      ],
+      "query_s": 0.019355,
+      "index_s": 1.383431,
+      "first_frame_s": 0.128153,
+      "truth": [
+        [
+          2100,
+          8600
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "file": "5B9XE.mp4",
+      "source": "def959cd5787e059e028a85b492dee0ce71768460e042ef9bf195e5620193a68",
+      "annotation_row": 281,
+      "duration_ms": 32140,
+      "predictions": [
+        [
+          6000,
+          7000
+        ],
+        [
+          20000,
+          23000
+        ],
+        [
+          11000,
+          14000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          16000,
+          18000
+        ]
+      ],
+      "citation_ms": [
+        6033,
+        20055,
+        12066,
+        3098,
+        16142
+      ],
+      "query_s": 0.019418,
+      "index_s": 1.6551,
+      "first_frame_s": 0.054368,
+      "truth": [
+        [
+          18700,
+          29000
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "RV5CK.mp4",
+      "source": "a3fc95895328add63bbbcae399ced88d0e983b22055478cd9987bac648009dd0",
+      "annotation_row": 2441,
+      "duration_ms": 33200,
+      "predictions": [
+        [
+          28000,
+          33200
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          9000,
+          11000
+        ],
+        [
+          19000,
+          20000
+        ]
+      ],
+      "citation_ms": [
+        32400,
+        14000,
+        10000,
+        19000
+      ],
+      "query_s": 0.022483,
+      "index_s": 2.081844,
+      "first_frame_s": 0.072058,
+      "truth": [
+        [
+          27100,
+          34000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "0PVKV.mp4",
+      "source": "5e2c3e915b9910f62f757872578dcbd2743ed78aad0291004abb679d0a6ecb5a",
+      "annotation_row": 3033,
+      "duration_ms": 32500,
+      "predictions": [
+        [
+          20000,
+          21000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          6000,
+          8000
+        ],
+        [
+          15000,
+          16000
+        ],
+        [
+          9000,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        20000,
+        22000,
+        7000,
+        15000,
+        11000
+      ],
+      "query_s": 0.018927,
+      "index_s": 2.097594,
+      "first_frame_s": 0.080018,
+      "truth": [
+        [
+          20100,
+          25100
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "73ZXZ.mp4",
+      "source": "c31a0328da59a55fc028f4c838d4ce4a8db23294fdb24128d786b20758165f06",
+      "annotation_row": 3096,
+      "duration_ms": 17070,
+      "predictions": [
+        [
+          3000,
+          10000
+        ],
+        [
+          11000,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        6006,
+        11011
+      ],
+      "query_s": 0.019086,
+      "index_s": 1.353334,
+      "first_frame_s": 0.162909,
+      "truth": [
+        [
+          7500,
+          12800
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "file": "ZDWM7.mp4",
+      "source": "51ec329d32817c8266b5c9f54e072e412640dcb1e27943ef39d1e728b2609a93",
+      "annotation_row": 1096,
+      "duration_ms": 30460,
+      "predictions": [
+        [
+          0,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        11020
+      ],
+      "query_s": 0.018999,
+      "index_s": 2.448169,
+      "first_frame_s": 0.053651,
+      "truth": [
+        [
+          0,
+          9500
+        ]
+      ],
+      "evidence": [
+        false
+      ]
+    },
+    {
+      "file": "47Y1V.mp4",
+      "source": "9d386785e18443404e1890f45844452a510a652053f9a198f65c50e0fffbb262",
+      "annotation_row": 3465,
+      "duration_ms": 30510,
+      "predictions": [
+        [
+          6000,
+          9000
+        ],
+        [
+          23000,
+          27000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          17000,
+          18000
+        ]
+      ],
+      "citation_ms": [
+        7007,
+        23023,
+        14014,
+        17017
+      ],
+      "query_s": 0.024763,
+      "index_s": 1.993385,
+      "first_frame_s": 0.150716,
+      "truth": [
+        [
+          1700,
+          15600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "1KC11.mp4",
+      "source": "6440dda03f6886db32dcb9f229ed8f8a880dc1582b4571646b9d2bd740dc48aa",
+      "annotation_row": 2391,
+      "duration_ms": 36080,
+      "predictions": [
+        [
+          5000,
+          7000
+        ],
+        [
+          1000,
+          2000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          32000,
+          33000
+        ],
+        [
+          11000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        5000,
+        1000,
+        19000,
+        32000,
+        12000
+      ],
+      "query_s": 0.020202,
+      "index_s": 2.932884,
+      "first_frame_s": 0.295211,
+      "truth": [
+        [
+          2700,
+          8900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "DLOS7.mp4",
+      "source": "bbb00a749c897339927fe5ab4a31628ae00f03135f205ec8b896e5773af7767e",
+      "annotation_row": 1260,
+      "duration_ms": 41470,
+      "predictions": [
+        [
+          39000,
+          40000
+        ],
+        [
+          15000,
+          22000
+        ],
+        [
+          26000,
+          27000
+        ],
+        [
+          24000,
+          25000
+        ]
+      ],
+      "citation_ms": [
+        39000,
+        19000,
+        26000,
+        24000
+      ],
+      "query_s": 0.019863,
+      "index_s": 2.449682,
+      "first_frame_s": 0.044815,
+      "truth": [
+        [
+          13800,
+          20900
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "1VF27.mp4",
+      "source": "7b2352a0bf57a708326a766b4bde1aeea449d579265d149bcac911550bd98058",
+      "annotation_row": 2404,
+      "duration_ms": 20570,
+      "predictions": [
+        [
+          17000,
+          18000
+        ],
+        [
+          0,
+          2000
+        ],
+        [
+          15000,
+          16000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        17005,
+        0,
+        15022,
+        13039
+      ],
+      "query_s": 0.026332,
+      "index_s": 1.298952,
+      "first_frame_s": 0.079532,
+      "truth": [
+        [
+          11000,
+          18000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "file": "UEVVN.mp4",
+      "source": "541bc432ef374ea4f172677fa4f71e191c141366008bb02b3f89559d86353489",
+      "annotation_row": 3335,
+      "duration_ms": 17790,
+      "predictions": [
+        [
+          14000,
+          17000
+        ],
+        [
+          10000,
+          11000
+        ],
+        [
+          12000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        16000,
+        10000,
+        12000
+      ],
+      "query_s": 0.019069,
+      "index_s": 1.258488,
+      "first_frame_s": 0.146163,
+      "truth": [
+        [
+          1200,
+          8700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "W7EDM.mp4",
+      "source": "8cc8aef721307d44c675b8fbef1c075137d63775995d9dea95d92f8aeecf6c76",
+      "annotation_row": 993,
+      "duration_ms": 20570,
+      "predictions": [
+        [
+          17000,
+          20570
+        ],
+        [
+          4000,
+          5000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          10000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        17005,
+        4026,
+        14001,
+        12018,
+        10035
+      ],
+      "query_s": 0.019177,
+      "index_s": 1.272863,
+      "first_frame_s": 0.077099,
+      "truth": [
+        [
+          400,
+          5200
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "ZHRPD.mp4",
+      "source": "c191e632906321890d04f89cbb05917105f849be1ca7465b72fe5677d7143cd7",
+      "annotation_row": 77,
+      "duration_ms": 29770,
+      "predictions": [
+        [
+          3000,
+          5000
+        ],
+        [
+          6000,
+          9000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          18000,
+          19000
+        ]
+      ],
+      "citation_ms": [
+        3000,
+        6000,
+        16000,
+        14000,
+        18000
+      ],
+      "query_s": 0.020056,
+      "index_s": 2.229506,
+      "first_frame_s": 0.067238,
+      "truth": [
+        [
+          11800,
+          19600
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "file": "N0ZPI.mp4",
+      "source": "d1d6ea0eb2bf60bb5822fd9395eb1b3954f83c8ec04e90d0aa96812bb984a8b7",
+      "annotation_row": 316,
+      "duration_ms": 30120,
+      "predictions": [
+        [
+          20000,
+          21000
+        ],
+        [
+          25000,
+          26000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          30000,
+          30120
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        20020,
+        25025,
+        12012,
+        30030,
+        5005
+      ],
+      "query_s": 0.022365,
+      "index_s": 1.985043,
+      "first_frame_s": 0.09501,
+      "truth": [
+        [
+          14400,
+          20800
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "WSKTN.mp4",
+      "source": "4d74921180cd0cde45d1cf53f73a674934875a79d74fe05b4d9875e73ceba55e",
+      "annotation_row": 3313,
+      "duration_ms": 31810,
+      "predictions": [
+        [
+          1000,
+          6000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          10000,
+          11000
+        ],
+        [
+          22000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        1004,
+        12012,
+        19006,
+        10005,
+        23021
+      ],
+      "query_s": 0.019216,
+      "index_s": 3.955129,
+      "first_frame_s": 0.2057,
+      "truth": [
+        [
+          0,
+          5000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "R971Z.mp4",
+      "source": "8584f82b3b4589c7f9708180f3f0763cbe19d425c099fdea0f06386efb2a9c1d",
+      "annotation_row": 1490,
+      "duration_ms": 35970,
+      "predictions": [
+        [
+          0,
+          4000
+        ],
+        [
+          25000,
+          27000
+        ],
+        [
+          29000,
+          30000
+        ],
+        [
+          21000,
+          24000
+        ],
+        [
+          18000,
+          20000
+        ]
+      ],
+      "citation_ms": [
+        2009,
+        25008,
+        29025,
+        22028,
+        19015
+      ],
+      "query_s": 0.01889,
+      "index_s": 3.016544,
+      "first_frame_s": 0.054679,
+      "truth": [
+        [
+          14000,
+          23400
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "file": "OVFVJ.mp4",
+      "source": "d2afb6573997c8bc29b5270f7f55cea04a69879feded5c9edb038792b11b3afb",
+      "annotation_row": 1473,
+      "duration_ms": 33270,
+      "predictions": [
+        [
+          6000,
+          9000
+        ],
+        [
+          20000,
+          21000
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          3000,
+          5000
+        ],
+        [
+          10000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        7081,
+        20040,
+        16032,
+        3073,
+        10020
+      ],
+      "query_s": 0.019509,
+      "index_s": 1.902548,
+      "first_frame_s": 0.057387,
+      "truth": [
+        [
+          22100,
+          34000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "RG0JH.mp4",
+      "source": "49ef08919b3caac72eb5af6310c48f53c059a4d28d46bca9d18a23cd5def553b",
+      "annotation_row": 2959,
+      "duration_ms": 17370,
+      "predictions": [
+        [
+          12000,
+          14000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        12018,
+        3004,
+        15022
+      ],
+      "query_s": 0.018797,
+      "index_s": 1.155924,
+      "first_frame_s": 0.260396,
+      "truth": [
+        [
+          0,
+          8100
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "DSZYT.mp4",
+      "source": "8f8fd7c57fc04dd3c9a9896862d666694e32147ce4f4d233d54f20d78f432211",
+      "annotation_row": 727,
+      "duration_ms": 30860,
+      "predictions": [
+        [
+          3000,
+          4000
+        ],
+        [
+          21000,
+          22000
+        ],
+        [
+          18000,
+          19000
+        ],
+        [
+          12000,
+          15000
+        ],
+        [
+          29000,
+          30000
+        ]
+      ],
+      "citation_ms": [
+        3003,
+        21021,
+        18018,
+        13013,
+        29029
+      ],
+      "query_s": 0.019189,
+      "index_s": 2.249238,
+      "first_frame_s": 0.143479,
+      "truth": [
+        [
+          0,
+          8300
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "3C1ZN.mp4",
+      "source": "8ba4e844c358f4edd24ae43162ce02fbb1254bd07d3de217221f55b67a145700",
+      "annotation_row": 1107,
+      "duration_ms": 30860,
+      "predictions": [
+        [
+          25000,
+          27000
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          28000,
+          30860
+        ],
+        [
+          20000,
+          23000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        25000,
+        17000,
+        28000,
+        22000,
+        13000
+      ],
+      "query_s": 0.01932,
+      "index_s": 2.350841,
+      "first_frame_s": 0.057608,
+      "truth": [
+        [
+          24400,
+          28800
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "O0349.mp4",
+      "source": "410208bb229a8b8d4214eb0e8ba71db8f9d53c0b7bdf8679e4a80eca2481aba0",
+      "annotation_row": 724,
+      "duration_ms": 31090,
+      "predictions": [
+        [
+          9000,
+          12000
+        ],
+        [
+          22000,
+          24000
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          27000,
+          29000
+        ],
+        [
+          20000,
+          21000
+        ]
+      ],
+      "citation_ms": [
+        9000,
+        23019,
+        16026,
+        27001,
+        20008
+      ],
+      "query_s": 0.022573,
+      "index_s": 2.11525,
+      "first_frame_s": 0.060536,
+      "truth": [
+        [
+          0,
+          10700
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "VW4UD.mp4",
+      "source": "ce745f22ee0ff062524459c4edebb1d0f5e9ea18f8a934d96ddc95dfbc43a203",
+      "annotation_row": 1743,
+      "duration_ms": 26940,
+      "predictions": [
+        [
+          20000,
+          25000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          26000,
+          26940
+        ]
+      ],
+      "citation_ms": [
+        22053,
+        3004,
+        26019
+      ],
+      "query_s": 0.022165,
+      "index_s": 1.681656,
+      "first_frame_s": 0.123146,
+      "truth": [
+        [
+          9300,
+          13900
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "8NEYJ.mp4",
+      "source": "417b091cafa87d3a3e581f4a3d3da3a8681141f4c0f4bab4c003d55eb4192119",
+      "annotation_row": 2377,
+      "duration_ms": 31180,
+      "predictions": [
+        [
+          6000,
+          8000
+        ],
+        [
+          18000,
+          19000
+        ],
+        [
+          1000,
+          5000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          21000,
+          22000
+        ]
+      ],
+      "citation_ms": [
+        7000,
+        18000,
+        2000,
+        12000,
+        21000
+      ],
+      "query_s": 0.022261,
+      "index_s": 2.115891,
+      "first_frame_s": 0.125082,
+      "truth": [
+        [
+          3500,
+          9000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "S407A.mp4",
+      "source": "717de15981762ca00268f6dee3952ddc603cda897d02aa980e061e629d3f91dd",
+      "annotation_row": 3283,
+      "duration_ms": 21460,
+      "predictions": [
+        [
+          3000,
+          4000
+        ],
+        [
+          12000,
+          13000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        3004,
+        12018,
+        19048,
+        5047
+      ],
+      "query_s": 0.01907,
+      "index_s": 1.319134,
+      "first_frame_s": 0.085841,
+      "truth": [
+        [
+          13200,
+          21400
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "ATCOR.mp4",
+      "source": "970f9d57c3885b995aa83bac4dea9468c5f30815e170f00bf6b1962e0ff9cd4b",
+      "annotation_row": 2511,
+      "duration_ms": 30300,
+      "predictions": [
+        [
+          24000,
+          27000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          28000,
+          29000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        24007,
+        19025,
+        16016,
+        28019,
+        1003
+      ],
+      "query_s": 0.022344,
+      "index_s": 2.349241,
+      "first_frame_s": 0.07209,
+      "truth": [
+        [
+          19700,
+          25800
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "GYVK9.mp4",
+      "source": "0f136367cb952cdf3c3028abc9249cb18ab97d051ce7ec6c92113f65bcd75d6e",
+      "annotation_row": 2235,
+      "duration_ms": 28860,
+      "predictions": [
+        [
+          11000,
+          15000
+        ],
+        [
+          17000,
+          19000
+        ],
+        [
+          0,
+          3000
+        ],
+        [
+          24000,
+          27000
+        ]
+      ],
+      "citation_ms": [
+        14014,
+        18018,
+        0,
+        25025
+      ],
+      "query_s": 0.022433,
+      "index_s": 1.873472,
+      "first_frame_s": 0.087043,
+      "truth": [
+        [
+          17600,
+          22500
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "10M0F.mp4",
+      "source": "f5e3a44796292d2d41863fbea8733ec0625e635c3b63659871aacf9e31b31bb1",
+      "annotation_row": 3635,
+      "duration_ms": 32740,
+      "predictions": [
+        [
+          5000,
+          10000
+        ],
+        [
+          18000,
+          20000
+        ],
+        [
+          11000,
+          15000
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "citation_ms": [
+        9025,
+        19019,
+        13003,
+        3008,
+        0
+      ],
+      "query_s": 0.019045,
+      "index_s": 4.174088,
+      "first_frame_s": 0.614223,
+      "truth": [
+        [
+          19300,
+          24800
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "136V6.mp4",
+      "source": "9d809158cadb63a2add3a88c97e7f7a46d7e5c4a29edcca0317875efe4ccf9df",
+      "annotation_row": 1597,
+      "duration_ms": 34330,
+      "predictions": [
+        [
+          4000,
+          6000
+        ],
+        [
+          33000,
+          34330
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          10000,
+          14000
+        ],
+        [
+          7000,
+          8000
+        ]
+      ],
+      "citation_ms": [
+        4000,
+        34000,
+        31000,
+        11000,
+        7000
+      ],
+      "query_s": 0.022478,
+      "index_s": 2.234694,
+      "first_frame_s": 0.114242,
+      "truth": [
+        [
+          0,
+          5400
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "QWKVM.mp4",
+      "source": "3439fe78d4f9c9a274f5fbc70acd424037afb225ab501bba166817307d123f71",
+      "annotation_row": 352,
+      "duration_ms": 30840,
+      "predictions": [
+        [
+          2000,
+          4000
+        ],
+        [
+          16000,
+          18000
+        ],
+        [
+          8000,
+          9000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          24000,
+          25000
+        ]
+      ],
+      "citation_ms": [
+        2000,
+        17000,
+        8000,
+        19000,
+        24000
+      ],
+      "query_s": 0.022026,
+      "index_s": 1.877187,
+      "first_frame_s": 0.061561,
+      "truth": [
+        [
+          10300,
+          19100
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "SV6KF.mp4",
+      "source": "0564087f0c57835bea5f1769a8590ff17fd49f1d5f29ec08b9915bbd23e4f124",
+      "annotation_row": 171,
+      "duration_ms": 22360,
+      "predictions": [
+        [
+          3000,
+          7000
+        ],
+        [
+          10000,
+          11000
+        ],
+        [
+          8000,
+          9000
+        ]
+      ],
+      "citation_ms": [
+        3003,
+        10010,
+        8008
+      ],
+      "query_s": 0.022011,
+      "index_s": 1.69602,
+      "first_frame_s": 0.145186,
+      "truth": [
+        [
+          9300,
+          14500
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "V0WK7.mp4",
+      "source": "6efa9d0aa1c704c2627ca429b65c0e0b7d342507227043a69e784e77fc21207d",
+      "annotation_row": 629,
+      "duration_ms": 31000,
+      "predictions": [
+        [
+          15000,
+          18000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          19000,
+          23000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        17000,
+        0,
+        21000,
+        13000
+      ],
+      "query_s": 0.022503,
+      "index_s": 2.668084,
+      "first_frame_s": 0.421686,
+      "truth": [
+        [
+          6100,
+          16100
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "E8JEJ.mp4",
+      "source": "76dfc92bedad9557ad2f44b750917a862b1e513845fb5b8f02aba0f93050eafc",
+      "annotation_row": 3268,
+      "duration_ms": 22240,
+      "predictions": [
+        [
+          4000,
+          6000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          21000,
+          22240
+        ],
+        [
+          1000,
+          3000
+        ]
+      ],
+      "citation_ms": [
+        5000,
+        19000,
+        21000,
+        2000
+      ],
+      "query_s": 0.02193,
+      "index_s": 1.631241,
+      "first_frame_s": 0.192037,
+      "truth": [
+        [
+          0,
+          3400
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "5CN21.mp4",
+      "source": "0401ab29b5f606c9b02e6494980080100615f3c14dec7ff93265979b43320363",
+      "annotation_row": 296,
+      "duration_ms": 25400,
+      "predictions": [
+        [
+          6000,
+          8000
+        ],
+        [
+          9000,
+          11000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          2000,
+          3000
+        ]
+      ],
+      "citation_ms": [
+        7018,
+        9053,
+        16000,
+        13053,
+        2035
+      ],
+      "query_s": 0.021976,
+      "index_s": 1.604469,
+      "first_frame_s": 0.205111,
+      "truth": [
+        [
+          11600,
+          17500
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "JFBTV.mp4",
+      "source": "19a2758bdfd32d47f7d643bcd8389ae1e3866a5f2a41580685f9277bba15d4b0",
+      "annotation_row": 2069,
+      "duration_ms": 30280,
+      "predictions": [
+        [
+          18000,
+          21000
+        ],
+        [
+          26000,
+          27000
+        ],
+        [
+          11000,
+          12000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          23000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        19025,
+        26013,
+        11000,
+        0,
+        23004
+      ],
+      "query_s": 0.01932,
+      "index_s": 2.378739,
+      "first_frame_s": 0.098413,
+      "truth": [
+        [
+          0,
+          5800
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "AF8I2.mp4",
+      "source": "e742657c99af710ebb9600ceed4374b7388f92ca9ad1c50ce231b652ea88f66e",
+      "annotation_row": 2849,
+      "duration_ms": 34020,
+      "predictions": [
+        [
+          11000,
+          13000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          29000,
+          32000
+        ],
+        [
+          33000,
+          34000
+        ],
+        [
+          27000,
+          28000
+        ]
+      ],
+      "citation_ms": [
+        12000,
+        19000,
+        29000,
+        33000,
+        27000
+      ],
+      "query_s": 0.019593,
+      "index_s": 2.08815,
+      "first_frame_s": 0.054381,
+      "truth": [
+        [
+          9200,
+          14600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "RSFGZ.mp4",
+      "source": "c245e290ffd91e83b425e747755194b77fed51ac33abac997030acbd1622db88",
+      "annotation_row": 2001,
+      "duration_ms": 17300,
+      "predictions": [
+        [
+          0,
+          1000
+        ],
+        [
+          3000,
+          5000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          10000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        0,
+        4007,
+        13023,
+        10017
+      ],
+      "query_s": 0.018697,
+      "index_s": 1.497926,
+      "first_frame_s": 0.056995,
+      "truth": [
+        [
+          1600,
+          10200
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "TK1VC.mp4",
+      "source": "550af14d8c79650e9262727022fa6999f7befb73d5ddfb5a4c929d2c78179464",
+      "annotation_row": 2602,
+      "duration_ms": 20250,
+      "predictions": [
+        [
+          7000,
+          8000
+        ],
+        [
+          2000,
+          4000
+        ],
+        [
+          5000,
+          6000
+        ],
+        [
+          18000,
+          19000
+        ]
+      ],
+      "citation_ms": [
+        7000,
+        3000,
+        5000,
+        18000
+      ],
+      "query_s": 0.01925,
+      "index_s": 1.330198,
+      "first_frame_s": 0.157657,
+      "truth": [
+        [
+          17100,
+          21000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "Y1HGC.mp4",
+      "source": "503e21bcf344095f349e48fe64b68b5e6b676727991202513cd0e36cf1dd2615",
+      "annotation_row": 32,
+      "duration_ms": 30720,
+      "predictions": [
+        [
+          9000,
+          14000
+        ],
+        [
+          4000,
+          5000
+        ],
+        [
+          23000,
+          25000
+        ],
+        [
+          15000,
+          16000
+        ]
+      ],
+      "citation_ms": [
+        9009,
+        4004,
+        24024,
+        15015
+      ],
+      "query_s": 0.019342,
+      "index_s": 1.906998,
+      "first_frame_s": 0.293835,
+      "truth": [
+        [
+          200,
+          9800
+        ]
+      ],
+      "evidence": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "Y79PC.mp4",
+      "source": "b663ea5c30900f1f9ef0420c12f300baf2b147fe5f247ebb5ad473f6989d0d7c",
+      "annotation_row": 3659,
+      "duration_ms": 28820,
+      "predictions": [
+        [
+          24000,
+          25000
+        ],
+        [
+          19000,
+          23000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          11000,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        24000,
+        20000,
+        0,
+        11000
+      ],
+      "query_s": 0.018743,
+      "index_s": 2.078694,
+      "first_frame_s": 0.325849,
+      "truth": [
+        [
+          12000,
+          21300
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "EK5K1.mp4",
+      "source": "194cb65e9e17799d586a2c589921b1f441daa13e4fe95e77daa3ad9ef467abd0",
+      "annotation_row": 3048,
+      "duration_ms": 42980,
+      "predictions": [
+        [
+          39000,
+          42980
+        ],
+        [
+          8000,
+          13000
+        ],
+        [
+          2000,
+          3000
+        ],
+        [
+          4000,
+          6000
+        ],
+        [
+          36000,
+          37000
+        ]
+      ],
+      "citation_ms": [
+        39052,
+        11111,
+        2124,
+        4085,
+        36111
+      ],
+      "query_s": 0.026449,
+      "index_s": 2.15772,
+      "first_frame_s": 0.175399,
+      "truth": [
+        [
+          19500,
+          36400
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "FJYWX.mp4",
+      "source": "1fab993552f15bf1442c5bfc36ef4a1e20a31e29054f3d4430438961f7bd1aac",
+      "annotation_row": 1885,
+      "duration_ms": 37870,
+      "predictions": [
+        [
+          32000,
+          37000
+        ]
+      ],
+      "citation_ms": [
+        34000
+      ],
+      "query_s": 0.022534,
+      "index_s": 2.80914,
+      "first_frame_s": 0.284532,
+      "truth": [
+        [
+          24300,
+          33600
+        ]
+      ],
+      "evidence": [
+        false
+      ]
+    },
+    {
+      "file": "IDXM0.mp4",
+      "source": "1c8c2c5b5aaf778f4d32348b2e6f093483718397ecf4c82cc006010a5e20e728",
+      "annotation_row": 2126,
+      "duration_ms": 36690,
+      "predictions": [
+        [
+          31000,
+          34000
+        ],
+        [
+          18000,
+          19000
+        ],
+        [
+          15000,
+          17000
+        ],
+        [
+          26000,
+          27000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        33000,
+        18018,
+        15015,
+        26026,
+        5005
+      ],
+      "query_s": 0.021883,
+      "index_s": 2.277486,
+      "first_frame_s": 0.126401,
+      "truth": [
+        [
+          0,
+          7100
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "EURF2.mp4",
+      "source": "462b6c029e899da2c17bc42febe7771c2b44ba9861731a9624523dc37b739a54",
+      "annotation_row": 1908,
+      "duration_ms": 33830,
+      "predictions": [
+        [
+          26000,
+          33830
+        ],
+        [
+          22000,
+          23000
+        ]
+      ],
+      "citation_ms": [
+        33004,
+        22014
+      ],
+      "query_s": 0.021972,
+      "index_s": 2.827455,
+      "first_frame_s": 0.16529,
+      "truth": [
+        [
+          22500,
+          29400
+        ]
+      ],
+      "evidence": [
+        false,
+        false
+      ]
+    },
+    {
+      "file": "Y665P.mp4",
+      "source": "54a0563536464b100e1e9443e9f6d6b1ba6c690a0319c94653086bc970806735",
+      "annotation_row": 3585,
+      "duration_ms": 33320,
+      "predictions": [
+        [
+          32000,
+          33000
+        ],
+        [
+          5000,
+          10000
+        ],
+        [
+          13000,
+          16000
+        ],
+        [
+          17000,
+          19000
+        ],
+        [
+          2000,
+          3000
+        ]
+      ],
+      "citation_ms": [
+        32008,
+        9006,
+        15033,
+        18013,
+        2009
+      ],
+      "query_s": 0.022035,
+      "index_s": 2.767994,
+      "first_frame_s": 0.342475,
+      "truth": [
+        [
+          14500,
+          22800
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "XVI3M.mp4",
+      "source": "12e742a2169c563b299af14f8cfe05385549613926de49eb390117e9a55c00b1",
+      "annotation_row": 427,
+      "duration_ms": 25680,
+      "predictions": [
+        [
+          14000,
+          17000
+        ],
+        [
+          0,
+          2000
+        ],
+        [
+          10000,
+          13000
+        ],
+        [
+          24000,
+          25000
+        ]
+      ],
+      "citation_ms": [
+        15000,
+        1000,
+        10000,
+        24000
+      ],
+      "query_s": 0.019384,
+      "index_s": 1.956965,
+      "first_frame_s": 0.211803,
+      "truth": [
+        [
+          14800,
+          20900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "32K2C.mp4",
+      "source": "bfd3f615c78c5136b70afd30e8872f1e599f8297ca79dde80407506f844660bf",
+      "annotation_row": 3314,
+      "duration_ms": 32790,
+      "predictions": [
+        [
+          4000,
+          6000
+        ],
+        [
+          13000,
+          16000
+        ],
+        [
+          1000,
+          3000
+        ],
+        [
+          9000,
+          11000
+        ],
+        [
+          30000,
+          31000
+        ]
+      ],
+      "citation_ms": [
+        5000,
+        13000,
+        1000,
+        9000,
+        30000
+      ],
+      "query_s": 0.02199,
+      "index_s": 2.637162,
+      "first_frame_s": 0.221204,
+      "truth": [
+        [
+          11900,
+          20500
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "W65SM.mp4",
+      "source": "ec5502ae56235fb9c476977c7861a866303ce6e2b01f6c13f88db0fb579763ea",
+      "annotation_row": 1026,
+      "duration_ms": 36010,
+      "predictions": [
+        [
+          0,
+          6000
+        ],
+        [
+          7000,
+          8000
+        ],
+        [
+          30000,
+          33000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          23000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        1000,
+        7000,
+        30000,
+        13000,
+        23000
+      ],
+      "query_s": 0.02211,
+      "index_s": 2.136158,
+      "first_frame_s": 0.045644,
+      "truth": [
+        [
+          5700,
+          16200
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "0LDN3.mp4",
+      "source": "88ff2c086862e611a8c6ef3067ee461d765c8229e98b6f846ee70aeac3ae40ea",
+      "annotation_row": 3127,
+      "duration_ms": 16770,
+      "predictions": [
+        [
+          5000,
+          7000
+        ],
+        [
+          15000,
+          16000
+        ],
+        [
+          3000,
+          4000
+        ]
+      ],
+      "citation_ms": [
+        6009,
+        15022,
+        3004
+      ],
+      "query_s": 0.018533,
+      "index_s": 1.098953,
+      "first_frame_s": 0.096502,
+      "truth": [
+        [
+          0,
+          7000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "ZBBOO.mp4",
+      "source": "f40720873861fe9b31bbe62c8d690a5707973327d9124b88063beb45fa7accbf",
+      "annotation_row": 3358,
+      "duration_ms": 21780,
+      "predictions": [
+        [
+          6000,
+          10000
+        ],
+        [
+          11000,
+          14000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        6000,
+        11000,
+        1000
+      ],
+      "query_s": 0.019155,
+      "index_s": 1.67199,
+      "first_frame_s": 0.255889,
+      "truth": [
+        [
+          0,
+          5600
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "VNQTH.mp4",
+      "source": "fcbdc5fda9e0cc0c21b86940d3b27228aa155db754fe8b4327d6f83fece55b55",
+      "annotation_row": 1406,
+      "duration_ms": 10510,
+      "predictions": [
+        [
+          6000,
+          8000
+        ],
+        [
+          3000,
+          4000
+        ]
+      ],
+      "citation_ms": [
+        7043,
+        3056
+      ],
+      "query_s": 0.021759,
+      "index_s": 0.765539,
+      "first_frame_s": 0.273727,
+      "truth": [
+        [
+          1600,
+          6600
+        ]
+      ],
+      "evidence": [
+        false,
+        true
+      ]
+    },
+    {
+      "file": "6H78U.mp4",
+      "source": "b29fa59fbcb528860cdc28ced826214e5d51ffff86471e8b2e1be45f16d425a3",
+      "annotation_row": 2861,
+      "duration_ms": 34510,
+      "predictions": [
+        [
+          14000,
+          17000
+        ],
+        [
+          23000,
+          28000
+        ],
+        [
+          19000,
+          21000
+        ],
+        [
+          1000,
+          3000
+        ]
+      ],
+      "citation_ms": [
+        15012,
+        26001,
+        19034,
+        1020
+      ],
+      "query_s": 0.018895,
+      "index_s": 2.035119,
+      "first_frame_s": 0.098717,
+      "truth": [
+        [
+          0,
+          12700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "QUAFE.mp4",
+      "source": "71136110b9cfc82c348c7dfe446df6eef19b9e9e45e8e7d3c0073dafc8f8c01a",
+      "annotation_row": 1638,
+      "duration_ms": 29910,
+      "predictions": [
+        [
+          15000,
+          16000
+        ],
+        [
+          21000,
+          23000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          2000,
+          3000
+        ],
+        [
+          18000,
+          19000
+        ]
+      ],
+      "citation_ms": [
+        15000,
+        21000,
+        0,
+        2000,
+        18000
+      ],
+      "query_s": 0.019139,
+      "index_s": 2.559466,
+      "first_frame_s": 0.374775,
+      "truth": [
+        [
+          13900,
+          20500
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "OXCDM.mp4",
+      "source": "c27b0b083b6cc70fcc3e68e5bbf409f3ec65e581762173c8aaa55ab1ccb2a5fd",
+      "annotation_row": 1431,
+      "duration_ms": 32860,
+      "predictions": [
+        [
+          6000,
+          8000
+        ],
+        [
+          14000,
+          19000
+        ],
+        [
+          2000,
+          5000
+        ],
+        [
+          31000,
+          32000
+        ],
+        [
+          26000,
+          27000
+        ]
+      ],
+      "citation_ms": [
+        6000,
+        14000,
+        4000,
+        31017,
+        26000
+      ],
+      "query_s": 0.01976,
+      "index_s": 4.035887,
+      "first_frame_s": 0.387028,
+      "truth": [
+        [
+          6500,
+          15500
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "A1BS2.mp4",
+      "source": "bb2343f505f680c85b478c3e0d350f6c7f492d915f94af1343a900f87409fe18",
+      "annotation_row": 3001,
+      "duration_ms": 47670,
+      "predictions": [
+        [
+          5000,
+          6000
+        ],
+        [
+          7000,
+          9000
+        ],
+        [
+          35000,
+          36000
+        ],
+        [
+          10000,
+          14000
+        ],
+        [
+          21000,
+          23000
+        ]
+      ],
+      "citation_ms": [
+        5005,
+        7029,
+        35037,
+        11076,
+        21086
+      ],
+      "query_s": 0.019093,
+      "index_s": 2.53913,
+      "first_frame_s": 0.072256,
+      "truth": [
+        [
+          14000,
+          20100
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "OY3LS.mp4",
+      "source": "92798ed7247660fb1750b153115578580a40a2ea17e79b542fe34234e9859969",
+      "annotation_row": 1941,
+      "duration_ms": 45000,
+      "predictions": [
+        [
+          32000,
+          34000
+        ],
+        [
+          22000,
+          23000
+        ],
+        [
+          26000,
+          27000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          7000,
+          10000
+        ]
+      ],
+      "citation_ms": [
+        32000,
+        22000,
+        26000,
+        19000,
+        8000
+      ],
+      "query_s": 0.022719,
+      "index_s": 2.607075,
+      "first_frame_s": 0.079722,
+      "truth": [
+        [
+          28600,
+          37600
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "OETY6.mp4",
+      "source": "62fbf4c5491f8ed672e4c5e6f864d03ea8e2795992e7fa262611723df7ca0e06",
+      "annotation_row": 1187,
+      "duration_ms": 30840,
+      "predictions": [
+        [
+          2000,
+          8000
+        ],
+        [
+          15000,
+          16000
+        ],
+        [
+          30000,
+          30840
+        ]
+      ],
+      "citation_ms": [
+        4000,
+        15000,
+        30000
+      ],
+      "query_s": 0.022768,
+      "index_s": 2.006447,
+      "first_frame_s": 0.082199,
+      "truth": [
+        [
+          8600,
+          18100
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "QBUAT.mp4",
+      "source": "841b4c47da42dcac26350d0832e1460bbbee9d1f0889ef19cf67a2fe2abaee1d",
+      "annotation_row": 3082,
+      "duration_ms": 30300,
+      "predictions": [
+        [
+          5000,
+          6000
+        ],
+        [
+          28000,
+          29000
+        ],
+        [
+          15000,
+          17000
+        ],
+        [
+          21000,
+          22000
+        ],
+        [
+          10000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        5025,
+        28006,
+        15008,
+        21004,
+        10016
+      ],
+      "query_s": 0.022397,
+      "index_s": 2.521183,
+      "first_frame_s": 0.268557,
+      "truth": [
+        [
+          0,
+          9700
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "NJANX.mp4",
+      "source": "cb437cade65228c1439381aacdbe81dbfb9dcb4347b76af046de1d614f3aedfc",
+      "annotation_row": 1477,
+      "duration_ms": 21460,
+      "predictions": [
+        [
+          5000,
+          10000
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        5047,
+        1022
+      ],
+      "query_s": 0.018911,
+      "index_s": 1.298248,
+      "first_frame_s": 0.102741,
+      "truth": [
+        [
+          11400,
+          17400
+        ]
+      ],
+      "evidence": [
+        false,
+        false
+      ]
+    },
+    {
+      "file": "6CAZU.mp4",
+      "source": "24d88bf056c548073178ab6d4a879a2a42923c639c3d827af9c8352a6a37b9e2",
+      "annotation_row": 3423,
+      "duration_ms": 32020,
+      "predictions": [
+        [
+          21000,
+          22000
+        ],
+        [
+          14000,
+          15000
+        ],
+        [
+          18000,
+          20000
+        ],
+        [
+          29000,
+          31000
+        ],
+        [
+          23000,
+          25000
+        ]
+      ],
+      "citation_ms": [
+        21000,
+        14022,
+        19011,
+        29022,
+        24000
+      ],
+      "query_s": 0.019896,
+      "index_s": 3.995955,
+      "first_frame_s": 0.192297,
+      "truth": [
+        [
+          21200,
+          27900
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "87Y64.mp4",
+      "source": "6be79395db61b2b11366db3c6d676ae00a04213ceb3463cdbda59efd5e74bfe4",
+      "annotation_row": 796,
+      "duration_ms": 30300,
+      "predictions": [
+        [
+          25000,
+          28000
+        ],
+        [
+          0,
+          4000
+        ],
+        [
+          9000,
+          10000
+        ],
+        [
+          16000,
+          17000
+        ],
+        [
+          5000,
+          6000
+        ]
+      ],
+      "citation_ms": [
+        25000,
+        3000,
+        9000,
+        16000,
+        5000
+      ],
+      "query_s": 0.022607,
+      "index_s": 1.894964,
+      "first_frame_s": 0.043876,
+      "truth": [
+        [
+          6500,
+          13500
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "BEJVY.mp4",
+      "source": "efa1b6ee6b80a40eb0a05a27ebf7546ebb4ff9cee9cf8e4872f9fc9637b7b268",
+      "annotation_row": 2886,
+      "duration_ms": 15120,
+      "predictions": [
+        [
+          11000,
+          14000
+        ],
+        [
+          15000,
+          15120
+        ],
+        [
+          1000,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        12000,
+        15000,
+        1000
+      ],
+      "query_s": 0.019078,
+      "index_s": 1.181494,
+      "first_frame_s": 0.340407,
+      "truth": [
+        [
+          6800,
+          12100
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "K7Z6T.mp4",
+      "source": "f4ce8f1145a6d4c46c6c4187a7a64f16a3fe34d75aa053664eaa6f18bbe90c20",
+      "annotation_row": 2355,
+      "duration_ms": 26610,
+      "predictions": [
+        [
+          0,
+          3000
+        ],
+        [
+          20000,
+          25000
+        ],
+        [
+          8000,
+          9000
+        ]
+      ],
+      "citation_ms": [
+        1000,
+        21000,
+        8000
+      ],
+      "query_s": 0.019248,
+      "index_s": 2.106063,
+      "first_frame_s": 0.056193,
+      "truth": [
+        [
+          0,
+          8700
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "FG9NT.mp4",
+      "source": "34eec73b45cfab747dc8a15422b668a45049d71d7e4a30825aecb1ac734b0962",
+      "annotation_row": 1342,
+      "duration_ms": 27270,
+      "predictions": [
+        [
+          14000,
+          15000
+        ],
+        [
+          25000,
+          27000
+        ],
+        [
+          4000,
+          5000
+        ],
+        [
+          11000,
+          13000
+        ],
+        [
+          18000,
+          19000
+        ]
+      ],
+      "citation_ms": [
+        14000,
+        25000,
+        4000,
+        11000,
+        18000
+      ],
+      "query_s": 0.020719,
+      "index_s": 1.83668,
+      "first_frame_s": 0.119329,
+      "truth": [
+        [
+          11500,
+          20900
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "EXYY8.mp4",
+      "source": "ec3daa4f691a0541885c7c125f15c249b37429ae6b27310ef6f4af4b36afdb84",
+      "annotation_row": 2935,
+      "duration_ms": 19390,
+      "predictions": [
+        [
+          0,
+          4000
+        ],
+        [
+          17000,
+          18000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        3008,
+        17023,
+        13053
+      ],
+      "query_s": 0.018661,
+      "index_s": 1.275578,
+      "first_frame_s": 0.042532,
+      "truth": [
+        [
+          0,
+          7000
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "TR652.mp4",
+      "source": "9042bececdda3c78b1dfbbfde48dd5bd540b995c103ab0b660ae5e81b24d6426",
+      "annotation_row": 1538,
+      "duration_ms": 29600,
+      "predictions": [
+        [
+          26000,
+          28000
+        ],
+        [
+          13000,
+          21000
+        ],
+        [
+          29000,
+          29600
+        ],
+        [
+          23000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        27000,
+        18000,
+        29000,
+        23000
+      ],
+      "query_s": 0.019718,
+      "index_s": 1.948638,
+      "first_frame_s": 0.056928,
+      "truth": [
+        [
+          8700,
+          15600
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "VWFJA.mp4",
+      "source": "dbfcdbc23c0dd60134c665bae381aec265ccef0e92ff6a2ba295cdde21b01357",
+      "annotation_row": 1871,
+      "duration_ms": 25840,
+      "predictions": [
+        [
+          0,
+          1000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          5000,
+          8000
+        ],
+        [
+          21000,
+          22000
+        ]
+      ],
+      "citation_ms": [
+        0,
+        19133,
+        13083,
+        6051,
+        21096
+      ],
+      "query_s": 0.021854,
+      "index_s": 1.457559,
+      "first_frame_s": 0.050859,
+      "truth": [
+        [
+          1200,
+          7200
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "7R0LB.mp4",
+      "source": "36f678ce3fb7d6b9342865fbacf3ad3220678d47b4600126f529758d2e5e8128",
+      "annotation_row": 3179,
+      "duration_ms": 30880,
+      "predictions": [
+        [
+          3000,
+          7000
+        ],
+        [
+          0,
+          2000
+        ],
+        [
+          8000,
+          9000
+        ],
+        [
+          11000,
+          14000
+        ],
+        [
+          23000,
+          24000
+        ]
+      ],
+      "citation_ms": [
+        3000,
+        1000,
+        8000,
+        11000,
+        23000
+      ],
+      "query_s": 0.019036,
+      "index_s": 1.95397,
+      "first_frame_s": 0.0559,
+      "truth": [
+        [
+          10700,
+          18200
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "D1WYU.mp4",
+      "source": "00694cd8f7a2bdc169886bab42b18e99e10902da090074c6e79f23b18bf62389",
+      "annotation_row": 838,
+      "duration_ms": 30530,
+      "predictions": [
+        [
+          14000,
+          18000
+        ],
+        [
+          25000,
+          27000
+        ],
+        [
+          23000,
+          24000
+        ],
+        [
+          28000,
+          30000
+        ],
+        [
+          8000,
+          9000
+        ]
+      ],
+      "citation_ms": [
+        14041,
+        26122,
+        23020,
+        28082,
+        8000
+      ],
+      "query_s": 0.019412,
+      "index_s": 1.676561,
+      "first_frame_s": 0.09267,
+      "truth": [
+        [
+          22600,
+          29900
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "EEGGA.mp4",
+      "source": "b5d44872e1286c95f5a7053d3db0c9f01cd7e739cf58106f9f420b970ef7e07c",
+      "annotation_row": 3536,
+      "duration_ms": 30160,
+      "predictions": [
+        [
+          3000,
+          4000
+        ],
+        [
+          27000,
+          28000
+        ],
+        [
+          18000,
+          22000
+        ],
+        [
+          10000,
+          11000
+        ]
+      ],
+      "citation_ms": [
+        3003,
+        27029,
+        20001,
+        10031
+      ],
+      "query_s": 0.019144,
+      "index_s": 1.798049,
+      "first_frame_s": 0.079278,
+      "truth": [
+        [
+          15900,
+          22200
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "file": "L8RW8.mp4",
+      "source": "0e0370c05dfa06267a1149c25423324c49345bd170cca3063a249919ffb3a07f",
+      "annotation_row": 2713,
+      "duration_ms": 30280,
+      "predictions": [
+        [
+          23000,
+          30280
+        ],
+        [
+          20000,
+          21000
+        ],
+        [
+          0,
+          2000
+        ]
+      ],
+      "citation_ms": [
+        26000,
+        20000,
+        1000
+      ],
+      "query_s": 0.019332,
+      "index_s": 1.993006,
+      "first_frame_s": 0.114418,
+      "truth": [
+        [
+          0,
+          3500
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "file": "L0HDB.mp4",
+      "source": "a8fac6ccfc71e15a9d044a3c5307c70fb5a79d36f2d97a3e6a840ac6987af902",
+      "annotation_row": 772,
+      "duration_ms": 30350,
+      "predictions": [
+        [
+          28000,
+          30350
+        ],
+        [
+          21000,
+          24000
+        ],
+        [
+          10000,
+          12000
+        ],
+        [
+          25000,
+          27000
+        ],
+        [
+          13000,
+          14000
+        ]
+      ],
+      "citation_ms": [
+        28025,
+        23008,
+        10033,
+        26018,
+        13009
+      ],
+      "query_s": 0.018859,
+      "index_s": 2.399836,
+      "first_frame_s": 0.338807,
+      "truth": [
+        [
+          2600,
+          7800
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "ZIP18.mp4",
+      "source": "0bc874faf5f3f5f24e07e34034ed1531cfa180dbc4e76a276776ee085db7d539",
+      "annotation_row": 864,
+      "duration_ms": 34040,
+      "predictions": [
+        [
+          8000,
+          9000
+        ],
+        [
+          4000,
+          5000
+        ],
+        [
+          15000,
+          16000
+        ],
+        [
+          1000,
+          2000
+        ],
+        [
+          12000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        8000,
+        4000,
+        15000,
+        1000,
+        12000
+      ],
+      "query_s": 0.022951,
+      "index_s": 2.079714,
+      "first_frame_s": 0.103845,
+      "truth": [
+        [
+          25200,
+          31800
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "M6ERH.mp4",
+      "source": "517b6e3bb8816d9a357ebb9abf2ce0d8f84bce6b76fc8d65e53808dab052c682",
+      "annotation_row": 3069,
+      "duration_ms": 32040,
+      "predictions": [
+        [
+          21000,
+          28000
+        ],
+        [
+          13000,
+          14000
+        ],
+        [
+          29000,
+          30000
+        ],
+        [
+          16000,
+          20000
+        ],
+        [
+          11000,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        22000,
+        13000,
+        29000,
+        17000,
+        11000
+      ],
+      "query_s": 0.019632,
+      "index_s": 2.782139,
+      "first_frame_s": 0.282428,
+      "truth": [
+        [
+          19900,
+          32300
+        ]
+      ],
+      "evidence": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "LSFJG.mp4",
+      "source": "39a19c63e31689add6c805593b97df3cc171eadc8a07e83aab48c185df0eefb0",
+      "annotation_row": 500,
+      "duration_ms": 24680,
+      "predictions": [
+        [
+          11000,
+          12000
+        ],
+        [
+          15000,
+          16000
+        ],
+        [
+          4000,
+          5000
+        ],
+        [
+          7000,
+          10000
+        ]
+      ],
+      "citation_ms": [
+        11000,
+        15000,
+        4000,
+        9000
+      ],
+      "query_s": 0.019812,
+      "index_s": 1.818712,
+      "first_frame_s": 0.072454,
+      "truth": [
+        [
+          20700,
+          26000
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "G2QBV.mp4",
+      "source": "68bbfa57ad6886649d1a1397229d13c90cff4676438bec7561d5a49d7fa5ce02",
+      "annotation_row": 3053,
+      "duration_ms": 30260,
+      "predictions": [
+        [
+          22000,
+          28000
+        ],
+        [
+          19000,
+          20000
+        ],
+        [
+          7000,
+          8000
+        ],
+        [
+          29000,
+          30000
+        ]
+      ],
+      "citation_ms": [
+        24020,
+        19006,
+        7035,
+        29033
+      ],
+      "query_s": 0.019169,
+      "index_s": 2.30728,
+      "first_frame_s": 0.136463,
+      "truth": [
+        [
+          15500,
+          20200
+        ]
+      ],
+      "evidence": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "file": "VRXQX.mp4",
+      "source": "5592e4bb04fbc7fdebe21043eab30cc79d435c47d7df1528d3c2572ab635aa9a",
+      "annotation_row": 3663,
+      "duration_ms": 30950,
+      "predictions": [
+        [
+          28000,
+          29000
+        ],
+        [
+          17000,
+          18000
+        ],
+        [
+          22000,
+          23000
+        ],
+        [
+          6000,
+          8000
+        ],
+        [
+          10000,
+          12000
+        ]
+      ],
+      "citation_ms": [
+        28013,
+        17038,
+        22030,
+        7013,
+        10025
+      ],
+      "query_s": 0.019894,
+      "index_s": 1.870241,
+      "first_frame_s": 0.117587,
+      "truth": [
+        [
+          3300,
+          15300
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "file": "1BGZ0.mp4",
+      "source": "3abd307596b35b1093d770ed27e89798c12bf818ac8f42098d1e1018c9300a01",
+      "annotation_row": 2677,
+      "duration_ms": 21620,
+      "predictions": [
+        [
+          8000,
+          13000
+        ]
+      ],
+      "citation_ms": [
+        10090
+      ],
+      "query_s": 0.018928,
+      "index_s": 1.23543,
+      "first_frame_s": 0.047703,
+      "truth": [
+        [
+          9500,
+          15200
+        ]
+      ],
+      "evidence": [
+        true
+      ]
+    },
+    {
+      "file": "K7NRW.mp4",
+      "source": "2f655ecdf139fb269ec3f259c2eea1e7edbe70af14d01ef145592b70c0108923",
+      "annotation_row": 948,
+      "duration_ms": 30740,
+      "predictions": [
+        [
+          2000,
+          10000
+        ],
+        [
+          24000,
+          25000
+        ],
+        [
+          26000,
+          27000
+        ],
+        [
+          28000,
+          29000
+        ],
+        [
+          30000,
+          30740
+        ]
+      ],
+      "citation_ms": [
+        9000,
+        24000,
+        26000,
+        28000,
+        30000
+      ],
+      "query_s": 0.022499,
+      "index_s": 2.167553,
+      "first_frame_s": 0.062189,
+      "truth": [
+        [
+          13200,
+          23700
+        ]
+      ],
+      "evidence": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "job_id": 153484954424
+}

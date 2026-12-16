@@ -5,6 +5,14 @@ import pytest
 
 from bench import charades
 from bench.collect import log_blocks
+from bench.visual_encoder import split
+
+
+def test_paired_holdout_keeps_only_first_query_per_unseen_file():
+    source = ["BBBBB 3 4##first", "AAAAA 2 4##exclude", "CCCCC 1 8##other", "BBBBB 4 5##later"]
+    rows = split({"AAAAA"}, source, count=2)
+    assert {r[0] for r in rows} == {"BBBBB", "CCCCC"}
+    assert {r[-1] for r in rows} == {"first", "other"}
 
 
 def test_held_out_times_do_not_go_to_models(tmp_path, monkeypatch):

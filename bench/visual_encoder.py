@@ -25,6 +25,7 @@ from .endurance import Monitor
 from .scoring import summary
 
 ARCHIVE = "86857f45f73792d5d313680ddbe95608d510b3dc2316cddb8eeca95adbe8e950"
+LABELS = "fab341679c20b0917173dcffffde367a71113fe63f3a645558cef2ebfbfefb55"
 REVISION = "dedd1e35000301332db9d8d769b3c0f9d5af72ad"
 BASE = f"https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/{REVISION}/"
 NETWORKS = {
@@ -63,7 +64,7 @@ def prepare(root):
     with prior.open(encoding="utf-8-sig") as fp:
         excluded = {r["video"].removesuffix(".mp4") for r in csv.DictReader(fp)}
     assert len(excluded) == 138
-    labels = fetch(root, "charades_sta_test.txt", 500000)
+    labels = fetch(root, "charades_sta_test.txt", 500000, LABELS)
     rows = split(excluded, labels.read_text(encoding="utf8").splitlines())
     csv_path = root / "holdout.csv"
     with csv_path.open("w", newline="", encoding="utf8") as fp:
