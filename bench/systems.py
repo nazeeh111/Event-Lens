@@ -306,3 +306,13 @@ class Qwen(Native):
     revision = "89644892e4d85e24eaac8bacfd4f463576704203"
     variant = "qwen3_vl_neutral"
     dtype = "bfloat16"
+
+    def __init__(self, root):
+        super().__init__(root)
+        # The processor otherwise adds a default fps that conflicts with
+        # the requested sample count. Bound the total video pixel budget.
+        self.proc.video_processor.fps = None
+        self.proc.video_processor.size = {
+            "shortest_edge": 32 * 128 * 128,
+            "longest_edge": 32 * 320 * 320,
+        }
