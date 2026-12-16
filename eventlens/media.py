@@ -171,7 +171,17 @@ def _audio(path, start):
     buf = bytearray()
     offset = None
     for t, raw in _raw(path, "audio", start, 0, 0):
-        if offset is None or abs((offset + len(buf) // 2) / 16 - t) > 2:
+        # Some containers deliver overlapping decoded sample ranges. Preserve
+        # the first observation of each sample, even if it was already emitted.
+        # The PTS text has millisecond rounding, so tolerate 2 ms of jitter.
+        delta = 0 if offset is None else t * 16 - (offset + len(buf) // 2)
+        if delta < -RATE // 4:
+            raise ValueError("Audio timestamp moved back more than 250 ms")
+        if delta < -32:
+            raw = raw[-delta * 2 :]
+            if not raw:
+                continue
+        if offset is None or delta > 32:
             if buf:
                 yield Packet(
                     "audio", round(offset / 16), round((offset + len(buf) // 2) / 16), bytes(buf)
