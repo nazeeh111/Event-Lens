@@ -164,6 +164,14 @@ class Service:
 
     def control(self, op, obj):
         db = self.project
+        if op == "alternate":
+            if obj.get("kind") not in ("media", "clip"):
+                raise ValueError("Expected an indexed video or an alert clip")
+            path = self.video(obj["kind"], obj["key"])
+            start = number(obj.get("start", 0), 0, 10**12, "start")
+            return dict(
+                start=start, webm=base64.b64encode(media.web_preview(path, start)).decode("ascii")
+            )
         if op == "status":
             return self._status()
         if op == "parse":

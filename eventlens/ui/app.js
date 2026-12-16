@@ -353,11 +353,74 @@ $('lookup').onsubmit=async e=>{
   }finally{activeQuery=false}
 }
 $('apply').onclick=search
+// Native decoders differ. If an input codec fails, get only a bounded
+// playable interval. Timeline positions always remain in source time.
+const streams=new WeakMap()
+function displayedMs(video) {
+  return Math.round(video.currentTime*1000)+(streams.get(video)?.offset||0)
+}
+function clearVideo(video){
+  const old=streams.get(video)
+  if(old?.url?.startsWith('blob:')) URL.revokeObjectURL(old.url)
+  streams.delete(video)
+  video.onerror=null
+  video.onloadedmetadata=null
+  video.onended=null
+  video.pause()
+  video.removeAttribute('src')
+  video.load()
+}
+async function seek(video,kind,key,time=0,play=false,force=false){
+  const last=streams.get(video)
+  if(!force && last && last.kind===kind && last.key===key && time>=last.offset &&
+       (!last.alt || time<last.offset+44000)){
+    last.time=time
+    last.play=play
+    if(video.readyState>0) {
+      video.currentTime=(time-last.offset)/1000
+      if(play)video.play().catch(fail)
+    }
+    return
+  }
+  const alt=force||!video.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')
+  clearVideo(video)
+  const data={kind,key,time,play,alt,offset:alt?Math.max(0,time-1500):0}
+  streams.set(video,data)
+  try{
+    if(alt){
+      const proxy=await api('alternate',{kind,key,start:data.offset})
+      if(streams.get(video)!==data)return
+      const binary=atob(proxy.webm)
+      const bytes=new Uint8Array(binary.length)
+      for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i)
+      data.url=URL.createObjectURL(new Blob([bytes],{type:'video/webm'}))
+    }else data.url=await url(kind,key)
+    if(streams.get(video)!==data)return
+    video.onloadedmetadata=()=>{
+      if(streams.get(video)!==data)return
+      video.currentTime=Math.max(0,data.time-data.offset)/1000
+      if(data.play)video.play().catch(fail)
+    }
+    video.onerror=()=>{
+      if(streams.get(video)!==data)return
+      if(!data.alt)seek(video,kind,key,data.time,data.play,true).catch(fail)
+      else toast('No supported video decoder in this window. Export the clip as MP4.',true)
+    }
+    video.onended=()=>{
+      const next=displayedMs(video)
+      if(data.alt && video.duration>=44.8 && (video!==$player || next+80<playEnd))
+        seek(video,kind,key,next,true,true).catch(fail)
+    }
+    video.src=data.url
+  }catch(e){
+    if(!alt && streams.get(video)===data)return seek(video,kind,key,time,play,true)
+    throw e
+  }
+}
 function jump(ms,play=false) {
   if(!current)return
-  $player.currentTime=ms/1000
   playEnd=Math.max(ms+500,current.play_to)
-  if(play)$player.play().catch(fail)
+  return seek($player,'media',current.source,ms,play)
 }
 async function select(hit,play=false) {
   const revision=++position
@@ -365,13 +428,8 @@ async function select(hit,play=false) {
   $('review').hidden=false
   $('playerName').textContent=hit.name
   $player.pause()
-  const src=await url('media',hit.source)
+  await jump(hit.play_from,play)
   if(revision!==position)return
-  if($player.getAttribute('src')!==src) {
-    $player.src=src
-    $player.onloadedmetadata=()=>{if(revision===position)jump(hit.play_from,play)}
-    $player.onerror=()=>toast('This player cannot decode the source. Export the interval as MP4 to view it.',true)
-  }else jump(hit.play_from,play)
   for(const b of document.querySelectorAll('#results .hit'))b.classList.toggle('selected',b.dataset.id===hit.id)
   const duration=info.sources.find(s=>s.id===hit.source)?.duration||hit.play_to||1
   const track=$('track')
@@ -393,7 +451,7 @@ async function select(hit,play=false) {
   const needle=mark(hit.play_from,'now')
   track.onclick=e=>jump(duration*(e.clientX-track.getBoundingClientRect().left)/track.clientWidth)
   $player.ontimeupdate=()=>{
-    const ms=Math.round($player.currentTime*1000)
+    const ms=displayedMs($player)
     $('clock').textContent=clock(ms)
     needle.style.left=Math.min(99.95,ms/duration*100)+'%'
     if(!$player.paused&&ms>=playEnd){$player.pause();playEnd=Infinity}
@@ -457,7 +515,7 @@ $('imageFile').onchange=()=>{
   $('imageFile').value=''
 }
 async function learn(kind){
-  const start=kind==='clip'?current.play_from:Math.floor($player.currentTime*1000)
+  const start=kind==='clip'?current.play_from:displayedMs($player)
   const end=kind==='clip'?current.play_to:start
   const r=await api('example',{source:current.source,start,end})
   if(kind==='positive'||kind==='negative'){
@@ -486,7 +544,7 @@ function settings(){
       if(await dialog('Delete the index for '+s.name+'?','The original file, saved rules and exported clips will stay in place.',null,'Delete index')){
         await api('delete',{source:s.id})
         filter=''
-        $player.removeAttribute('src');$player.load()
+        clearVideo($player)
         current=null;$('review').hidden=true
         for(const id of ['results','answer','coverage','chapters'])$(id).replaceChildren()
         await refresh()
@@ -518,13 +576,12 @@ $('align').onclick=async()=>{
   $('pair').hidden=$('pathLabel').hidden=!result.path.length
   $('anchors').replaceChildren()
   if(!result.path.length)return
-  $('a').src=await url('media',left)
-  $('b').src=await url('media',right)
+  clearVideo($('a'));clearVideo($('b'))
   const sync=idx=>{
     $('path').value=idx
     for(const key of ['a','b']){
       const t=result.path[idx][key]
-      $(key).currentTime=t/1000
+      seek($(key),'media',key==='a'?left:right,t).catch(fail)
       $('t'+key).textContent=clock(t)
     }
   }
@@ -559,9 +616,9 @@ async function recordings(){
   for(const item of list){
     const b=button('',async()=>{
       if(!item.playable)return
-      $('clipPlayer').src=await url('clip',item.id)
+      clearVideo($('clipPlayer'))
       $('clipPlayer').hidden=false
-      $('clipPlayer').play().catch(fail)
+      await seek($('clipPlayer'),'clip',item.id,0,true)
     },'record')
     b.append(icon('play'),row(item.rule+' · '+clock(item.start),item.state+' · '+secs(item.play_to-item.play_from)+' retained · decision '+clock(item.decision)))
     b.disabled=!item.playable
@@ -609,7 +666,7 @@ $('stop').onclick=async()=>{
 }
 $('purge').onclick=async()=>{
   if(await dialog('Delete retained evidence?','Remove the alert clips and event records from this project.',null,'Delete clips')){
-    $('clipPlayer').removeAttribute('src');$('clipPlayer').load();$('clipPlayer').hidden=true
+    clearVideo($('clipPlayer'));$('clipPlayer').hidden=true
     await api('purge');await recordings();$('stats').replaceChildren()
   }
 }

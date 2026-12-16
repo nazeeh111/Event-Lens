@@ -358,3 +358,51 @@ def render_ring(packets, start, stop, destination, fps=10, triggers=()):
             ],
             destination,
         )
+
+
+def web_preview(path, start, span=45000):
+    """Bounded, seekable VP8/Opus derivative for webviews without the input codec."""
+    with tempfile.TemporaryDirectory() as folder:
+        dst = Path(folder) / "preview.webm"
+        result = sp.run(
+            command()
+            + ["-v", "error"]
+            + local(path, start)
+            + [
+                "-t",
+                str(span / 1000),
+                "-map",
+                "0:V:0",
+                "-map",
+                "0:a:0?",
+                "-vf",
+                "scale=w='min(iw,854)':h='min(ih,480)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+                "-c:v",
+                "libvpx",
+                "-threads",
+                "2",
+                "-deadline",
+                "realtime",
+                "-cpu-used",
+                "8",
+                "-g",
+                "24",
+                "-b:v",
+                "800k",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "libopus",
+                "-b:a",
+                "64k",
+                "-map_metadata",
+                "-1",
+                str(dst),
+            ],
+            capture_output=True,
+            timeout=180,
+            **WIN,
+        )
+        if result.returncode or not dst.exists():
+            raise ValueError("Cannot transcode this interval for the local player")
+        return dst.read_bytes()

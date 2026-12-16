@@ -65,8 +65,13 @@ def run():
                 )
                 press("apply")
                 wait_for("document.querySelectorAll('#results .hit').length===2")
+                wait_for("document.getElementById('player').readyState>=1", 45)
                 response = read("document.getElementById('player').readyState")
                 notice(f"Initial player readyState {response}")
+                notice(
+                    "Local WebM fallback "
+                    + str(read("document.getElementById('player').src.startsWith('blob:')"))
+                )
                 read(
                     "document.getElementById('player').muted=true;document.getElementById('playRange').click();true"
                 )
