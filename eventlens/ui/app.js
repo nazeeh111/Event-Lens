@@ -498,7 +498,7 @@ function settings(){
   if(!info.sources.length)$('files').append(el('p','','No videos in this project.'))
   $('modelList').replaceChildren()
   const names={signal:['Signal analysis','Tone, flash, motion, color and frame examples'],speech:['Whisper Tiny English','Speech in four-second windows'],
-    scene:['CLIP ViT-B/32','Visual descriptions and action candidates'],text:['RapidOCR','On-screen text'],object:['YOLOX Nano','80 object labels'],sound:['CED Tiny','Environmental sounds']}
+    scene:['CLIP ViT-B/32','Visual descriptions and action candidates'],text:['RapidOCR','On-screen text'],object:['YOLOX-S','80 object labels'],sound:['CED Tiny','Environmental sounds']}
   for(const [key,[name,desc]] of Object.entries(names)){
     const part=el('div','model')
     part.append(row(name,desc),el('span','time',key==='signal'||info.models.includes(key)?'Ready':'Unavailable'))
@@ -506,7 +506,7 @@ function settings(){
   }
 }
 $('setup').onclick=async()=>{
-  if(await dialog('Install local models?','Download about 310 MB of public weights. Restart indexing for existing videos to include new channels.',null,'Set up models'))await startJob('setup')
+  if(await dialog('Install local models?','Download about 340 MB of public weights. Restart indexing for existing videos to include new channels.',null,'Set up models'))await startJob('setup')
 }
 $('align').onclick=async()=>{
   const left=$('left').value,right=$('right').value

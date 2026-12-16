@@ -33,8 +33,26 @@ def hue(rgb):
 
 
 class Analyzer:
-    def __init__(self, models=None, width=WIDTH, height=HEIGHT, fps=0):
+    def __init__(self, models=None, width=WIDTH, height=HEIGHT, fps=0, terms=None):
         self.models = models
+        self.lanes = {t.lane for t in terms} if terms else {"any"}
+        self.all_features = "any" in self.lanes
+        self.needs_motion = self.all_features or "action" in self.lanes
+        self.needs_color = (
+            self.all_features
+            or terms is None
+            or any(t.lane == "visual" and t.text not in ("flash", "cut") for t in terms)
+        )
+        self.need_keyframes = (
+            self.all_features or "frame" in self.lanes or self.needs_color or bool(models)
+        )
+        self.needs_change = (
+            self.need_keyframes
+            or self.needs_motion
+            or any(t.lane == "visual" and t.text == "cut" for t in (terms or ()))
+        )
+        self.needs_audio = self.all_features or bool(self.lanes & {"sound", "speech"})
+        self.needs_video = self.all_features or bool(self.lanes - {"sound", "speech"})
         self.width, self.height = width, height
         self.limit = max(350, round(1800 / fps)) if fps else 500
         self.last = {}
@@ -47,6 +65,7 @@ class Analyzer:
         self.cooldown = defaultdict(lambda: -100000)
         self.bucket = self.semantic_bucket = -1
         self.tone_active = False
+        self.last_pixels = None
         self.quiet_ms = 0
         self.last_power = 0.0
         if self.models:
@@ -67,8 +86,10 @@ class Analyzer:
         return out
 
     def audio(self, p):
+        self.samples += len(p.data) // 2
+        if not self.needs_audio:
+            return
         samples = np.frombuffer(p.data, "<i2").astype(np.float32) / 32768
-        self.samples += len(samples)
         if self.models:
             yield from self.models.audio(samples, p.start, p.ready)
         if len(samples) < 240:
@@ -106,12 +127,22 @@ class Analyzer:
     def video(self, p):
         t = p.start
         self.frames += 1
+        if not self.needs_video:
+            return
+        # A repeated frame has no brightness or motion onset. Continue
+        # emitting the regular visual samples required by the active rule.
+        if p.data == self.last_pixels and (not self.need_keyframes or t // 500 == self.bucket):
+            return
+        self.last_pixels = p.data
         frame = np.frombuffer(p.data, dtype=np.uint8).reshape((self.height, self.width, 3))
         sample = frame[:: max(1, self.height // 30), :: max(1, self.width // 48)].astype(np.float32)
-        rgb = sample.mean(axis=(0, 1))
         luma = sample.mean(axis=2)
         light = float(luma.mean())
-        change = float(np.abs(self.prev - sample).mean()) if self.prev is not None else 0
+        change = (
+            float(np.abs(self.prev - sample).mean())
+            if self.needs_change and self.prev is not None
+            else 0
+        )
         if (
             self.light is not None
             and light >= 176
@@ -123,15 +154,20 @@ class Analyzer:
         if change >= 46 and t - self.cooldown["cut"] >= 250:
             self.cooldown["cut"] = t
             yield Fact("visual", "cut", t, t, p.ready, min(1.0, change / 100))
-        if t // 500 != self.bucket or change >= 46:
+        self.light = light
+        self.prev = sample
+        if self.need_keyframes and (t // 500 != self.bucket or change >= 46):
             self.bucket = t // 500
             image = Image.frombytes("RGB", (self.width, self.height), p.data)
-            yield Fact("frame", "keyframe", t, t, p.ready, vector=descriptor(image))
-            if color := hue(rgb):
+            if self.all_features or "frame" in self.lanes:
+                yield Fact("frame", "keyframe", t, t, p.ready, vector=descriptor(image))
+            if self.needs_color and (color := hue(sample.mean(axis=(0, 1)))):
                 yield Fact("visual", color, t, t, p.ready)
             if self.models and (t // 1000 != self.semantic_bucket or change >= 46):
                 self.semantic_bucket = t // 1000
                 yield from self.models.video(image, t, p.ready)
+        if not self.needs_motion:
+            return
         if 2.0 < change < 46 and t - self.cooldown["motion"] >= 250:
             self.cooldown["motion"] = t
             yield Fact("action", "motion", t, t, p.ready, min(1.0, change / 15))
@@ -153,8 +189,6 @@ class Analyzer:
             self.centroid = pos
         else:
             self.centroid = None
-        self.light = light
-        self.prev = sample
 
     def finish(self, now):
         return list(self.models.finish(now)) if self.models else []

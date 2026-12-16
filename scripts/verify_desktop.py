@@ -30,10 +30,16 @@ def run():
         finished = []
 
         def read(expression):
-            if sys.platform == "darwin":
+            if sys.platform != "win32":
                 # pywebview.evaluate_js wraps its argument with eval. Retain
                 # the real CSP on WKWebView by using the native raw evaluator.
-                return win.run_js(expression)
+                value = win.run_js(expression)
+                if isinstance(value, str):
+                    try:
+                        return json.loads(value)
+                    except ValueError:
+                        pass
+                return value
             return win.evaluate_js(expression)
 
         def act():

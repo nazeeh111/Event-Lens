@@ -363,16 +363,20 @@ class Service:
                 )
             if len(obj["packets"]) > 100:
                 raise ValueError("Batch too large")
-            for item in obj["packets"]:
+            for offset, item in enumerate(obj["packets"]):
                 t = number(item["start"], 0, 10**12, "start")
                 raw = base64.b64decode(item["data"], validate=True)
                 if item["kind"] == "audio" and m.audio and len(raw) == 1600:
                     packet = media.Packet("audio", t, t + 50, raw)
                 elif item["kind"] == "video":
-                    with Image.open(io.BytesIO(raw), formats=["JPEG"]) as image:
-                        if image.size != (media.WIDTH, media.HEIGHT):
-                            raise ValueError("Unexpected frame size")
-                        packet = media.Packet("video", t, t, image.convert("RGB").tobytes())
+                    if len(raw) > 180000:
+                        raise ValueError("Unexpected JPEG size")
+                    if m.jpeg_cache is None or raw != m.jpeg_cache[0]:
+                        with Image.open(io.BytesIO(raw), formats=["JPEG"]) as image:
+                            if image.size != (media.WIDTH, media.HEIGHT):
+                                raise ValueError("Unexpected frame size")
+                            m.jpeg_cache = (raw, image.convert("RGB").tobytes())
+                    packet = media.Packet("video", t, t, m.jpeg_cache[1])
                 else:
                     raise ValueError("Invalid capture packet")
                 if packet.ready < m.now:
@@ -381,7 +385,12 @@ class Service:
                 if m.wall_start is None:
                     m.wall_start = time.monotonic() - obj["sent"] / 1000
                 lag = max(0, round((time.monotonic() - m.wall_start) * 1000) - packet.ready)
-                m.push(packet, lag, len(obj["packets"]))
+                m.push(
+                    packet,
+                    lag,
+                    len(obj["packets"]) - offset - 1,
+                    compressed=raw if packet.kind == "video" else None,
+                )
             return m.status()
 
     def shutdown(self):

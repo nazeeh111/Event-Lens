@@ -51,7 +51,8 @@ class Monitor:
         self.rule = rule
         self.source = source or secrets.token_hex(16)
         self.audio = audio
-        self.engine = Analyzer(models, fps=fps)
+        self.engine = Analyzer(models, fps=fps, terms=rule.steps + rule.exclude)
+        self.jpeg_cache = None
         self.timeline = Timeline(Matcher(rule, self.source))
         self.notify = notify
         self.keep_ms = check["buffer_ms"]
@@ -68,7 +69,10 @@ class Monitor:
         self.jobs = {}
         self.now = 0
         self.done = False
-        self.gaps = []
+        self.gaps = deque(maxlen=100)
+        self.gap_count = 0
+        self._holes = []
+        self.missing_ms = 0
         self.dropped = 0
         self.lag = 0
         self.peak_lag = 0
@@ -86,8 +90,7 @@ class Monitor:
 
     def status(self):
         with self.lock:
-            holes = merge_ranges((g["start"], g["end"]) for g in self.gaps)
-            missed = sum(b - a for a, b in holes)
+            missed = self.missing_ms
             return dict(
                 source=self.source,
                 done=self.done,
@@ -96,8 +99,8 @@ class Monitor:
                 retained=len(self.alerts),
                 retention=self.retain,
                 ring_ms=self.keep_ms,
-                gaps=self.gaps[-100:],
-                gap_count=len(self.gaps),
+                gaps=list(self.gaps),
+                gap_count=self.gap_count,
                 dropped_packets=self.dropped,
                 dropped_ms=missed,
                 covered_ms=max(0, self.now - missed),
@@ -110,14 +113,33 @@ class Monitor:
                 events=[dict(a) for a in self.alerts],
             )
 
+    def _record_gap(self, problem):
+        # Usually append one monotone range. Overlapping gaps in different
+        # channels count once, including a late report at stop.
+        self.gap_count += 1
+        self.gaps.append(problem)
+        a, b = problem["start"], problem["end"]
+        if b <= a:
+            return
+        if not self._holes or a > self._holes[-1][1]:
+            self._holes.append([a, b])
+            self.missing_ms += b - a
+        elif a >= self._holes[-1][0]:
+            self.missing_ms += max(0, b - self._holes[-1][1])
+            self._holes[-1][1] = max(b, self._holes[-1][1])
+        else:
+            self._holes = merge_ranges(self._holes + [[a, b]])
+            self.missing_ms = sum(end - start for start, end in self._holes)
+
     def gap(self, start, end, reason, dropped=0):
         with self.lock:
             if end < start:
                 raise ValueError("Invalid gap")
             self.dropped += dropped
-            self.gaps.append(dict(start=max(0, start), end=end, reason=reason))
+            self._record_gap(dict(start=max(0, start), end=end, reason=reason))
             self._finish_jobs(start, interrupted=True)
             self.ring.clear()
+            self.jpeg_cache = None
             self.engine.reset()
             self.engine.last.clear()
             self._last_packet.clear()
@@ -219,7 +241,7 @@ class Monitor:
             self._schedule(item, self.now, stop <= self.now)
         return issued
 
-    def push(self, p, backlog_ms=0, queue=0):
+    def push(self, p, backlog_ms=0, queue=0, *, compressed=None):
         with self.lock:
             if self.done:
                 raise ValueError("Capture has ended")
@@ -239,7 +261,9 @@ class Monitor:
                 if p.kind == "audio":
                     self.ring.append(p)
                 elif p.start - self.last_jpeg >= 50 or facts:
-                    self.ring.append(replace(p, data=jpeg(p.data)))
+                    self.ring.append(
+                        replace(p, data=compressed if compressed is not None else jpeg(p.data))
+                    )
                     self.last_jpeg = p.start
                 earliest = min(
                     [self.now - self.keep_ms] + [v[0]["play_from"] for v in self.jobs.values()]
@@ -281,15 +305,16 @@ class Monitor:
             if self.video_required:
                 through = min(through, video_end)
             if self.audio and self.now - audio_end > 5:
-                self.gaps.append(dict(start=audio_end, end=self.now, reason="audio missing at stop"))
+                self._record_gap(dict(start=audio_end, end=self.now, reason="audio missing at stop"))
             if self.now - video_end > self.engine.limit:
-                self.gaps.append(dict(start=video_end, end=self.now, reason="video missing at stop"))
+                self._record_gap(dict(start=video_end, end=self.now, reason="video missing at stop"))
             fs = [f for f in self.engine.finish(audio_end) if f.start > self.timeline.watermark]
             settled = max(self.timeline.watermark, through)
             self._publish(self.timeline.advance(fs, self.now, settled), time.monotonic())
             self.timeline.pending.clear()
             self._finish_jobs(self.now, True)
             self.done = True
+            self.jpeg_cache = None
             self.ring.clear()
         if self.writer:
             self.writer.shutdown(wait=True)

@@ -44,8 +44,8 @@ ARTIFACTS = {
     ],
     "object": [
         (
-            "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx",
-            "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+            "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx",
+            "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
             [],
         )
     ],
@@ -223,8 +223,8 @@ def run_model(net, **params):
 
 
 def yolo_detections(net, image, threshold=0.38):
-    # Official YOLOX-Nano export takes top-left letterboxed BGR in [0,255].
-    size = 416
+    # Official YOLOX-S export takes top-left letterboxed BGR in [0,255].
+    size = 640
     im = ImageOps.contain(image, (size, size), method=Image.Resampling.BILINEAR)
     data = np.full((size, size, 3), 114, dtype=np.float32)
     data[: im.height, : im.width] = np.asarray(im)[:, :, ::-1]
@@ -290,7 +290,7 @@ class Models:
 
             net = Tokenizer.from_file(str(root / "tokenizer.json"))
         elif key == "object":
-            net = session(root / "yolox_nano.onnx")
+            net = session(root / "yolox_s.onnx")
         else:
             net = session(
                 root
