@@ -70,10 +70,21 @@ def run():
                     "Sample click to first canplay ms " + str(read("Math.round(window.lensPlayable)"))
                 )
                 read(
+                    "document.getElementById('query').value='flash after tone within 1.75 seconds';"
+                    "document.getElementById('query').dispatchEvent(new Event('input'));"
+                    "document.getElementById('lookup').requestSubmit();true"
+                )
+                wait_for(
+                    "document.getElementById('max').value==='1.75' && !document.getElementById('lookup').hasAttribute('aria-busy')"
+                )
+                assert read("document.querySelectorAll('#results .hit').length===1")
+                read(
                     "document.getElementById('max').value=5; document.getElementById('max').dispatchEvent(new Event('input'))"
                 )
-                press("apply")
+                read("document.getElementById('lookup').requestSubmit();true")
                 wait_for("document.querySelectorAll('#results .hit').length===2")
+                assert read("document.getElementById('max').value==='5'")
+                notice("Find retained the timing edit on an unchanged natural-language query")
                 read(
                     "window.lensWarm=performance.now();"
                     "document.getElementById('player').addEventListener('seeked',()=>{"

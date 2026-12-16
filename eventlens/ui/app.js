@@ -57,6 +57,7 @@ const initial={name:'Tone then flash',steps:[{lane:'sound',text:'tone'},{lane:'v
 let info={sources:[],rules:[],models:[]}, filter='', view='search', current=null, matched=null, plan, stopCapture, timer, polling=false
 let rule=structuredClone(initial), latestJob, busy=false, session, playEnd, position=0, lastAlerts=0
 let activeQuery=false, searchVersion=0, previewVersion=0, openingCapture, watchBrowser=false, remote=false
+let parsedDescription=''
 const $player=$('player')
 function toast(text,error=false) {
   $('toast').textContent=text
@@ -179,9 +180,12 @@ for(const [id,key] of Object.entries(times))$(id).oninput=()=>{
   rule[key]=Math.round(Number($(id).value)*1000)
   invalidate()
 }
-function drawRule(next) {
+function drawRule(next,keepDescription=false) {
   invalidate()
-  if(next)rule=structuredClone(next)
+  if(next){
+    rule=structuredClone(next)
+    if(!keepDescription)$('query').value=parsedDescription=''
+  }
   $('steps').replaceChildren(...rule.steps.map((s,i)=>edit(s,'steps',i)))
   $('exclusions').replaceChildren(...rule.exclude.map((s,i)=>edit(s,'exclude',i)))
   for(const [id,key] of Object.entries(times))$(id).value=rule[key]/1000
@@ -359,15 +363,26 @@ async function loadImages(){
 function observeImage(img,sid,ms){
   img.dataset.source=sid;img.dataset.ms=ms;observer.observe(img)
 }
+$('query').oninput=()=>{parsedDescription=''}
 $('lookup').onsubmit=async e=>{
   e.preventDefault()
   if(activeQuery)return
   activeQuery=true
+  $('lookup').setAttribute('aria-busy','true')
   try{
     const description=$('query').value.trim()
-    if(description)drawRule(await api('parse',{description}))
+    // The editor is authoritative until the text actually changes.
+    if(description&&description!==parsedDescription){
+      const next=await api('parse',{description})
+      if($('query').value.trim()!==description)return
+      parsedDescription=description
+      drawRule(next,true)
+    }
     await search()
-  }finally{activeQuery=false}
+  }finally{
+    activeQuery=false
+    $('lookup').removeAttribute('aria-busy')
+  }
 }
 $('apply').onclick=search
 // Native decoders differ. If an input codec fails, get only a bounded
