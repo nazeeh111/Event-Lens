@@ -14,8 +14,8 @@ from pathlib import Path
 from eventlens import media, models
 from eventlens.live import replay
 from eventlens.project import Project
-from eventlens.rules import Rule, Term, canonical
-from eventlens.service import example
+from eventlens.rules import Rule, Term, canonical, similarity
+from eventlens.service import describe_image, example
 
 from .charades import chunks, fetch, inputs
 from .endurance import Monitor
@@ -132,14 +132,37 @@ def action_query(encoder, db, path, source, words):
     )
 
 
-def clip_query(db, path, duration, sources, output):
+def original_clip(path, duration, start, end):
+    """Frozen first-release method from 4f3e2a7 for a paired check."""
+    steps = []
+    count = max(1, min(4, 1 + (end - start) // 650))
+    for i in range(count):
+        t = start + round(i * (end - start) / count)
+        v = describe_image(media.thumbnail(path, t))
+        if steps and similarity(steps[-1].positive[0], v, "frame") >= 0.93:
+            continue
+        steps.append(Term("frame", "Example " + str(i + 1), (v,), threshold=0.89))
+    return Rule(
+        "Original clip", tuple(steps), within_ms=min(300000, max(2000, round((end - start) * 1.7)))
+    )
+
+
+def clip_query(db, path, duration, sources, output, *, compare=False):
     """Export by a fixed clock fraction, independently of the annotated actions."""
     start = int(0.3 * duration)
     end = min(start + 4000, duration)
     media.export(path, start, end, output)
+    if compare:
+        prior = find_excerpt(db, sources, output, start, end, original_clip)
+        current = find_excerpt(db, sources, output, start, end, example)
+        return prior, current
+    return find_excerpt(db, sources, output, start, end, example)
+
+
+def find_excerpt(db, sources, output, start, end, build):
     t = time.perf_counter()
     measured = media.probe(output)["duration"]
-    rule = example(output, measured, 0, measured)
+    rule = build(output, measured, 0, measured)
     t2 = time.perf_counter()
     hits = db.search(rule, limit=10000)
     query_s = time.perf_counter() - t2
@@ -177,7 +200,7 @@ def scores(rows):
         returned += len(files)
         found += i in files
         localized += any(f == i and a <= start <= end < b for f, start, end in clip["observations"])
-    return dict(
+    result = dict(
         saved=score("saved"),
         replay=score("replay"),
         identical_ids=sum(r["action"]["same_ids"] for r in rows),
@@ -189,6 +212,10 @@ def scores(rows):
             recall=division(found, len(rows)),
         ),
     )
+    if rows and "original_clip" in rows[0]:
+        baseline = [dict(cues=r["cues"], action=r["action"], clip=r["original_clip"]) for r in rows]
+        result["original_clip"] = scores(baseline)["clip"]
+    return result
 
 
 def verify(data):
@@ -240,8 +267,13 @@ def run(folder, offset):
                 print("completed action queries", i + 1, flush=True)
         sources = {r["source"]: i for i, r in enumerate(rows)}
         for i, row in enumerate(rows):
-            row["clip"] = clip_query(
-                db, folder / row["file"], row["duration_ms"], sources, folder / f"excerpt-{i}.mp4"
+            row["original_clip"], row["clip"] = clip_query(
+                db,
+                folder / row["file"],
+                row["duration_ms"],
+                sources,
+                folder / f"excerpt-{i}.mp4",
+                compare=True,
             )
         stats = monitor.info()
     references = json.loads((folder / "references.json").read_text())

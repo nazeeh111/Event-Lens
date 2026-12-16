@@ -148,9 +148,9 @@ The [installer measurements](results/desktop.json) come from fresh source instal
 
 | Window and job | Sample to playable ms | Second match seek ms | Playback |
 | --- | --- | --- | --- |
-| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49816513977/job/153487152466) | 2477 | 120 | MP4 |
-| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49816513977/job/153487152893) | 1488 | 3 | WebM |
-| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49816513977/job/153487152994) | 2264 | 35 | MP4 |
+| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49820988179/job/153503006967) | 6157 | 111 | MP4 |
+| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49820988179/job/153503006212) | 2636 | 16 | WebM |
+| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49820988179/job/153503006701) | 2334 | 34 | MP4 |
 
 The jobs also exercised the five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49817992100/job/153492375525) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.
 

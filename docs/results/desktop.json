@@ -1,11 +1,11 @@
 [
   {
     "os": "Darwin",
-    "revision": "359a353b8c3184c51261d570e2815ece873ab233",
-    "run": 49816513977,
-    "job": 153487152466,
-    "sample_to_canplay_ms": 2477,
-    "second_to_seeked_ms": 120,
+    "revision": "ad476df8a4ea2a76866f047c47380dcf3c8928e4",
+    "run": 49820988179,
+    "job": 153503006967,
+    "sample_to_canplay_ms": 6157,
+    "second_to_seeked_ms": 111,
     "webm": false,
     "models": [
       "speech",
@@ -17,7 +17,7 @@
     "versions": {
       "sherpa-onnx": "1.13.8",
       "rapidocr-onnxruntime": "1.4.4",
-      "onnxruntime": "1.32.0",
+      "onnxruntime": "1.23.2",
       "tokenizers": "0.23.3",
       "numpy": "2.5.5",
       "imageio-ffmpeg": "0.8.2"
@@ -32,11 +32,11 @@
   },
   {
     "os": "Linux",
-    "revision": "359a353b8c3184c51261d570e2815ece873ab233",
-    "run": 49816513977,
-    "job": 153487152893,
-    "sample_to_canplay_ms": 1488,
-    "second_to_seeked_ms": 3,
+    "revision": "ad476df8a4ea2a76866f047c47380dcf3c8928e4",
+    "run": 49820988179,
+    "job": 153503006212,
+    "sample_to_canplay_ms": 2636,
+    "second_to_seeked_ms": 16,
     "webm": true,
     "models": [
       "speech",
@@ -63,11 +63,11 @@
   },
   {
     "os": "Windows",
-    "revision": "359a353b8c3184c51261d570e2815ece873ab233",
-    "run": 49816513977,
-    "job": 153487152994,
-    "sample_to_canplay_ms": 2264,
-    "second_to_seeked_ms": 35,
+    "revision": "ad476df8a4ea2a76866f047c47380dcf3c8928e4",
+    "run": 49820988179,
+    "job": 153503006701,
+    "sample_to_canplay_ms": 2334,
+    "second_to_seeked_ms": 34,
     "webm": false,
     "models": [
       "speech",
@@ -88,7 +88,7 @@
     "matches": 1,
     "alerts": 1,
     "probes": [
-      "Local inference with Python network connections rejected",
+      "Block network access for the private Windows runtime only during the test",
       "Exercise the desktop on Windows"
     ]
   }

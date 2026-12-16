@@ -112,6 +112,13 @@ class Fact:
 
 
 @dataclass(frozen=True)
+class JoinedSpeech(Fact):
+    """An exact phrase spanning two adjacent recognition windows."""
+
+    boundary: int = 0
+
+
+@dataclass(frozen=True)
 class Term:
     lane: str
     text: str = ""
@@ -172,6 +179,9 @@ class Term:
             return None
         # Phrase matching is case and punctuation insensitive, but respects whole tokens.
         needle = canonical(self.text)
+        if isinstance(fact, JoinedSpeech) and needle != fact.text:
+            # Do not use the stitched text as a second copy of its component words.
+            return None
         # Specialized signal terms cannot be supplied by an audio model
         # class whose name merely contains the same word.
         if self.lane == "sound" and needle in ("tone", "clap") and fact.text != needle:
@@ -457,6 +467,61 @@ class Matcher:
         return result
 
 
+class SpeechJoins:
+    """Only a suffix that can start a requested phrase needs another ASR result."""
+
+    def __init__(self, rule):
+        self.phrases = {
+            tuple(canonical(t.text).split())
+            for t in rule.steps + rule.exclude
+            if t.lane in ("speech", "any") and " " in canonical(t.text)
+        }
+        self.left = None
+        self.tails = {}
+
+    def advance(self, facts, through, final=False):
+        """Return joined facts and the last onset safe for a positive or a veto."""
+        if not self.phrases:
+            return [], through
+        joined = []
+        for fact in facts:
+            if fact.lane == "gap":
+                self.left = None
+            if fact.lane != "speech":
+                continue
+            tokens = tuple(canonical(fact.text).split())
+            if self.left and self.left.end == fact.start:
+                for phrase, tails in self.tails.items():
+                    if any(tokens[: len(t)] == t for t in tails):
+                        joined.append(
+                            JoinedSpeech(
+                                "speech",
+                                " ".join(phrase),
+                                self.left.start,
+                                fact.end,
+                                max(self.left.ready, fact.ready),
+                                min(self.left.score, fact.score),
+                                boundary=fact.start,
+                            )
+                        )
+            self.tails = {}
+            for phrase in sorted(self.phrases):
+                tails = [
+                    phrase[i:]
+                    for i in range(1, min(len(phrase) - 1, len(tokens)) + 1)
+                    if tokens[-i:] == phrase[:i]
+                ]
+                if tails:
+                    self.tails[phrase] = tails
+            self.left = fact if self.tails else None
+        if self.left and (final or through >= self.left.end):
+            # The adjacent window has settled with no usable continuation.
+            self.left = None
+        if self.left:
+            through = min(through, self.left.start - 1)
+        return joined, through
+
+
 class Timeline:
     """Buffer *only* already observed facts pending slower channels' watermarks."""
 
@@ -464,13 +529,18 @@ class Timeline:
         self.matcher = matcher
         self.pending = {}
         self.watermark = -1
+        self.speech = SpeechJoins(matcher.rule)
 
-    def advance(self, facts, now, through):
+    def advance(self, facts, now, through, *, final=False):
         if through > now or through < self.watermark or now < self.matcher.clock:
             raise ValueError("Invalid observation watermark")
+        facts = list(facts)
         for f in facts:
             if f.ready > now or f.start <= self.watermark:
                 raise ValueError("Late or unobserved evidence")
+        joins, through = self.speech.advance(facts, through, final)
+        facts.extend(joins)
+        for f in facts:
             self.pending.setdefault(f.start, []).append(f)
         self.watermark = through
         results = []

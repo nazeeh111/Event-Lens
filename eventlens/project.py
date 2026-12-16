@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import heapq
 import json
 import re
 import sqlite3
@@ -12,7 +13,7 @@ from pathlib import Path
 
 from . import media
 from .analyze import Analyzer
-from .rules import FAST, Fact, Matcher, Rule, canonical, number
+from .rules import FAST, Fact, Matcher, Rule, SpeechJoins, canonical, number
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources(
@@ -474,20 +475,40 @@ class Project:
             ident = row["id"]
             gaps = [(f.start, f.end) for f in self.facts(ident, ["gap"])]
             slow = needs_windows(rule, row)
+            settled_audio = row["checkpoint"]
             if not row["complete"]:
                 # An open recording may have speculative facts ahead of a slow
                 # channel. Expose only the prefix all required channels cover.
                 with self.connect() as db:
                     frontier = db.execute("SELECT * FROM frontiers WHERE source=?", (ident,)).fetchone()
                 if frontier is None:
-                    row["checkpoint"] = 0
+                    row["checkpoint"] = settled_audio = 0
                 else:
+                    settled_audio = min(settled_audio, frontier["settled"])
                     stops = [row["checkpoint"], frontier["video"] + 1]
                     if row["audio"]:
                         stops.append(frontier["audio"])
                     if slow:
                         stops.append(frontier["settled"])
                     row["checkpoint"] = max(0, min(stops))
+            joined = []
+            waits = set()
+            speech = SpeechJoins(rule)
+            if speech.phrases and slow and "speech" in row["profile"].split("+"):
+                for f in self.facts(ident, ["speech"]):
+                    if not row["complete"] and f.ready > settled_audio:
+                        break
+                    additional, _ = speech.advance([f], f.end - 1)
+                    joined.extend(
+                        item
+                        for item in additional
+                        if not any(a < item.end and item.start < b for a, b in gaps)
+                    )
+                    if speech.left:
+                        waits.add(f.start)
+                if not row["complete"]:
+                    _, safe = speech.advance([], settled_audio - 1)
+                    row["checkpoint"] = min(row["checkpoint"], safe + 1)
             report = coverage(row, gaps)
             report.update(
                 id=ident,
@@ -519,7 +540,10 @@ class Project:
                         )
                         matches.append(hit)
 
-            for t, group in groupby(self.facts(ident, lanes), key=lambda f: f.start):
+            facts = self.facts(ident, lanes)
+            if joined:
+                facts = heapq.merge(facts, joined, key=lambda f: f.start)
+            for t, group in groupby(facts, key=lambda f: f.start):
                 if t >= report["through_ms"]:
                     break
                 fs = list(group)
@@ -536,7 +560,8 @@ class Project:
                         continue
                 now = max(matcher.clock, max(f.ready for f in fs))
                 if slow:
-                    now = max(now, min(row["duration"], (t // 4000 + 1) * 4000))
+                    windows = 2 if t in waits else 1
+                    now = max(now, min(row["duration"], (t // 4000 + windows) * 4000))
                 if not row["complete"] and now > report["through_ms"]:
                     break
                 if matcher.tentative:

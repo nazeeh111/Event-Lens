@@ -20,7 +20,7 @@ from eventlens import media, models
 from eventlens.fixture import trial
 from eventlens.live import replay
 from eventlens.project import Project
-from eventlens.rules import Rule
+from eventlens.rules import Rule, canonical
 from eventlens.service import Service
 
 
@@ -154,6 +154,22 @@ def verify(folder, image=None):
     assert (
         project.search(Rule.parse(dict(steps=[dict(lane="speech", text=speech[0].text)])))["count"] >= 1
     )
+    # Check retrieval over what the recognizer actually returned, independently
+    # of whether the transcript is faithful to the spoken script.
+    words = {s.start: canonical(s.text).split() for s in speech}
+    if words.get(8000) and words.get(12000):
+        phrase = " ".join((words[8000][-1], words[12000][0]))
+        spoken_rule = Rule.parse({"steps": [{"lane": "speech", "text": phrase}]})
+        held = project.search(spoken_rule, source)
+        voiced = replay(video, spoken_rule, source=source, models=models.Models(["speech"]))
+        assert [e["id"] for e in held["matches"]] == [e["id"] for e in voiced["events"]]
+        assert any(
+            e["evidence"][0].get("boundary") == 12000 and e["decision"] >= 16000
+            for e in voiced["events"]
+        )
+        print("Located adjacent recognized words across 12 seconds on disk and in replay", flush=True)
+    else:
+        print("No adjacent recognized words spanning 12 seconds", flush=True)
     stream = replay(video, rule, evidence=folder / "clips")
     assert stream["alerts"] == 1 and stream["events"][0]["playable"]
     out = media.export(video, 500, 4000, folder / "range.mp4")

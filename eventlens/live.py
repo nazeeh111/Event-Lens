@@ -17,7 +17,7 @@ from pathlib import Path
 from .analyze import Analyzer
 from .media import jpeg, packets, probe, render_ring
 from .project import merge_ranges, missing_channels, partial_channels
-from .rules import Matcher, Timeline, number
+from .rules import Matcher, SpeechJoins, Timeline, number
 
 
 def preview(rule, models=None, audio=True):
@@ -31,7 +31,7 @@ def preview(rule, models=None, audio=True):
         partial=partial_channels(rule, dict(profile=profile, audio=audio)),
         ready=not missing,
         channels=sorted({step.lane for step in rule.steps + rule.exclude}),
-        buffer_ms=rule.pre_ms + rule.within_ms + 6000,
+        buffer_ms=rule.pre_ms + rule.within_ms + (10000 if SpeechJoins(rule).phrases else 6000),
         post_ms=rule.post_ms,
         summary=" → ".join(f"{step.lane} · {step.text or 'example'}" for step in rule.steps),
     )
@@ -378,7 +378,7 @@ class Monitor:
                 self._record_gap(dict(start=video_end, end=self.now, reason="video missing at stop"))
             fs = [f for f in self.engine.finish(audio_end) if f.start > self.timeline.watermark]
             settled = max(self.timeline.watermark, through)
-            self._publish(self.timeline.advance(fs, self.now, settled), time.monotonic())
+            self._publish(self.timeline.advance(fs, self.now, settled, final=True), time.monotonic())
             self.timeline.pending.clear()
             self._finish_jobs(self.now, True)
             self.done = True

@@ -19,7 +19,7 @@ from .analyze import descriptor
 from .fixture import trial
 from .live import Monitor, preview, replay
 from .project import Project, require_current
-from .rules import Rule, Term, number
+from .rules import Rule, Term, number, similarity
 
 
 def describe_image(raw):
@@ -33,18 +33,24 @@ def example(path, duration, start, end):
     """Sample an ordered sequence. A short clip supplies up to four visual landmarks."""
     number(start, 0, duration - 1, "start")
     end = number(end, start, duration, "end")
-    steps = []
+    centers = []
     count = max(1, min(4, 1 + (end - start) // 650))
     for i in range(count):
-        t = start + round(i * (end - start) / count)
+        # Center the landmarks so the nearest half-second keyframe can land
+        # inside the excerpt, even when its first frame was between samples.
+        t = start + int((i + 0.5) * (end - start) / count)
         v = describe_image(media.thumbnail(path, t))
-        term = Term("frame", "Example " + str(i + 1), (v,), threshold=0.89)
-        if steps:
-            from .rules import similarity
-
-            if similarity(steps[-1].positive[0], v, "frame") >= 0.93:
-                continue
-        steps.append(term)
+        if centers and similarity(centers[-1], v, "frame") >= 0.975:
+            continue
+        centers.append(v)
+    steps = []
+    for i, v in enumerate(centers):
+        # A fixed tolerance can match every frame in a room before the example
+        # even begins. Keep neighboring states distinct at extraction time.
+        adjacent = [x for j, x in enumerate(centers) if abs(i - j) == 1]
+        contrast = min((1 - similarity(v, x, "frame") for x in adjacent), default=0.025)
+        threshold = round(max(0.93, 1 - 0.64 * contrast), 4) if count > 1 else 0.89
+        steps.append(Term("frame", "Example " + str(i + 1), (v,), threshold=threshold))
     return Rule(
         "Similar clip" if len(steps) > 1 else "Similar frame",
         tuple(steps),
