@@ -7,6 +7,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from . import charades
 from .scoring import summary
 
 
@@ -19,17 +20,49 @@ def validate(data):
         seen.add(key)
         if case.get("citation_ms") is not None and len(case["citation_ms"]) != len(case["predictions"]):
             raise ValueError("Missing candidate citation")
+        if case.get("citation_ms") is not None and case.get("evidence") != [
+            any(a <= t < b for a, b in case["truth"]) for t in case["citation_ms"]
+        ]:
+            raise ValueError("Incorrect citation support")
+    if {(c["method"], c["task"]) for c in data["cases"]} != {
+        (s["method"], s["task"]) for s in data["summary"]
+    }:
+        raise ValueError("Incomplete summary")
     for report in data["summary"]:
         cases = [
             c for c in data["cases"] if (c["method"], c["task"]) == (report["method"], report["task"])
         ]
         if not cases or report["metrics"] != summary(cases):
             raise ValueError("Cannot reproduce the published scores")
-    if len(data["indexes"]) != 4 or len({c["name"] for c in data["cases"]}) != 7:
+    if data.get("corpus"):
+        corpus = data["corpus"]
+        if (
+            corpus["split"] != charades.SPLIT
+            or corpus["revision"] != charades.SHA
+            or corpus["videos_sha256"] != charades.BUNDLE_SHA
+        ):
+            raise ValueError("Unpinned benchmark inputs")
+        expected = {f"sta-{i:03d}" for i in range(150)}
+        files = {i["file"] for i in data["indexes"]}
+        if (
+            set(corpus["videos"]) != expected
+            or len(files) != 138
+            or len(data["indexes"]) != 138
+            or files != set(corpus["videos"].values())
+        ):
+            raise ValueError("Incomplete Charades split")
+        variants = {s["method"] for s in data["summary"]}
+        if seen != {(method, query) for method in variants for query in expected}:
+            raise ValueError("Incomplete method on test set")
+    elif len(data["indexes"]) != 4 or len({c["name"] for c in data["cases"]}) != 7:
         raise ValueError("Incomplete set of recordings or queries")
 
 
 def collect(records):
+    if blocks := [row for row in records if "block" in row]:
+        data = charades.unpack(blocks)
+        validate(data)
+        return data
     heading = [row for row in records if "system" in row]
     totals = [row for row in records if "summary" in row]
     if len(heading) != 1 or len(totals) != 1:

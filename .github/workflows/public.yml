@@ -5,20 +5,26 @@ on:
       method:
         description: Benchmark adapter
         type: choice
-        options: [all, lens, vidxp, action, native, qwen, control, additional]
+        options: [all, lens, vidxp, action, native, qwen, control, additional, baselines]
         default: all
+      dataset:
+        description: Public test set
+        type: choice
+        options: [pilot, charades]
+        default: pilot
 permissions:
   contents: read
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 285
     strategy:
       fail-fast: false
       matrix:
-        method: ${{ fromJSON(inputs.method == 'all' && '["lens","vidxp","action","native","qwen"]' || inputs.method == 'additional' && '["action","native","qwen"]' || format('["{0}"]', inputs.method)) }}
+        method: ${{ fromJSON(inputs.method == 'all' && '["lens","vidxp","action","native","qwen"]' || inputs.method == 'baselines' && '["vidxp","action","native","qwen"]' || inputs.method == 'additional' && '["action","native","qwen"]' || format('["{0}"]', inputs.method)) }}
     env:
       METHOD: ${{ matrix.method }}
+      DATASET: ${{ inputs.dataset }}
       EVENT_LENS_HOME: ${{ github.workspace }}/.work/evaluation
       HF_HUB_DISABLE_TELEMETRY: '1'
       HF_HUB_DISABLE_XET: '1'
@@ -57,11 +63,11 @@ jobs:
           fi
           python -m pip list > versions.txt
       - name: Evaluate pinned footage
-        run: python -m bench.score_public "$METHOD" results
+        run: python -m bench.score_public "$METHOD" results --dataset "$DATASET"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: public-${{ matrix.method }}
+          name: public-${{ inputs.dataset }}-${{ matrix.method }}
           path: |
             results/*.json
             versions.txt

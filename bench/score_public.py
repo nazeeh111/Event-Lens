@@ -15,6 +15,7 @@ from pathlib import Path
 
 from eventlens import media
 
+from . import charades
 from .endurance import Monitor
 from .public_data import prepare
 from .scoring import summary
@@ -41,8 +42,13 @@ def timer(func):
     return out, round(time.perf_counter() - start, 6)
 
 
-def run(method, root, assets):
-    items, truth = prepare(assets)
+def run(method, root, assets, dataset="pilot"):
+    corpus = None
+    if dataset == "charades":
+        items, truth, corpus = charades.prepare(assets)
+        output(dict(ready=corpus["split"], queries=len(items), labels_sha256=corpus["labels_sha256"]))
+    else:
+        items, truth = prepare(assets)
     if method == "lens":
         from .systems import Indexed as Method
     elif method == "vidxp":
@@ -136,11 +142,14 @@ def run(method, root, assets):
         cases=cases,
         summary=reports,
     )
-    # GitHub limits the number of notices per step. Group small numeric
-    # records so the whole scorecard is visible as well as downloadable.
-    output({k: v for k, v in outcome.items() if k not in ("cases", "summary")})
-    for i in range(0, len(cases), 3):
-        output(dict(part=i, cases=cases[i : i + 3]))
+    if corpus:
+        outcome["corpus"] = corpus
+        for part in charades.chunks(outcome):
+            output(part)
+    else:
+        output({k: v for k, v in outcome.items() if k not in ("cases", "summary")})
+        for i in range(0, len(cases), 3):
+            output(dict(part=i, cases=cases[i : i + 3]))
     output(dict(summary=reports))
     (root / "result.json").write_text(json.dumps(outcome, indent=2) + "\n")
     return outcome
@@ -151,9 +160,10 @@ if __name__ == "__main__":
     parser.add_argument("method", choices=["lens", "vidxp", "action", "native", "qwen", "control"])
     parser.add_argument("folder", type=Path)
     parser.add_argument("--assets", type=Path, default=Path(".work/public"))
+    parser.add_argument("--dataset", choices=["pilot", "charades"], default="pilot")
     args = parser.parse_args()
     try:
-        run(args.method, args.folder, args.assets)
+        run(args.method, args.folder, args.assets, args.dataset)
     except Exception as exc:
         tb = traceback.extract_tb(exc.__traceback__)
         output(
