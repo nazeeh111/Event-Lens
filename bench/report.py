@@ -699,6 +699,56 @@ def window_tables():
     ]
 
 
+def alignment_tables():
+    from .run_alignment import SEED, score
+
+    rows = []
+    for key, title in [("alignment-macos", "MacBook Air"), ("alignment-linux", "Linux CPU")]:
+        result = read(key)
+        assert result["seed"] == SEED
+        stats = score(result["control"], result["changed"])
+        assert stats == result["results"]
+        point = result["changed"]["divergence"]
+        assert point and not stats["unchanged_alert"] and stats["within_one_second"]
+        assert result["readable"] == [
+            [name, point[cue][side]]
+            for cue in ("shared", "first", "through")
+            for side, name in (("a", "reference"), ("b", "different"))
+        ]
+
+        def stamps(witness):
+            return f"{witness['a'] / 1000:g} / {witness['b'] / 1000:g}"
+
+        rows.append(
+            [
+                raw(key, title),
+                f"{stats['median_path_error_ms']:g}",
+                f"{stats['p95_path_error_ms']:g}",
+                "None",
+                stamps(point["shared"]),
+                stamps(point["first"]),
+                stamps(point["through"]),
+            ]
+        )
+    return [
+        "## Alignment at changing speeds",
+        "A [controlled edit of a public recording](../bench/PROTOCOL.md#alignment-on-a-public-recording) used three playback rates across a 60-second source. We compared the reference with a retimed control, then with a retimed copy containing a different 12-second source scene. The replacement starts at 24 seconds on the original timeline and 30 seconds on the new one. The times below are original / retimed, in seconds.",
+        table(
+            [
+                "Run",
+                "Control p50 error ms",
+                "p95 ms",
+                "Control divergence",
+                "Last shared point",
+                "First difference",
+                "Supported through",
+            ],
+            rows,
+        ),
+        "Both runs reopened all six cited frames. A sustained change required evidence at three distinct times on each side. The error columns use the entire unchanged path against the known time mapping. The identical edit onset in these runs is one example. It does not establish sub-frame accuracy, identity tracking or the cause of a change.",
+    ]
+
+
 def collection_review():
     from .collection import score
 
@@ -827,6 +877,7 @@ def make_report():
             f"The direct model's median query took {ms([r['query_s'] for r in direct])} ms. First-frame p50 among nonempty responses was {ms([r['first_frame_s'] for r in direct if r['first_frame_s'] is not None])} ms. Peak process-tree RSS was {mib(paired['resources']['sampled_tree_rss'])} MiB. Each prompt starts with a fresh decode.",
         ]
     text += [
+        *alignment_tables(),
         "## Desktop playback",
         "The [installer measurements](results/desktop.json) come from fresh source installations. The first click generates and indexes the 24-second signal sample. The first timer stops on the player's `canplay` event. The second starts on the second result click and stops on `seeked` in the already-open recording. Both are single observations. They exclude the one-time software and model downloads.",
         desktop_table(),

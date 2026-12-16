@@ -64,11 +64,16 @@ def score(clean, changed):
     )
 
 
-def run(folder):
+def run(folder, source_file=None):
     folder.mkdir(parents=True, exist_ok=False)
-    seed = get(
-        f"jayleicn/moment_detr/{MOMENT}/run_on_video/example/{VIDEO}.mp4", folder / "seed.mp4", SEED
-    )
+    if source_file is None:
+        seed = get(
+            f"jayleicn/moment_detr/{MOMENT}/run_on_video/example/{VIDEO}.mp4", folder / "seed.mp4", SEED
+        )
+    else:
+        if media.digest(source_file) != SEED:
+            raise ValueError("The supplied recording differs from the public example")
+        seed = source_file
     source, control, different = [folder / (n + ".mp4") for n in ("reference", "retimed", "different")]
     encode(seed, source, original=True)
     encode(seed, control)
@@ -103,4 +108,8 @@ def run(folder):
 if __name__ == "__main__":
     args = argparse.ArgumentParser()
     args.add_argument("folder", type=Path)
-    run(args.parse_args().folder)
+    args.add_argument(
+        "--input", type=Path, help="Use a previously downloaded copy of the pinned example"
+    )
+    parsed = args.parse_args()
+    run(parsed.folder, parsed.input)

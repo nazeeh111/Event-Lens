@@ -1,5 +1,6 @@
 """Recovery, incomplete input and races in prefix-only decisions."""
 
+import random
 from dataclasses import replace
 
 import pytest
@@ -239,3 +240,59 @@ def test_reader_sees_one_snapshot_during_model_replacement(tmp_path, monkeypatch
     assert db.search(rule) == prior and swapped
     new = db.search(rule)
     assert not new["complete"] and new["count"] == 0 and new["sources"][0]["missing"] == ["speech"]
+
+
+def test_ordered_rules_at_varied_window_and_commit_boundaries(tmp_path, monkeypatch):
+    """Thirty-two deterministic input timelines queried ten ways each."""
+    rng = random.Random(50523)
+    descriptions = (
+        'flash without "red door"',
+        '"red door" without flash',
+        '"red door" without "go now"',
+        '"red door" then flash within 12 seconds',
+        'flash then "red door" within 12 seconds',
+        'flash without "stop"',
+        '"red door"',
+        '"red door" without "stop"',
+        '"door" then "stop" within 12 seconds',
+        '"red" without "door"',
+    )
+    vocab = [
+        "red",
+        "door",
+        "door go",
+        "red door",
+        "stop",
+        "go now",
+        "now",
+        "red door red",
+        "",
+        "open",
+        "other",
+    ]
+    for index in range(32):
+        folder = tmp_path / str(index)
+        folder.mkdir()
+        duration = rng.choice([11900, 16000, 18500, 24000])
+        offset = rng.choice([0, 0, 0, 3, 16])
+        duration += offset
+        skip = rng.choice([None, None, None, (2000, 3000), (8000, 9000)])
+        starts = [offset + 4000 * i for i in range(duration // 4000 + 1)]
+        if skip:
+            starts.append(skip[1] + offset)
+        model = Recognizer({t: rng.choice(vocab) for t in starts})
+        flashes = sorted(rng.sample(list(range(550, duration - 250, 500)), 4))
+        with monkeypatch.context() as scope:
+            db, path, _ = recording(
+                folder, scope, duration=duration, flashes=flashes, offset=offset, skip=skip
+            )
+            sid = db.index(path, models=model, chunk_ms=rng.choice([1650, 3800, 4250]))
+            for text in descriptions:
+                rule = replace(Rule.parse(text), cooldown_ms=rng.choice([0, 0, 1000]))
+                hits = db.search(rule, sid)["matches"]
+                stream = live.replay(path, rule, source=sid, models=model)["events"]
+                assert [h["id"] for h in hits] == [e["id"] for e in stream], (index, text)
+                for h, e in zip(hits, stream, strict=True):
+                    # The video takes one sample every 100 ms.
+                    assert h["decision"] + 100 >= e["decision"], (index, text)
+                    assert all(f["ready"] <= e["decision"] for f in e["evidence"])

@@ -27,6 +27,7 @@ Start with the [results](../MEASUREMENTS.md) and the [evaluation protocol](../..
 | First-result comparison on 192 files | [review.json](review.json) | [153574334208](https://github.com/nazeeh111/Event-Lens/actions/runs/49841003397/job/153574334208) |
 | Confirmation on the next 192 files | [review-confirmation.json](review-confirmation.json) | [153587477833](https://github.com/nazeeh111/Event-Lens/actions/runs/49844724684/job/153587477833) |
 | Whole collection, original 150 queries | [collection.json](collection.json) | [153621908139](https://github.com/nazeeh111/Event-Lens/actions/runs/49854341092/job/153621908139) |
+| Retimed public clip and scene replacement | [alignment-linux.json](alignment-linux.json) | [153639808153](https://github.com/nazeeh111/Event-Lens/actions/runs/49859398909/job/153639808153) |
 | Interrupted joint A/V attempt | [av-interrupted.json](av-interrupted.json) | [153462061485](https://github.com/nazeeh111/Event-Lens/actions/runs/49809384930/job/153462061485) |
 
 The records contain predictions, public file or query identifiers, numeric reference times, timing and resource observations. Text prompts for the public description tests come from the pinned annotation rows. The original videos and model files are absent. The columns beginning with *first* distinguish access to a decoded frame, playback in an installed window and the appearance of a newly written evidence file. They measure different events.
@@ -37,6 +38,7 @@ For the two-action and review comparisons, use the selection and validation func
 
 [desktop.json](desktop.json) contains the three installation job IDs, source revision, enabled channels, package versions and playback timings. [generated-stream.json](generated-stream.json) contains the hour delivered through the Linux camera and audio interfaces by generated tracks. No devices were opened.
 
+- The [Mac alignment record](alignment-macos.json) comes from the same pinned public example used on Linux. It includes the monotone paths, model-independent time mapping errors and reopened citation positions.
 - The [six speed fixtures](temporal-cases.json), [aggregate score](temporal-macos.json) and [second-connection checks](transactions.json) are local measurements on macOS. The latter record when the cues became visible after actual SQLite commits.
 - [The first two-hour index](long-macos.json) and [a subsequent run](long-revised-macos.json) used repeated, generated video. They are separate from the public loop with five CPU models.
 - The four MacBook Air capture summaries and their corresponding [per-event files](alerts) are linked in the [sustained capture table](../MEASUREMENTS.md#sustained-simulated-capture). The final solo capture used [the coalescing writer](https://github.com/nazeeh111/Event-Lens/commit/0244e5f530b8cf385857da5778364b52410cc03f). Keep the overloaded checks and all missing coverage in comparisons.
