@@ -35,15 +35,16 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo unshare --net --setuid="$(id -u)" --setgid="$(id -g)" -- env EVENT_LENS_HOME="$EVENT_LENS_HOME" GITHUB_ACTIONS=true HOME="$HOME" .runtime/app/bin/python scripts/verify_models.py offline --photo dog.jpg
-      - name: Local inference with Python network connections rejected
-        if: runner.os != 'Linux'
-        shell: bash
+      - name: Run CPU inference without outbound network access on macOS
+        if: runner.os == 'macOS'
         run: |
-          if [ "$RUNNER_OS" = "Windows" ]; then
-            .runtime/app/Scripts/python.exe scripts/verify_models.py offline --photo dog.jpg
-          else
-            .runtime/app/bin/python scripts/verify_models.py offline --photo dog.jpg
-          fi
+          policy='(version 1)(allow default)(deny network-outbound)'
+          sandbox-exec -p "$policy" .runtime/app/bin/python -c 'import errno,socket; assert socket.socket().connect_ex(("127.0.0.1",1)) in (errno.EPERM,errno.EACCES)'
+          sandbox-exec -p "$policy" .runtime/app/bin/python scripts/verify_models.py offline --photo dog.jpg
+      - name: Local inference with Python network connections rejected
+        if: runner.os == 'Windows'
+        shell: bash
+        run: .runtime/app/Scripts/python.exe scripts/verify_models.py offline --photo dog.jpg
       - name: Exercise the desktop on macOS
         if: always() && runner.os == 'macOS'
         run: .runtime/app/bin/python scripts/verify_desktop.py
@@ -58,7 +59,11 @@ jobs:
           sudo apt-get install -y -q xvfb xauth libegl1 libopengl0 libnss3 libxkbcommon0 libxcb-xinerama0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xkb1
           .runtime/app/bin/python -c "import webview,qtpy; print('::notice title=Qt engine::'+qtpy.API_NAME)" || echo '::error title=Desktop dependency::Qt binding missing'
           set +e
-          PYWEBVIEW_GUI=qt xvfb-run -a .runtime/app/bin/python scripts/verify_desktop.py >check.log 2>&1
+          sudo unshare --net -- bash -ceu '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" = 1
+            exec setpriv --reuid "$1" --regid "$2" --clear-groups env HOME="$3" EVENT_LENS_HOME="$4" PYWEBVIEW_GUI=qt QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu xvfb-run -a .runtime/app/bin/python scripts/verify_desktop.py
+          ' _ "$(id -u)" "$(id -g)" "$HOME" "$EVENT_LENS_HOME" >check.log 2>&1
           status=$?
           cat check.log
           if [ "$status" != "0" ]; then

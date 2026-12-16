@@ -1,12 +1,15 @@
+import pytest
+
 from eventlens.fixture import trial
 from eventlens.media import probe, thumbnail, web_preview
 
 
-def test_webm_fallback(tmp_path):
+@pytest.mark.parametrize("container", ["mp4", "webm"])
+def test_bounded_playback(tmp_path, container):
     source = tmp_path / "source.mp4"
     trial(source)
-    proxy = tmp_path / "view.webm"
-    proxy.write_bytes(web_preview(source, 800, 3600))
+    proxy = tmp_path / ("view." + container)
+    proxy.write_bytes(web_preview(source, 800, 3600, container))
     content = probe(proxy)
     assert 3500 <= content["duration"] <= 3750
     assert content["audio"]

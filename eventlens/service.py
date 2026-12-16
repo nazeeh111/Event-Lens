@@ -171,9 +171,9 @@ class Service:
                 raise ValueError("Expected an indexed video or an alert clip")
             path = self.video(obj["kind"], obj["key"])
             start = number(obj.get("start", 0), 0, 10**12, "start")
-            return dict(
-                start=start, webm=base64.b64encode(media.web_preview(path, start)).decode("ascii")
-            )
+            container = obj.get("format", "webm")
+            data = media.web_preview(path, start, container=container)
+            return {"start": start, container: base64.b64encode(data).decode("ascii")}
         if op == "status":
             return self._status()
         if op == "parse":

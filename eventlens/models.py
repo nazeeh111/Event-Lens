@@ -208,9 +208,15 @@ def atomic_copy(src, dest):
         Path(temp.name).unlink(missing_ok=True)
 
 
-def session(model):
+def local_runtime():
     import onnxruntime as ort
 
+    ort.disable_telemetry_events()
+    return ort
+
+
+def session(model):
+    ort = local_runtime()
     options = ort.SessionOptions()
     options.intra_op_num_threads = 2
     options.inter_op_num_threads = 1
@@ -282,6 +288,7 @@ class Models:
                     raise ValueError("Invalid CED configuration")
                 net = so.AudioTagging(config)
         elif key == "text":
+            local_runtime()
             from rapidocr_onnxruntime import RapidOCR
 
             net = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)

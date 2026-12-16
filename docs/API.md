@@ -45,4 +45,4 @@ The clip limit applies to the entire project's alert history. Check `existing` a
 
 `candidates` accepts one scene or description step and an optional source. Results are relative visual ranks within each source. They are review suggestions and never become counted events or live alerts without a matching rule. Example use is `event-lens --project review candidates "a yellow bus"`. This requires an index built with the scene channel.
 
-If a webview lacks the original codec, `alternate` accepts `kind` of media or clip, its `key` and a starting time. The player converts at most 45 seconds at a time to a local VP8/Opus WebM preview. Original-time citations and MP4 exports still use the source.
+If a webview lacks the original codec, `alternate` accepts `kind` of media or clip, its `key`, a starting time and optional `format` of webm or mp4. The player converts at most 45 seconds at a time to a local VP8/Opus WebM or H.264/AAC MP4 preview. The macOS pipe uses these bounded previews for files over 12 MiB. Original-time citations and MP4 exports still use the source.

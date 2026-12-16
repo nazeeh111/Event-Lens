@@ -386,18 +386,20 @@ async function seek(video,kind,key,time=0,play=false,force=false){
     }
     return
   }
-  const alt=force||!video.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')
+  const mp4=!!video.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')
+  const alt=force||!mp4
   clearVideo(video)
   const data={kind,key,time,play,alt,offset:alt?Math.max(0,time-1500):0}
   streams.set(video,data)
   try{
     if(alt){
-      const proxy=await api('alternate',{kind,key,start:data.offset})
+      const format=native&&mp4?'mp4':'webm'
+      const proxy=await api('alternate',{kind,key,start:data.offset,format})
       if(streams.get(video)!==data)return
-      const binary=atob(proxy.webm)
+      const binary=atob(proxy[format])
       const bytes=new Uint8Array(binary.length)
       for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i)
-      data.url=URL.createObjectURL(new Blob([bytes],{type:'video/webm'}))
+      data.url=URL.createObjectURL(new Blob([bytes],{type:'video/'+format}))
     }else data.url=await url(kind,key)
     if(streams.get(video)!==data)return
     video.onloadedmetadata=()=>{

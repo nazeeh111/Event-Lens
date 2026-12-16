@@ -56,15 +56,37 @@ def run():
 
             try:
                 wait_for("document.querySelectorAll('#steps .step').length===2")
+                read(
+                    "window.lensStart=performance.now();"
+                    "document.getElementById('player').addEventListener('canplay',()=>{"
+                    "if(!window.lensPlayable)window.lensPlayable=performance.now()-window.lensStart});true"
+                )
                 press("demo")
                 wait_for("document.querySelectorAll('#results .hit').length===1")
                 assert read("document.getElementById('answer').textContent.includes('1 observed match')")
                 wait_for("document.querySelectorAll('#citations button').length===2")
+                wait_for("!!window.lensPlayable")
+                notice(
+                    "Sample click to first canplay ms " + str(read("Math.round(window.lensPlayable)"))
+                )
                 read(
                     "document.getElementById('max').value=5; document.getElementById('max').dispatchEvent(new Event('input'))"
                 )
                 press("apply")
                 wait_for("document.querySelectorAll('#results .hit').length===2")
+                read(
+                    "window.lensWarm=performance.now();"
+                    "document.getElementById('player').addEventListener('seeked',()=>{"
+                    "if(document.getElementById('player').currentTime>10 && !window.secondPlayable)"
+                    "window.secondPlayable=performance.now()-window.lensWarm});"
+                    "document.getElementById('player').muted=true;"
+                    "document.querySelectorAll('#results .hit')[1].click();true"
+                )
+                wait_for("!!window.secondPlayable")
+                notice(
+                    "Second match click to seeked ms " + str(read("Math.round(window.secondPlayable)"))
+                )
+                read("document.querySelectorAll('#results .hit')[0].click();true")
                 wait_for("document.getElementById('player').readyState>=1", 45)
                 response = read("document.getElementById('player').readyState")
                 notice(f"Initial player readyState {response}")
@@ -76,7 +98,7 @@ def run():
                     "document.getElementById('player').muted=true;document.getElementById('playRange').click();true"
                 )
                 wait_for(
-                    "document.getElementById('player').currentTime > 0.45 && document.getElementById('player').videoWidth > 0",
+                    "document.getElementById('player').currentTime > 0.45 && document.getElementById('player').currentTime < 6 && document.getElementById('player').videoWidth > 0",
                     20,
                 )
                 notice("Decoded video advanced in the native player")
@@ -87,6 +109,11 @@ def run():
                 wait_for("document.querySelectorAll('#reply .hit').length===4")
                 notice("The two occurrences produced four linked observations")
                 press("toLive")
+                read(
+                    "window.lensAlerts=[];"
+                    "new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)"
+                    "window.lensAlerts.push(n.textContent)}).observe(document.getElementById('notices'),{childList:true});true"
+                )
                 press("preview")
                 wait_for("!document.getElementById('go').hidden")
                 assert not server.app.monitor
@@ -94,6 +121,7 @@ def run():
                 wait_for("document.getElementById('stats').textContent.includes('2 alerts')", 100)
                 wait_for("document.getElementById('stats').textContent.includes('Stopped')")
                 wait_for("document.querySelectorAll('#events .record:enabled').length===2")
+                assert read("window.lensAlerts.length===2 && new Set(window.lensAlerts).size===2")
                 notice(
                     "Visible two-window search, citations, coverage, consent preview, paced replay and two clips passed"
                 )

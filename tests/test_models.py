@@ -1,7 +1,23 @@
+import os
+import sys
+from types import SimpleNamespace
+
 import numpy as np
 
-from eventlens.models import Models
+from eventlens.models import Models, local_runtime
 from eventlens.rules import unpack_vector
+
+
+def test_preimport_offline_controls(monkeypatch):
+    assert all(
+        os.environ[k] == "1"
+        for k in ("ORT_DISABLE_TELEMETRY", "HF_HUB_DISABLE_TELEMETRY", "DO_NOT_TRACK")
+    )
+    calls = []
+    module = SimpleNamespace(disable_telemetry_events=lambda: calls.append("off"))
+    monkeypatch.setitem(sys.modules, "onnxruntime", module)
+    assert local_runtime() is module
+    assert calls == ["off"]
 
 
 def test_clip_length_and_eos():

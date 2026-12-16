@@ -55,10 +55,8 @@ class Native:
                     value = media.thumbnail(path, int(params["ms"]))
                     mime = "image/jpeg"
                 else:
-                    if path.stat().st_size > 96 * 1024 * 1024:
-                        raise ValueError(
-                            "Port-free playback supports clips up to 96 MB. Export the selected interval or use the local API."
-                        )
+                    if path.stat().st_size > 12 * 1024 * 1024:
+                        raise ValueError("Use a bounded playback preview for this file")
                     mime = mimetypes.guess_type(str(path))[0] or "application/octet-stream"
                     value = path.read_bytes()
                 answer = dict(url="data:" + mime + ";base64," + base64.b64encode(value).decode())

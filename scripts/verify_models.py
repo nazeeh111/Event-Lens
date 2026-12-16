@@ -42,11 +42,13 @@ def verify(folder, image=None):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     block_network()
+    assert os.environ["ORT_DISABLE_TELEMETRY"] == "1"
     enabled = models.available()
     report(
         dict(
             os=platform.system(),
             enabled=enabled,
+            tokenizer=media.digest(models.model_dir() / "tokenizer.json"),
             versions={
                 name: importlib.metadata.version(name)
                 for name in (

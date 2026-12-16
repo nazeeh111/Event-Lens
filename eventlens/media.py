@@ -370,10 +370,17 @@ def render_ring(packets, start, stop, destination, fps=10, triggers=()):
         )
 
 
-def web_preview(path, start, span=45000):
-    """Bounded, seekable VP8/Opus derivative for webviews without the input codec."""
+def web_preview(path, start, span=45000, container="webm"):
+    """Bounded, seekable derivative for native transports and unsupported codecs."""
+    if container not in ("webm", "mp4") or not 0 < span <= 45000:
+        raise ValueError("Invalid preview format or length")
+    video = (
+        ["libvpx", "-deadline", "realtime", "-cpu-used", "8"]
+        if container == "webm"
+        else ["libx264", "-preset", "veryfast", "-movflags", "+faststart"]
+    )
     with tempfile.TemporaryDirectory() as folder:
-        dst = Path(folder) / "preview.webm"
+        dst = Path(folder) / ("preview." + container)
         result = sp.run(
             command()
             + ["-v", "error"]
@@ -388,13 +395,9 @@ def web_preview(path, start, span=45000):
                 "-vf",
                 "scale=w='min(iw,854)':h='min(ih,480)':force_original_aspect_ratio=decrease:force_divisible_by=2",
                 "-c:v",
-                "libvpx",
+                *video,
                 "-threads",
                 "2",
-                "-deadline",
-                "realtime",
-                "-cpu-used",
-                "8",
                 "-g",
                 "24",
                 "-b:v",
@@ -402,7 +405,7 @@ def web_preview(path, start, span=45000):
                 "-pix_fmt",
                 "yuv420p",
                 "-c:a",
-                "libopus",
+                "libopus" if container == "webm" else "aac",
                 "-b:a",
                 "64k",
                 "-map_metadata",
