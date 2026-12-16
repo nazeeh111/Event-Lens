@@ -177,8 +177,9 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, folder, port=0):
-        self.app = Service(folder)
+    def __init__(self, folder, port=0, *, shared=None):
+        self._owns_service = shared is None
+        self.app = Service(folder) if self._owns_service else shared
         self.token = secrets.token_urlsafe(32)
         super().__init__(("127.0.0.1", port), Handler)
         self.address = "127.0.0.1:" + str(self.server_port)
@@ -197,5 +198,6 @@ class Server(ThreadingHTTPServer):
         return self
 
     def server_close(self):
-        self.app.shutdown()
+        if self._owns_service:
+            self.app.shutdown()
         super().server_close()

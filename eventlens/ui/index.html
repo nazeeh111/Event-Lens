@@ -110,6 +110,7 @@
           <label id="microphone" hidden><input type="checkbox" id="mic" checked>Include microphone audio</label>
           <label>Keep the most recent alerts<input id="retain" type="number" min="1" max="500" value="25"></label>
           <button id="preview" class="primary">Preview rule</button>
+          <button id="handoff" class="quiet">Use in a browser</button>
         </div>
         <div id="plan" hidden></div>
         <button id="go" class="primary" hidden>Start</button><button id="stop" class="danger" hidden>Stop capture</button>
@@ -133,6 +134,9 @@
       <section id="settings" hidden>
         <h2>Local models</h2><p>Signal search works immediately. Model setup uses the internet once. All video analysis stays here.</p>
         <div id="modelList"></div><button id="setup">Install or repair models</button>
+        <h2>Local API</h2>
+        <p>Connect a browser or API client on this computer. Closing Event Lens revokes the link.</p>
+        <button id="connect">Show private link</button>
         <h2>Project transfer</h2><p>Transfer the index, recognized text, examples and saved rules. Source files and alert clips stay here. On another computer, relink identical copies by content.</p>
         <div class="row wrap"><button id="transfer">Export project</button><button id="restore">Import project</button><button id="verify">Verify files</button></div>
         <h2>Source files</h2><div id="files"></div>
@@ -167,6 +171,13 @@
   </form>
 </dialog>
 <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp" hidden>
+<dialog id="localLink" aria-labelledby="linkTitle">
+  <h2 id="linkTitle">Private local link</h2>
+  <p id="linkHint"></p>
+  <input id="linkValue" aria-label="Private launch address" readonly autocomplete="off" spellcheck="false">
+  <p>Anyone with this link on this computer can read or change the project. Keep it private and leave the app open.</p>
+  <div class="row end"><button id="linkDone">Done</button><button class="primary" id="copyLink">Copy link</button></div>
+</dialog>
 <div id="notices" role="log" aria-label="Event alerts" aria-live="polite"></div>
 <div id="toast" role="status" hidden></div>
 </body></html>

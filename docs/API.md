@@ -2,6 +2,8 @@
 
 Run `event-lens --project review serve` in a terminal. The first JSON object contains a loopback base URL, per-launch bearer token and desktop link with a fragment. Treat the link and token as local credentials. A client holding the token can read indexed videos, use local paths and modify this project. Never publish them. The token expires when this process ends.
 
+In the desktop app, **Project & models → Show private link** gives you the same connection details. In the macOS app this action opens the loopback listener for the current session. **Live alerts → Use in a browser** carries your unsaved rule, source mode, audio choice and retention limit to a local browser. Only that one-use rule transfer expires in two minutes. The link still contains the project token until the app closes. Always preview again in the receiving window. Device access requires a separate start.
+
 Send JSON objects via POST to `/api/<operation>` with `Authorization: Bearer <token>` and `Content-Type: application/json`. Times are integer milliseconds.
 
 ```python

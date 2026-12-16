@@ -34,6 +34,7 @@ def run(folder, source, sink):
                 reply = json.dumps(dict(error=str(exc)))
             send({"id": sequence, "reply": reply})
     finally:
+        bridge._close_link()
         service.shutdown()
 
 

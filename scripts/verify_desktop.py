@@ -125,6 +125,15 @@ def run():
                 wait_for("document.getElementById('stats').textContent.includes('Stopped')")
                 wait_for("document.querySelectorAll('#events .record:enabled').length===2")
                 assert read("window.lensAlerts.length===2 && new Set(window.lensAlerts).size===2")
+                press("handoff")
+                wait_for(
+                    "document.getElementById('localLink').open && document.getElementById('linkValue').value.includes('&rule=')"
+                )
+                press("linkDone")
+                wait_for("!document.getElementById('linkValue').value")
+                assert server.app.monitor is None and not server.app.previews
+                assert server.app._handoff[2]["rule"]["within_ms"] == 5000
+                notice("Browser handoff preserved timing without recording consent")
                 notice(
                     "Visible two-window search, citations, coverage, consent preview, paced replay and two clips passed"
                 )

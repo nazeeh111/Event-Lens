@@ -7,6 +7,7 @@ from PIL import Image
 
 from eventlens.alignment import align
 from eventlens.analyze import descriptor
+from eventlens.bridge import Native
 from eventlens.rules import Fact
 from eventlens.server import Server
 
@@ -46,6 +47,17 @@ def test_local_guard_and_preview(tmp_path):
             assert call(server, "stop")["live"]["done"]
             with pytest.raises(HTTPError):
                 call(server, "start", obj)
+            bridge = Native(server.app)
+            assert bridge._server is None
+            try:
+                url = json.loads(bridge.invoke("local_link", "{}"))["url"]
+                assert url == bridge._server.url and url.startswith("http://127.0.0.1:")
+                code = call(bridge._server, "handoff", dict(rule="tone then flash", mode="camera"))
+                assert call(server, "receive", code)["mode"] == "camera"
+                assert not server.app.monitor
+            finally:
+                bridge._close_link()
+            assert not call(server, "status")["job"]["busy"]
         finally:
             server.shutdown()
 

@@ -43,11 +43,27 @@ def page():
 class Native:
     def __init__(self, service: Service):
         self._service = service
+        self._server = None
+
+    def _close_link(self):
+        if self._server is not None:
+            self._server.shutdown()
+            self._server.server_close()
+            self._server = None
 
     def invoke(self, op, payload):
         try:
             params = json.loads(payload)
-            if op == "ticket":
+            if op == "local_link":
+                # The Mac app normally has no listening socket. Enable a
+                # private loopback link only on an explicit desktop request.
+                from .server import Server
+
+                with self._service.lock:
+                    if self._server is None:
+                        self._server = Server(self._service.root, shared=self._service).launch()
+                    answer = dict(url=self._server.url)
+            elif op == "ticket":
                 kind = params["kind"]
                 key = params["key"]
                 path = self._service.video("media" if kind == "still" else kind, key)

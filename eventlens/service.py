@@ -85,6 +85,7 @@ class Service:
         self.stop = threading.Event()
         self.monitor = None
         self.previews = {}
+        self._handoff = None
         self.captures = self.root / "evidence"
         self.captures.mkdir(exist_ok=True, mode=0o700)
         self.downloads = {}
@@ -176,6 +177,39 @@ class Service:
             return {"start": start, container: base64.b64encode(data).decode("ascii")}
         if op == "status":
             return self._status()
+        if op == "device":
+            with self.lock:
+                return self.monitor.status() if self.monitor else {}
+        if op == "handoff":
+            rule = Rule.parse(obj["rule"])
+            mode = obj["mode"]
+            if mode not in ("camera", "screen", "replay"):
+                raise ValueError("Unknown input")
+            with self.lock:
+                if self.job.get("busy") or self.monitor:
+                    raise ValueError("Finish the active job first")
+                self.previews.clear()
+                key = secrets.token_urlsafe(18)
+                self._handoff = (
+                    key,
+                    time.monotonic() + 120,
+                    dict(
+                        rule=rule.json(),
+                        mode=mode,
+                        audio=bool(obj.get("audio", True)),
+                        retain=number(obj.get("retain", 25), 1, 500, "retain"),
+                        source=obj.get("source"),
+                    ),
+                )
+                return dict(key=key)
+        if op == "receive":
+            with self.lock:
+                entry = self._handoff
+                if not entry or entry[0] != obj.get("key") or entry[1] < time.monotonic():
+                    raise ValueError("Rule link expired. Create a new one in Event Lens.")
+                self._handoff = None
+                # An editor transfer is never permission to record.
+                return entry[2]
         if op == "parse":
             return Rule.parse(obj["description"]).json()
         if op == "rules":

@@ -68,6 +68,7 @@ def main(folder=None):
                 pass
             return
         dialogs = Dialogs(service)
+        cleanup.callback(dialogs._close_link)
         dialogs._window = webview.create_window(
             "Event Lens",
             **target,

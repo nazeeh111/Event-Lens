@@ -14,7 +14,8 @@ function icon(name) {
   svg.append(use)
   return svg
 }
-const token=window.eventLensBridge ? null : location.hash.slice(1)||sessionStorage.getItem('event-lens-api')
+const [launchToken,linkCode]=window.eventLensBridge?[]:location.hash.slice(1).split('&rule=')
+const token=window.eventLensBridge ? null : launchToken||sessionStorage.getItem('event-lens-api')
 if(token){
   sessionStorage.setItem('event-lens-api',token)
   history.replaceState({},'',location.pathname)
@@ -55,7 +56,7 @@ const initial={name:'Tone then flash',steps:[{lane:'sound',text:'tone'},{lane:'v
   min_ms:1,within_ms:2000,pre_ms:1500,post_ms:2000,cooldown_ms:0,exclude:[]}
 let info={sources:[],rules:[],models:[]}, filter='', view='search', current=null, matched=null, plan, stopCapture, timer, polling=false
 let rule=structuredClone(initial), latestJob, busy=false, session, playEnd, position=0, lastAlerts=0
-let activeQuery=false, searchVersion=0, previewVersion=0, openingCapture
+let activeQuery=false, searchVersion=0, previewVersion=0, openingCapture, watchBrowser=false, remote=false
 const $player=$('player')
 function toast(text,error=false) {
   $('toast').textContent=text
@@ -654,6 +655,33 @@ function settings(){
 $('setup').onclick=async()=>{
   if(await dialog('Install local models?','Download about 340 MB of public weights. Restart indexing for existing videos to include new channels.',null,'Set up models'))await startJob('setup')
 }
+async function localLink(withRule){
+  let url=native?(await api('local_link')).url:location.origin+'/#'+token
+  if(withRule){
+    const data=await api('handoff',{rule,mode:$('captureMode').value,source:$('replaySource').value,
+      audio:$('mic').checked,retain:Number($('retain').value)})
+    url+='&rule='+data.key
+    invalidate()
+  }
+  watchBrowser=true
+  $('linkHint').textContent=withRule?'Paste this link into a browser on this computer within two minutes. Preview your rule there and start when ready.':
+    'Open the link on this computer. For the API, use the address before /# and the bearer token after it.'
+  $('linkValue').value=url
+  $('localLink').showModal()
+  $('linkValue').select()
+}
+$('handoff').onclick=()=>localLink(true)
+$('connect').onclick=()=>localLink(false)
+$('linkDone').onclick=()=>$('localLink').close()
+$('localLink').onclose=()=>{$('linkValue').value=''}
+$('copyLink').onclick=async()=>{
+  $('linkValue').select()
+  try{
+    if(navigator.clipboard?.writeText)await navigator.clipboard.writeText($('linkValue').value)
+    else if(!document.execCommand('copy'))throw Error('Copy the selected link')
+    $('localLink').close();toast('Private link copied')
+  }catch{$('linkHint').textContent='Use the system Copy command on the selected address.';$('linkValue').select()}
+}
 $('align').onclick=async()=>{
   const left=$('left').value,right=$('right').value
   if(!left||!right||left===right)return toast('Choose two different indexed videos.',true)
@@ -695,7 +723,7 @@ function liveMode(active) {
   for(const form of $('editor').querySelectorAll('input,select,button'))form.disabled=active
   if(!active)invalidate()
 }
-function paintLive(r){
+function paintLive(r,announceEvents=true){
   if(!r)return
   const stats=$('stats')
   stats.replaceChildren(el('h3','',(r.done?'Stopped':'Monitoring')+' · '+r.alerts+' alerts · '+clock(r.through_ms)),
@@ -709,6 +737,7 @@ function paintLive(r){
     lastAlerts=seen?.startsWith(session+'/')?Number(seen.split('/')[1]):0
   }
   if(r.alerts>lastAlerts){
+    if(!announceEvents){lastAlerts=r.alerts;return}
     const unseen=r.notices.filter(alert=>alert.sequence>lastAlerts)
     const extra=r.alerts-lastAlerts-unseen.length
     const announce=text=>{
@@ -761,6 +790,11 @@ $('preview').onclick=async()=>{
     el('p','hint','Keep the latest '+plan.retain+' clips across sessions · '+secs(plan.buffer_ms)+' buffer · '+(plan.audio?(mode==='replay'?'recorded audio':'microphone'):'video only')))
   if(plan.removed_on_start)summary.append(el('p','','Starting will permanently remove '+plan.removed_on_start+' older clips. Increase the limit to keep them.'))
   if(!plan.ready)summary.append(el('p','','Unavailable inputs · '+plan.missing.join(', ')))
+  const capability=mode==='camera'?'getUserMedia':'getDisplayMedia'
+  if(mode!=='replay'&&!navigator.mediaDevices?.[capability]){
+    plan.ready=false
+    summary.append(el('p','','Device access is unavailable here. Choose Use in a browser, then preview again in the browser.'))
+  }
   summary.hidden=false
   $('go').hidden=!plan.ready
   $('go').textContent=mode==='replay'?'Start replay':mode==='camera'?'Start camera':'Choose screen and start'
@@ -842,14 +876,25 @@ async function refresh(){
       filter=done==='demo'?job.result:''
       drawSide();await search()
     }
-  }else if(state.live)paintLive(state.live)
+  }else if(state.live)paintLive(state.live,!remote)
 }
 setInterval(async()=>{
   if(polling)return
   polling=true
   try{
+    if(watchBrowser&&!busy&&!openingCapture&&!stopCapture){
+      const external=await api('device')
+      if(external.source){
+        if(!remote){remote=true;liveMode(true);$('globalStop').textContent='Stop browser capture'}
+        paintLive(external,false)
+      }else if(remote){
+        liveMode(false)
+        await refresh();await recordings()
+        remote=false
+      }
+    }
     if(busy||latestJob)await refresh()
-    if(view==='live'&&(busy||stopCapture))await recordings()
+    if(view==='live'&&(busy||stopCapture||remote))await recordings()
   }catch(e){fail(e)}finally{polling=false}
 },900)
 window.addEventListener('pagehide',()=>{openingCapture?.abort();stopCapture?.()})
@@ -858,4 +903,14 @@ document.addEventListener('keydown',e=>{
 })
 drawRule()
 await refresh()
-if(info.sources.length&&!busy)await search()
+if(linkCode){
+  const linked=await api('receive',{key:linkCode})
+  drawRule(linked.rule)
+  $('captureMode').value=linked.mode
+  $('captureMode').onchange()
+  $('mic').checked=linked.audio
+  $('retain').value=linked.retain
+  if(linked.source)$('replaySource').value=linked.source
+  navigate('live')
+  toast('Rule received. Preview before starting.')
+}else if(info.sources.length&&!busy)await search()

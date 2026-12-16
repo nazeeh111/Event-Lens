@@ -4,6 +4,8 @@ import io
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from eventlens.bridge import Native, page
 from eventlens.server import Handler, Server
 from eventlens.service import Service
@@ -41,6 +43,31 @@ def test_transient_downloads_are_removed_and_named_outputs_stay(tmp_path):
     assert keep.read_bytes() == scratch.read_bytes()
     service.shutdown()
     assert not scratch.exists() and keep.exists()
+
+
+def test_browser_rule_link_is_not_recording_consent(tmp_path, monkeypatch):
+    app = Service(tmp_path)
+    params = dict(rule="tone then flash within 5 seconds", mode="screen", audio=True, retain=7)
+    plan = app.control("preview", params)
+    code = app.control("handoff", params)
+    with pytest.raises(ValueError):
+        app.control("start", dict(confirmed=True, preview=plan["preview"]))
+    page = app.control("receive", code)
+    assert page["rule"]["within_ms"] == 5000 and page["retain"] == 7
+    assert page["mode"] == "screen" and page["audio"] and "preview" not in page
+    assert not app.control("device", {})
+    with pytest.raises(ValueError):
+        app.control("receive", code)
+    token = app.control("handoff", params)
+    with monkeypatch.context() as m:
+        m.setattr("eventlens.service.time.monotonic", lambda: 10**15)
+        with pytest.raises(ValueError, match="expired"):
+            app.control("receive", token)
+    plan = app.control("preview", page)
+    status = app.control("start", dict(confirmed=True, preview=plan["preview"]))
+    assert app.control("device", {})["source"] == status["source"]
+    app.shutdown()
+    assert not app.control("device", {})
 
 
 def test_requests(tmp_path):
