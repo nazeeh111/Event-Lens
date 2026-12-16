@@ -26,6 +26,7 @@ Start with the [results](../MEASUREMENTS.md) and the [evaluation protocol](../..
 | Action pairs and clip queries, set B | [events-paired.json](events-paired.json) | [153539467404](https://github.com/nazeeh111/Event-Lens/actions/runs/49831228214/job/153539467404) |
 | First-result comparison on 192 files | [review.json](review.json) | [153574334208](https://github.com/nazeeh111/Event-Lens/actions/runs/49841003397/job/153574334208) |
 | Confirmation on the next 192 files | [review-confirmation.json](review-confirmation.json) | [153587477833](https://github.com/nazeeh111/Event-Lens/actions/runs/49844724684/job/153587477833) |
+| Whole collection, original 150 queries | [collection.json](collection.json) | [153621908139](https://github.com/nazeeh111/Event-Lens/actions/runs/49854341092/job/153621908139) |
 | Interrupted joint A/V attempt | [av-interrupted.json](av-interrupted.json) | [153462061485](https://github.com/nazeeh111/Event-Lens/actions/runs/49809384930/job/153462061485) |
 
 The records contain predictions, public file or query identifiers, numeric reference times, timing and resource observations. Text prompts for the public description tests come from the pinned annotation rows. The original videos and model files are absent. The columns beginning with *first* distinguish access to a decoded frame, playback in an installed window and the appearance of a newly written evidence file. They measure different events.

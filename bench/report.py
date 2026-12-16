@@ -699,6 +699,38 @@ def window_tables():
     ]
 
 
+def collection_review():
+    from .collection import score
+
+    data = read("collection")
+    results = score(data)
+    assert data["results"] == results
+    rows = data["cases"]
+    ranks = results["known_source"]
+    target = results["within_source"]
+    frames = [r["first_frame_s"] for r in rows if r["first_frame_s"] is not None]
+    cited = round(target["supported_fraction"] * target["reported"])
+    covered = sum(r["index_s"] for r in data["index"])
+    return [
+        "## Search across 138 recordings",
+        "After selecting and confirming the centered method, the [actual candidates API](results/collection.json) searched the entire original collection for each of the 150 descriptions. The label identifies one source and one interval. Other files can also contain a relevant event. We cannot use those incomplete labels to calculate precision across the library. This is an exploratory reuse of previously scored footage.",
+        table(
+            ["Known source position", "Queries", "Fraction"],
+            [
+                [title, f"{ranks[str(k)]}/{len(rows)}", fmt(ranks[str(k)] / len(rows))]
+                for k, title in (
+                    (1, "First"),
+                    (5, "First five"),
+                    (10, "First ten"),
+                    (138, "Anywhere in the list"),
+                )
+            ],
+        ),
+        f"Within the annotated file, the default method matched **{target['tp']} of {target['gold']}** intervals with {target['reported']} returns. Precision was {fmt(target['precision'])}, recall {fmt(target['recall'])}, matched IoU {fmt(target['matched_iou'])} and mean first-result IoU {fmt(target['mean_best_iou_at_1'])}. The cited frame was inside the reference on {cited} matched queries. These figures condition on finding the assigned file.",
+        f"Across the entire collection, median search was {ms([r['query_s'] for r in rows])} ms. Median and p95 through decoding the first returned frame were {ms(frames)} and {ms(frames, 95)} ms for {len(frames)} nonempty queries. Signal and scene indexing alone took {covered:,.2f} s ({4165.01 / covered:.2f}×). Peak process-tree RSS was {mib(data['resources']['sampled_tree_rss'])} MiB. The initial comparison also enabled speech and ran on a different host. The difference in indexing cost is not evidence of an optimization.",
+    ]
+
+
 def interrupted_av(complete):
     from .systems import parse_native
 
@@ -761,6 +793,7 @@ def make_report():
         paired_table(results[0][1]),
         "We kept CLIP. The tested quantized SigLIP2 variant missed the [selection criteria](../bench/PROTOCOL.md#follow-up-visual-encoder-test) on hits, precision and top-one overlap. This result applies to the tested export and preprocessing. VidXP uses a different implementation and pipeline.",
         *window_tables(),
+        *collection_review(),
         *rule_tables(),
         "## Initial public pilot",
         "Do not use this small pilot to select a winner. The first comparison used one QVHighlights description and six motion queries from a different source. The visual-only native video models receive the full video through their processors with a 32-frame sampling request, without a transcript or stored index.",
@@ -797,7 +830,7 @@ def make_report():
         "## Desktop playback",
         "The [installer measurements](results/desktop.json) come from fresh source installations. The first click generates and indexes the 24-second signal sample. The first timer stops on the player's `canplay` event. The second starts on the second result click and stops on `seeked` in the already-open recording. Both are single observations. They exclude the one-time software and model downloads.",
         desktop_table(),
-        "The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539558970) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.",
+        "The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620938962) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.",
         "## Two-hour indexing",
         index_table(),
         "Both Mac runs decoded the same repeated 4 fps signal fixture from scratch. Each found 300 short pairs and reported the 640 ms uncovered tail. The revised run overlapped simulated capture. The results are sensitive to machine load. Mac memory excludes FFmpeg and the webview because the process-tree sampler lacked access.",

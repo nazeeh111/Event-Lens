@@ -120,6 +120,21 @@ The small net increase over the start control is specific to these sets. Predict
 
 Time to query includes the text encoder, loading the stored observations, and computing all four interval choices together. Frame latency adds the decode of the centered interval's first frame. The procedures share the index and do not compare indexing speed.
 
+## Search across 138 recordings
+
+After selecting and confirming the centered method, the [actual candidates API](results/collection.json) searched the entire original collection for each of the 150 descriptions. The label identifies one source and one interval. Other files can also contain a relevant event. We cannot use those incomplete labels to calculate precision across the library. This is an exploratory reuse of previously scored footage.
+
+| Known source position | Queries | Fraction |
+| --- | --- | --- |
+| First | 7/150 | 0.047 |
+| First five | 28/150 | 0.187 |
+| First ten | 45/150 | 0.300 |
+| Anywhere in the list | 150/150 | 1.000 |
+
+Within the annotated file, the default method matched **40 of 150** intervals with 150 returns. Precision was 0.267, recall 0.267, matched IoU 0.700 and mean first-result IoU 0.259. The cited frame was inside the reference on 39 matched queries. These figures condition on finding the assigned file.
+
+Across the entire collection, median search was 110.2 ms. Median and p95 through decoding the first returned frame were 175.3 and 495.0 ms for 150 nonempty queries. Signal and scene indexing alone took 268.68 s (15.50×). Peak process-tree RSS was 386.7 MiB. The initial comparison also enabled speech and ran on a different host. The difference in indexing cost is not evidence of an optimization.
+
 ## Two-action rules on held-out video
 
 Each set uses 64 new recordings, disjoint from each other and both earlier tests. The [selection procedure](../bench/PROTOCOL.md#held-out-event-rules-and-example-clips) pairs two externally labeled actions per recording. The interval between their onsets is a derived target. Each rule orders the two descriptions within 20 seconds. It searches the target video, then processes the same bytes in order without seeing the index. The action match threshold was 0.24 in both tests, fixed before scoring.
@@ -255,11 +270,11 @@ The [installer measurements](results/desktop.json) come from fresh source instal
 
 | Window and job | Sample to playable ms | Second match seek ms | Playback |
 | --- | --- | --- | --- |
-| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539559664) | 6310 | 121 | MP4 |
-| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539559539) | 2694 | 14 | WebM |
-| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539558970) | 2240 | 59 | MP4 |
+| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620937876) | 4369 | 102 | MP4 |
+| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620938537) | 2627 | 13 | WebM |
+| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620938962) | 2226 | 34 | MP4 |
 
-The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49831254385/job/153539558970) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.
+The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620938962) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.
 
 ## Two-hour indexing
 

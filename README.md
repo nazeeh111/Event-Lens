@@ -16,9 +16,9 @@ Get the matching archive from [Releases](https://github.com/nazeeh111/Event-Lens
 
 | Platform | First use | Later |
 | --- | --- | --- |
-| macOS 13 or later | Extract `Event-Lens-macOS.zip` and open **Event Lens.app**. Wait for first-run setup. | Open the app. The universal launcher is signed ad hoc and has no Apple notarization. If macOS blocks it, use the source installation below. |
-| Windows | Extract `Event-Lens-Windows.zip` and run **Install.cmd**. | Open **Event Lens.cmd**. |
-| Linux | Extract `Event-Lens-Linux.tar.gz`. In its folder run `sh install.sh`. | Run `sh "Event Lens.command"`. |
+| [macOS 13 or later](https://github.com/nazeeh111/Event-Lens/releases/download/v0.1.0/Event-Lens-macOS.zip) | Extract `Event-Lens-macOS.zip` and open **Event Lens.app**. Wait for first-run setup. | Open the app. The universal launcher is signed ad hoc and has no Apple notarization. If macOS blocks it, use the source installation below. |
+| [Windows](https://github.com/nazeeh111/Event-Lens/releases/download/v0.1.0/Event-Lens-Windows.zip) | Extract `Event-Lens-Windows.zip` and run **Install.cmd**. | Open **Event Lens.cmd**. |
+| [Linux](https://github.com/nazeeh111/Event-Lens/releases/download/v0.1.0/Event-Lens-Linux.tar.gz) | Extract `Event-Lens-Linux.tar.gz`. In its folder run `sh install.sh`. | Run `sh "Event Lens.command"`. |
 
 **From source** — [download the source](https://github.com/nazeeh111/Event-Lens/archive/refs/heads/main.zip) or clone this repository. On macOS or Linux run `sh install.sh`, then `sh "Event Lens.command"`. On Windows run `Install.cmd`, then `Event Lens.cmd`. For signal, motion, color and frame matching without model downloads, use `sh install.sh --signal` or `Install.cmd -Signal`.
 
@@ -44,15 +44,12 @@ The installers use a local Python 3.12 environment with FFmpeg, the desktop view
 
 ## What the tests show
 
-The [measurements](docs/MEASUREMENTS.md) separate generated signal tests from real video retrieval. Across six speed fixtures, the indexed, uncached and simulated-live paths found the same 18 of 18 labeled intervals. Reading the data after each SQLite commit confirmed 12 matches across actual transaction boundaries. Removing order introduced 12 false positives.
+The [full measurements](docs/MEASUREMENTS.md) separate generated signals, real retrieval, indexing cost and time to playback.
 
-General descriptions were harder. On 150 externally labeled queries over 138 recordings, the original visual ranking matched 27 references at temporal IoU ≥ 0.50. The frame control matched 28, direct Qwen video analysis matched 45, VidXP scene matched 50 and VidXP action matched 105. VidXP action returned 98.6% of the video on average. Its first interval was correct on 63 queries, compared with 21 for Event Lens. [A duration control](docs/MEASUREMENTS.md#how-much-footage-did-each-system-return) shows why both the interval count and the time shown matter. An index made repeated searches inexpensive. It did not improve localization by itself.
-
-The current **Similar** view centers a moment on a strong frame. On [192 new confirmation recordings](docs/MEASUREMENTS.md#the-first-suggested-moment), it localized 62 first suggestions. The original first result matched 22. Showing the same amount of time from the start matched 56. Duration explains much of the gain.
-
-In a [paired clip test](docs/MEASUREMENTS.md#example-clips-across-the-collection), centering the visual landmarks improved localization from 2 to 20 of 64 excerpts on the same index. Both methods found 44 correct source files. Ordered natural-language action rules had low recall on real recordings. Check the cited frames before relying on them.
-
-In separate one-hour simulations, the CPU engine on a MacBook Air caught all 149 scheduled events, and the Linux desktop caught all 180. Neither run reported a false alert or lost coverage. Concurrent load caused misses in other runs. Physical device performance remains unverified.
+- **Tone and flash.** Indexed search, uncached analysis and simulated live replay found the same 18 labeled pairs across six speeds. Twelve crossed actual transaction boundaries. Ignoring order introduced 12 false positives.
+- **General descriptions.** On [150 queries across 138 videos](docs/MEASUREMENTS.md#search-across-138-recordings), the labeled recording appeared in the first ten for 45 queries. Within the labeled video, the current first suggestion matched 40 intervals at temporal IoU ≥ 0.50. The original method placed 21 correct intervals first. The frame control placed 21, direct Qwen 45, VidXP scene 45 and VidXP action 63. The current method was a follow-up on the same footage. [Time shown affects these scores](docs/MEASUREMENTS.md#how-much-footage-did-each-system-return).
+- **Localization.** On [192 independent confirmation videos](docs/MEASUREMENTS.md#the-first-suggested-moment), centered suggestions localized 62 first results. The original first result matched 22. An equally long interval at the start matched 56. In [example clip search](docs/MEASUREMENTS.md#example-clips-across-the-collection), centering visual landmarks improved localization from 2 to 20 of 64 excerpts on one unchanged index. Review real action matches against their citations.
+- **Sustained use.** In separate one-hour simulations, the CPU engine on a MacBook Air caught all 149 scheduled events and the Linux desktop caught all 180. Neither run reported a false alert or lost coverage. Other runs missed events under load. Physical devices remain unverified.
 
 [Evaluation protocol](bench/PROTOCOL.md) · [CPU load and alert delay](docs/MEASUREMENTS.md#sustained-simulated-capture) · [NVIDIA workflow assessment](docs/NVIDIA.md) · [Model and data handling](docs/MODELS.md)
 
