@@ -649,6 +649,7 @@ function paintLive(r){
     el('p','time','Backlog '+r.backlog_ms+' ms · queue '+r.queue+' · '+r.gap_count+' gaps · '+secs(r.dropped_ms)+' missing'),
     el('p','hint','Retaining '+r.retained+' of '+r.retention+' clips · buffer '+secs(r.ring_ms)+' · '+r.writing+' writes pending'))
   if(r.gaps.length)stats.append(el('p','hint',r.gaps.slice(-3).map(g=>clock(g.start)+' '+g.reason).join(' · ')))
+  if(r.evidence_errors)stats.append(el('p','',r.evidence_errors+' evidence writes failed. Check individual clip status.'))
   if(session!==r.source){
     session=r.source
     const seen=native?null:sessionStorage.getItem('event-lens-notice')

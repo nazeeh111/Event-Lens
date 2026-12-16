@@ -84,7 +84,6 @@ class Monitor:
         self.alert_count = 0
         self.last_jpeg = -10000
         self.jobs = {}
-        self._prune()
         self.now = 0
         self.done = False
         self.gaps = deque(maxlen=100)
@@ -97,6 +96,10 @@ class Monitor:
         self.queue_depth = 0
         self.lock = threading.RLock()
         self.pending_writes = 0
+        self.waiting = {}
+        self.coalesced = 0
+        self.failed = 0
+        self._prune()
         self.written = 0
         self.wall_start = None
         self._last_packet = {}
@@ -127,6 +130,8 @@ class Monitor:
                 peak_backlog_ms=self.peak_lag,
                 queue=self.queue_depth,
                 writing=self.pending_writes,
+                coalesced_writes=self.coalesced,
+                evidence_errors=self.failed,
                 frames=self.engine.frames,
                 samples=self.engine.samples,
                 events=[dict(a) for a in self.alerts],
@@ -141,6 +146,10 @@ class Monitor:
                 key = self.alerts.pop(0)["id"]
                 self.jobs.pop(key, None)
             if self.folder:
+                # A queued encoder may not have started yet. Release its
+                # retained pixels immediately and never recreate evicted files.
+                if self.waiting.pop(key, None):
+                    self.pending_writes -= 1
                 for ext in (".mp4", ".json", ".partial"):
                     (self.folder / (key + ext)).unlink(missing_ok=True)
 
@@ -178,7 +187,12 @@ class Monitor:
             self._coverage_start = end
             self.last_jpeg = -10000
 
-    def _write(self, item, prefix, start, end, final, interrupted):
+    def _write(self, key):
+        with self.lock:
+            task = self.waiting.pop(key, None)
+        if not task:
+            return
+        item, prefix, start, end, final, interrupted = task
         output = self.folder / (item["id"] + ".mp4")
         temp = self.folder / (item["id"] + "-" + secrets.token_hex(6) + ".mp4")
         try:
@@ -191,7 +205,9 @@ class Monitor:
                         playable=True,
                         play_from=start,
                         play_to=end,
-                        state=("partial" if interrupted else "complete") if final else "appending",
+                        state=("partial" if interrupted else "complete")
+                        if final
+                        else ("partial" if item.get("error") else "appending"),
                     )
                     self.written += 1
                     self._save(item)
@@ -199,10 +215,18 @@ class Monitor:
                     temp.unlink(missing_ok=True)
         except Exception as exc:
             with self.lock:
-                item.update(state="evidence error", error=str(exc))
+                if item in self.alerts:
+                    self.failed += 1
+                    item.update(
+                        state="partial" if item["playable"] else "evidence error", error=str(exc)
+                    )
+                    with contextlib.suppress(OSError):
+                        self._save(item)
         finally:
             with self.lock:
                 self.pending_writes -= 1
+            with contextlib.suppress(OSError):
+                temp.unlink(missing_ok=True)
 
     def _save(self, item):
         if self.folder:
@@ -218,13 +242,25 @@ class Monitor:
             )
             return
         start = item["play_from"]
-        if stop < start or self.pending_writes >= 6:
-            item.update(state="evidence unavailable", error="Empty interval or evidence queue full")
+        key = item["id"]
+        if stop < start or (key not in self.waiting and self.pending_writes >= 6):
+            self.failed += 1
+            item.update(
+                state="partial" if item["playable"] else "evidence unavailable",
+                error="Empty interval or evidence queue full",
+            )
             self._save(item)
             return
         snapshot = tuple(p for p in self.ring if p.ready >= start - 150 and p.ready <= stop)
+        queued = key in self.waiting
+        self.waiting[key] = (item, snapshot, start, stop, final, interrupted)
+        if queued:
+            # A complete context can replace a prefix which hasn't begun
+            # encoding yet. Keep its queue position and its single alert ID.
+            self.coalesced += 1
+            return
         self.pending_writes += 1
-        self.writer.submit(self._write, item, snapshot, start, stop, final, interrupted)
+        self.writer.submit(self._write, key)
 
     def _finish_jobs(self, now, interrupted=False):
         for key, (item, stop) in list(self.jobs.items()):

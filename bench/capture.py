@@ -173,6 +173,9 @@ def exercise(folder, seconds, limit_ms=1500, post=2000):
         ),
         max_retained=status["retention"],
         retained=status["retained"],
+        first_files_observed=sum("first_file_ms" in a for a in alerts.values()),
+        coalesced_writes=status["coalesced_writes"],
+        evidence_errors=status["evidence_errors"],
         resources=measured,
     )
     (folder / "alerts.json").write_text(json.dumps(list(alerts.values()), indent=2) + "\n")

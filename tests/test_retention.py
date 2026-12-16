@@ -71,3 +71,55 @@ def test_retention_applies_on_start_and_while_running(tmp_path):
     app.control("purge", {})
     assert app.control("recordings", {}) == []
     assert app.control("status", {})["live"] is None
+
+
+def test_prefix_plays_before_the_final_context_and_updates_in_place(tmp_path):
+    sent = []
+    r = Rule.parse(dict(Rule.parse("flash").json(), pre_ms=750, post_ms=1000))
+    m = Monitor(r, audio=False, evidence=tmp_path, notify=sent.append)
+    for t in range(0, 1001, 100):
+        m.push(frame(t, t == 1000))
+    m.writer.submit(lambda: None).result(timeout=60)
+    initial = m.status()["events"][0]
+    clip = tmp_path / (initial["id"] + ".mp4")
+    assert initial["state"] == "appending" and initial["playable"]
+    assert initial["play_from"] == 250 and initial["play_to"] == 1000
+    assert media.probe(clip)["duration"] < 1000
+    assert media.thumbnail(clip, 0).startswith(b"\xff\xd8")
+    for t in range(1100, 2100, 100):
+        m.push(frame(t, False))
+    final = m.close()["events"][0]
+    assert final["state"] == "complete" and final["id"] == initial["id"]
+    assert len(sent) == 1 and sent[0]["observed_through"] == 1000
+    assert len(list(tmp_path.glob("*.mp4"))) == 1
+    assert media.probe(clip)["duration"] >= 1700
+    assert media.thumbnail(clip, 1550).startswith(b"\xff\xd8")
+
+
+def test_slow_writer_replaces_obsolete_prefix_and_respects_retention(tmp_path, monkeypatch):
+    from threading import Event
+
+    busy, release = Event(), Event()
+    calls = []
+
+    def slow(packets, start, end, target, **kwargs):
+        calls.append((start, end))
+        busy.set()
+        assert release.wait(10)
+        target.write_bytes(b"test")
+
+    monkeypatch.setattr("eventlens.live.render_ring", slow)
+    r = Rule.parse(dict(Rule.parse("flash").json(), pre_ms=200, post_ms=300))
+    m = Monitor(r, audio=False, evidence=tmp_path, retain=1)
+    for t in range(0, 501, 100):
+        m.push(frame(t, t == 500))
+    assert busy.wait(5)
+    for t in range(600, 1501, 100):
+        m.push(frame(t, t == 1000))
+    release.set()
+    result = m.close()
+    assert calls == [(300, 500), (800, 1300)]
+    assert result["alerts"] == 2 and result["coalesced_writes"] == 1
+    assert result["writing"] == result["evidence_errors"] == 0
+    assert len(list(tmp_path.glob("*.mp4"))) == len(list(tmp_path.glob("*.json"))) == 1
+    assert result["events"][0]["state"] == "complete"
