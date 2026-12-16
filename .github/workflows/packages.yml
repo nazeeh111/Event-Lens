@@ -1,0 +1,57 @@
+name: Install distribution archives
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      EVENT_LENS_MANAGED: '1'
+      EVENT_LENS_HOME: ${{ github.workspace }}/.work/lens-home
+      UV_NO_PROGRESS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Extract a fresh distribution into a path containing spaces
+        shell: bash
+        run: |
+          python scripts/package.py .work/dist
+          root='.work/Install test'
+          mkdir -p "$root"
+          if [ "$RUNNER_OS" = Windows ]; then
+            python -m zipfile -e .work/dist/Event-Lens-Windows.zip "$root"
+          else
+            tar -xzf .work/dist/Event-Lens-Linux.tar.gz -C "$root"
+            test -x "$root/Event-Lens/Event Lens.command"
+          fi
+      - name: Install the packaged Windows signal profile
+        if: runner.os == 'Windows'
+        shell: cmd
+        working-directory: .work/Install test/Event-Lens
+        run: call Install.cmd -Signal
+      - name: Install the packaged Linux signal profile
+        if: runner.os == 'Linux'
+        working-directory: .work/Install test/Event-Lens
+        run: sh install.sh --signal
+      - name: Replay both time limits from outside the checkout
+        shell: bash
+        run: |
+          root="$PWD/.work/Install test/Event-Lens"
+          app="$root/.runtime/app"
+          exe="$app/bin/python"
+          if [ "$RUNNER_OS" = Windows ]; then exe="$app/Scripts/python.exe"; fi
+          testfile="$PWD/scripts/accept.py"
+          cd "$RUNNER_TEMP"
+          "$exe" -c 'import eventlens; assert "site-packages" in eventlens.__file__'
+          "$exe" "$testfile" packaged --rule "$root/examples/tone-flash.json"
+          echo "::notice title=Archive check::Installed the distribution, used the packaged rule, reopened every clip"
