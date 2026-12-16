@@ -134,7 +134,7 @@ class Direct:
             first = round(time.perf_counter() - t, 5)
         return dict(
             predictions=pred,
-            response=out[:500],
+            response=out,
             shapes=shapes,
             query_s=round(query_s, 5),
             first_frame_s=first,
@@ -157,6 +157,7 @@ def verify(data):
             r["direct"]["response"], r["signal"]["duration_ms"]
         )
         assert r["direct"]["shapes"]["input_features"]
+        assert r["direct"]["shapes"]["pixel_values_videos"][0] == 32
 
 
 def run(root):
@@ -172,7 +173,10 @@ def run(root):
             assert row["source"] == media.digest(path)
             observation = dict(signal=row, direct=model.analyze(path, row["window_ms"]))
             responses.append(observation)
-            print("Native result " + json.dumps(observation, separators=(",", ":")), flush=True)
+            line = json.dumps(observation, separators=(",", ":"), allow_nan=False)
+            with (root / "responses.jsonl").open("a", encoding="utf8") as saved:
+                print(line, file=saved)
+            print("Native result " + line, flush=True)
         usage = resources.info()
     direct = summary(
         [dict(truth=r["signal"]["truth"], predictions=r["direct"]["predictions"]) for r in responses]

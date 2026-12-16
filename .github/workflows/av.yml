@@ -6,7 +6,7 @@ permissions:
 jobs:
   direct:
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 320
     env:
       UV_NO_CACHE: '1'
       HF_HUB_DISABLE_TELEMETRY: '1'
@@ -41,5 +41,7 @@ jobs:
         if: always()
         with:
           name: paired-control
-          path: results/*.json
+          path: |
+            results/*.json
+            results/responses.jsonl
           if-no-files-found: ignore
