@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .analyze import Analyzer
 from .media import jpeg, packets, probe, render_ring
-from .project import merge_ranges, missing_channels
+from .project import merge_ranges, missing_channels, partial_channels
 from .rules import Matcher, Timeline, number
 
 
@@ -28,6 +28,7 @@ def preview(rule, models=None, audio=True):
         rule_id=rule.key,
         profile=profile,
         missing=missing,
+        partial=partial_channels(rule, dict(profile=profile, audio=audio)),
         ready=not missing,
         channels=sorted({step.lane for step in rule.steps + rule.exclude}),
         buffer_ms=rule.pre_ms + rule.within_ms + 6000,

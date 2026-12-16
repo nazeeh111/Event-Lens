@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import media
 from .analyze import Analyzer
-from .rules import Fact, Matcher, Rule, number
+from .rules import FAST, Fact, Matcher, Rule, canonical, number
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources(
@@ -116,6 +116,22 @@ def coverage(row, gaps, status=None):
     )
 
 
+def partial_channels(rule, row):
+    """A positive description can still match through other available lanes."""
+    available = set(row["profile"].split("+"))
+    missing = set()
+    for term in rule.steps:
+        if term.lane != "any":
+            continue
+        expected = {"scene", "object", "text"}
+        if row["audio"]:
+            expected.update(("sound", "speech"))
+        if "scene" in available and not term.positive:
+            missing.add("description encoder")
+        missing.update(expected - available)
+    return sorted(missing)
+
+
 def missing_channels(rule, row):
     """Absent inputs cannot be used to establish an exclusion."""
     profile = row["profile"].split("+")
@@ -140,11 +156,18 @@ def missing_channels(rule, row):
             missing.add("action description")
         if step.lane == "scene" and not step.positive:
             missing.add("description encoder")
-        if step.lane == "any" and step.positive and "scene" not in profile:
-            missing.add("scene")
+        if step.lane == "any" and step in rule.steps:
+            lexical = bool(set(profile).intersection(("object", "text"))) or (
+                row["audio"] and bool(set(profile).intersection(("speech", "sound")))
+            )
+            semantic = bool(step.positive) and "scene" in profile
+            if not (lexical or semantic or canonical(step.text) in FAST):
+                missing.add("description search")
         if step.lane == "any" and step in rule.exclude:
             # An unrestricted exclusion requires every searchable channel.
             missing.update(set(("object", "scene", "sound", "speech", "text")) - set(profile))
+            if not step.positive:
+                missing.add("description encoder")
             if not row["audio"]:
                 missing.add("audio track")
     return sorted(missing)
@@ -466,7 +489,13 @@ class Project:
                         stops.append(frontier["settled"])
                     row["checkpoint"] = max(0, min(stops))
             report = coverage(row, gaps)
-            report.update(id=ident, name=row["name"], missing=missing_channels(rule, row), matches=0)
+            report.update(
+                id=ident,
+                name=row["name"],
+                missing=missing_channels(rule, row),
+                partial=partial_channels(rule, row),
+                matches=0,
+            )
             reports.append(report)
             if report["status"] not in ("ready", "paused") or report["missing"]:
                 continue
@@ -531,7 +560,9 @@ class Project:
             report["matches"] = count - start_count
         used = sum(r["analyzed_ms"] for r in reports if not r["missing"])
         total = sum(r["total_ms"] for r in reports)
-        qualified = bool(total and used == total and all(r["status"] == "ready" for r in reports))
+        qualified = bool(
+            total and used == total and all(r["status"] == "ready" and not r["partial"] for r in reports)
+        )
         return dict(
             rule=rule.json(),
             matches=matches,

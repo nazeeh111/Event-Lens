@@ -52,10 +52,14 @@ def example(path, duration, start, end):
     )
 
 
+def needs_encoder(rule, channels):
+    return "scene" in channels and any(
+        t.lane in ("scene", "any", "action") and not t.positive for t in rule.steps + rule.exclude
+    )
+
+
 def compiled(rule, channels):
-    if "scene" in channels and any(
-        t.lane in ("scene", "any", "action") for t in rule.steps + rule.exclude
-    ):
+    if needs_encoder(rule, channels):
         return models.Models(["scene"]).compile(rule)
     return rule
 
@@ -91,7 +95,19 @@ class Service:
         self.downloads = {}
         self.uploads = {}
         self.models = models.available()
+        self._compiler = None
         self.latest = None
+
+    def _compile(self, obj):
+        rule = Rule.parse(obj["rule"])
+        if not needs_encoder(rule, self.models):
+            return rule
+        # Reuse the text session across Search, Similar, Ask and Preview.
+        # No prompts or query results are kept in this cache.
+        with self.lock:
+            if self._compiler is None:
+                self._compiler = models.Models(["scene"])
+            return self._compiler.compile(rule)
 
     def start(self, kind, task):
         with self.lock:
@@ -220,12 +236,12 @@ class Service:
         if op in ("ask", "candidates"):
             from .answers import answer, candidates
 
-            rule = compiled(Rule.parse(obj["rule"]), self.models)
+            rule = self._compile(obj)
             if op == "ask":
                 return answer(db, rule, obj["question"], obj.get("source"), obj.get("padding", 3000))
             return candidates(db, rule, obj.get("source"))
         if op == "search":
-            rule = compiled(Rule.parse(obj["rule"]), self.models)
+            rule = self._compile(obj)
             return db.search(rule, obj.get("source"), obj.get("limit", 500))
         if op == "verify":
             return db.sources(deep=True)
@@ -278,7 +294,9 @@ class Service:
 
             def setup(progress):
                 errors = models.install(progress=lambda name: progress(dict(model=name)))
-                self.models = models.available()
+                with self.lock:
+                    self.models = models.available()
+                    self._compiler = None
                 return dict(errors=errors, enabled=self.models)
 
             return self.start("setup", setup)
@@ -338,7 +356,7 @@ class Service:
             self.latest = None
             return {}
         if op == "preview":
-            rule = compiled(Rule.parse(obj["rule"]), self.models)
+            rule = self._compile(obj)
             mode = obj["mode"]
             if mode not in ("screen", "camera", "replay"):
                 raise ValueError("Choose screen, camera or replay")

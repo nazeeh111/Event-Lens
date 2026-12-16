@@ -310,6 +310,7 @@ async function search(){
     for(const s of result.sources) {
       const r=el('div','file')
       const detail=coverageText(s)+(s.missing.length?' · unavailable '+s.missing.join(', '):'')
+        +(!s.missing.length&&s.partial.length?' · limited description search, missing '+s.partial.join(', '):'')
         +(s.gaps.length?' · gaps '+s.gaps.map(([a,b])=>clock(a)+'–'+clock(b)).join(', '):'')
       r.append(row(s.name,detail),el('span','time',secs(s.analyzed_ms)+' / '+secs(s.total_ms)))
       $('coverage').append(r)
@@ -805,6 +806,7 @@ $('preview').onclick=async()=>{
     el('p','hint','Keep the latest '+plan.retain+' clips across sessions · '+secs(plan.buffer_ms)+' buffer · '+(plan.audio?(mode==='replay'?'recorded audio':'microphone'):'video only')))
   if(plan.removed_on_start)summary.append(el('p','','Starting will permanently remove '+plan.removed_on_start+' older clips. Increase the limit to keep them.'))
   if(!plan.ready)summary.append(el('p','','Unavailable inputs · '+plan.missing.join(', ')))
+  else if(plan.partial.length)summary.append(el('p','','Limited description search · unavailable '+plan.partial.join(', ')))
   const capability=mode==='camera'?'getUserMedia':'getDisplayMedia'
   if(mode!=='replay'&&!navigator.mediaDevices?.[capability]){
     plan.ready=false
