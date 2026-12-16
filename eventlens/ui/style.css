@@ -105,7 +105,7 @@ video{display:block;background:#142822;width:100%;aspect-ratio:16/9;max-height:4
 #citations{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 #citations button{font-size:13px;white-space:normal;text-align:left}
 #review .wrap button{font-size:12px}
-.tabs{display:flex;border-bottom:1px solid var(--edge);gap:16px;margin:16px 0 0}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--edge);gap:16px;margin:16px 0 0}
 .tabs button{font-size:14px;color:var(--mute);padding:8px 0 12px;border-radius:0;border-bottom:2px solid transparent}
 .tabs button.chosen{color:var(--key);border-bottom-color:var(--key);font-weight:600}
 .hit,.record,.file,.model{display:flex;align-items:center;gap:16px;border:0;border-bottom:1px solid var(--edge);padding:16px 8px;width:100%;border-radius:0;background:none;text-align:left;overflow-wrap:anywhere}
@@ -194,3 +194,5 @@ dialog .end{margin-top:20px}
  #toast{width:90%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#prompts{margin:8px 0}#prompts button{font-size:12px}#answers{padding-top:8px}#reply .hit .time{margin-left:0}

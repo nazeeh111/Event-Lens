@@ -36,3 +36,11 @@ print(call("search", rule=rule))
 | `recordings`, `purge` | List the retained evidence or delete all alert clips and records |
 
 With a bearer token, request `GET /media/<source-id>/0` for byte-range playback. The UI requests resource-specific URLs via `ticket`. Close the process to invalidate them. Server logs omit requests.
+
+## Answers and visual review
+
+`ask` accepts a `rule`, a `question`, an optional `source` and optional `padding` from 0 to 30,000 ms. It reports observed counts and extracts matched cues or nearby speech, on-screen text, objects, sounds or actions. It links evidence to the recording and interval. A first or last match is selected per recording. There is no cross-camera wall clock. Try `event-lens --project review ask @examples/tone-flash.json "Why did it match?"`.
+
+`candidates` accepts one scene or description step and an optional source. Results are relative visual ranks within each source. They are review suggestions and never become counted events or live alerts without a matching rule. Example use is `event-lens --project review candidates "a yellow bus"`. This requires an index built with the scene channel.
+
+If a webview lacks the original codec, `alternate` accepts `kind` of media or clip, its `key` and a starting time. The player converts at most 45 seconds at a time to a local VP8/Opus WebM preview. Original-time citations and MP4 exports still use the source.

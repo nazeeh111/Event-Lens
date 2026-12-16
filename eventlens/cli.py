@@ -54,7 +54,7 @@ def parser():
     )
     index.add_argument("--chunk-ms", type=int, default=15000)
     sub.add_parser("sources").add_argument("--deep", action="store_true")
-    for name in ("search", "preview", "save", "replay"):
+    for name in ("search", "ask", "candidates", "preview", "save", "replay"):
         cmd = sub.add_parser(name)
         if name == "replay":
             cmd.add_argument("path", type=Path)
@@ -62,6 +62,10 @@ def parser():
             cmd.add_argument("--evidence", type=Path)
             cmd.add_argument("--retain", type=int, default=25)
         cmd.add_argument("rule", help="Description, @path/to/rule.json or #saved-name")
+        if name in ("ask", "candidates"):
+            cmd.add_argument("--source")
+        if name == "ask":
+            cmd.add_argument("question")
         if name == "search":
             cmd.add_argument("--source")
             cmd.add_argument("--limit", type=int, default=500)
@@ -134,12 +138,18 @@ def run(a):
         return emit(dict(sources=ids))
     if op == "sources":
         return emit(db.sources(a.deep))
-    if op in ("search", "preview", "save", "replay"):
+    if op in ("search", "ask", "candidates", "preview", "save", "replay"):
         rule = load_rule(a.rule, db)
         if op == "save":
             return emit(db.save_rule(rule))
         channels = models.available()
         rule = compiled(rule, channels)
+        if op in ("ask", "candidates"):
+            from .answers import answer, candidates
+
+            if op == "ask":
+                return emit(answer(db, rule, a.question, a.source))
+            return emit(candidates(db, rule, a.source))
         if op == "search":
             return emit(db.search(rule, a.source, a.limit))
         inference = relevant(rule, channels)

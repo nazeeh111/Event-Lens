@@ -198,6 +198,7 @@ function tab(name) {
     $(b.dataset.tab).hidden=b.dataset.tab!==name
   }
   if(name==='chapters')showChapters()
+  if(name==='ranked')similar()
 }
 for(const b of document.querySelectorAll('[data-tab]')) b.onclick=()=>tab(b.dataset.tab)
 function navigate(next) {
@@ -284,6 +285,8 @@ async function search(){
     const result=await api('search',{rule,source:filter||null})
     if(version!==searchVersion)return
     matched=result
+    $('reply').replaceChildren()
+    $('rankTab').hidden=!(result.rule.steps.length===1 && ['any','scene'].includes(result.rule.steps[0].lane)&&result.rule.steps[0].positive.length&&!result.rule.exclude.length)
     $('answer').textContent=result.answer
     $('coverage').replaceChildren()
     for(const s of result.sources) {
@@ -459,6 +462,33 @@ async function select(hit,play=false) {
   $('clock').textContent=clock(hit.play_from)
 }
 $('playRange').onclick=()=>jump(current.play_from,true)
+async function ask(){
+  const p=$('reply')
+  p.replaceChildren(el('p','','Reading the indexed evidence…'))
+  try{
+    const result=await api('ask',{rule,source:filter||null,question:$('question').value})
+    p.replaceChildren(el('p','',result.answer))
+    for(const [idx,c] of result.citations.entries()){
+      const line=button('',()=>select({...c,evidence:[c]},true),'hit')
+      line.append(el('span','time','['+(idx+1)+']'),row(c.text,c.name+' · '+c.lane+' · '+clock(c.start)+' – '+clock(c.end)))
+      p.append(line)
+    }
+    for(const text of result.lines)if(!text.startsWith('['))p.append(el('p','',text))
+  }catch(e){p.replaceChildren(el('p','',e.message))}
+}
+$('askForm').onsubmit=e=>{e.preventDefault();ask()}
+for(const b of $('prompts').children)b.onclick=()=>{$('question').value=b.textContent;ask()}
+async function similar(){
+  const panel=$('ranked')
+  panel.replaceChildren(el('p','','Ranking nearby visual matches…'))
+  const rows=await api('candidates',{rule,source:filter||null})
+  panel.replaceChildren(el('p','',rows.length?'Review suggestions ranked within each video. These do not change counts or alerts.':'No ranked scene evidence. Check scene coverage.'))
+  for(const item of rows){
+    const b=button('',()=>select(item,true),'hit')
+    b.append(el('span','time','#'+item.rank),row(item.name,clock(item.start)+' – '+clock(item.end)))
+    panel.append(b)
+  }
+}
 async function showChapters(){
   $('chapters').replaceChildren()
   const source=current?.source||filter
@@ -546,7 +576,7 @@ function settings(){
         filter=''
         clearVideo($player)
         current=null;$('review').hidden=true
-        for(const id of ['results','answer','coverage','chapters'])$(id).replaceChildren()
+        for(const id of ['results','answer','coverage','chapters','reply','ranked'])$(id).replaceChildren()
         await refresh()
       }
     },'quiet')

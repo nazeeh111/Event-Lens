@@ -181,6 +181,13 @@ class Service:
         if op == "forget":
             db.forget_rule(obj["name"])
             return {}
+        if op in ("ask", "candidates"):
+            from .answers import answer, candidates
+
+            rule = compiled(Rule.parse(obj["rule"]), self.models)
+            if op == "ask":
+                return answer(db, rule, obj["question"], obj.get("source"), obj.get("padding", 3000))
+            return candidates(db, rule, obj.get("source"))
         if op == "search":
             rule = compiled(Rule.parse(obj["rule"]), self.models)
             return db.search(rule, obj.get("source"), obj.get("limit", 500))

@@ -89,8 +89,16 @@
           <div id="citations"></div>
           <div class="row wrap"><button id="like" class="quiet">Use current frame</button><button id="more" class="quiet">Add positive</button><button id="less" class="quiet">Exclude similar</button><button id="likeClip" class="quiet">Use this clip</button></div>
         </section>
-        <div id="tabs" class="tabs" hidden><button data-tab="results" class="chosen">Matches</button><button data-tab="chapters">Chapters</button><button data-tab="coverage">Coverage</button></div>
-        <div id="results"></div><div id="chapters" hidden></div><div id="coverage" hidden></div>
+        <div id="tabs" class="tabs" hidden><button data-tab="results" class="chosen">Matches</button><button data-tab="answers">Ask</button><button id="rankTab" data-tab="ranked" hidden>Similar</button><button data-tab="chapters">Chapters</button><button data-tab="coverage">Coverage</button></div>
+        <div id="results"></div>
+        <div id="answers" hidden>
+          <p>Ask about the current rule. Each answer links to the observed interval.</p>
+          <form id="askForm" class="row"><input id="question" aria-label="Question about matches" placeholder="What was said nearby?" value="Why did it match?"><button class="primary">Ask</button></form>
+          <div class="row wrap" id="prompts"><button class="quiet">When was the first match?</button><button class="quiet">What text was on screen?</button><button class="quiet">What was said nearby?</button></div>
+          <div id="reply" aria-live="polite"></div>
+        </div>
+        <div id="ranked" hidden></div>
+        <div id="chapters" hidden></div><div id="coverage" hidden></div>
       </section>
       <section id="live" hidden>
         <h2>Choose a source</h2>
