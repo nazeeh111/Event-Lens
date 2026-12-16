@@ -40,6 +40,8 @@ def test_extracted_citations_have_replayable_support(tmp_path, monkeypatch):
     assert ask("What was said?")["citations"][0]["text"] == "The room is ready"
     words = ask("What was on screen?")
     assert [c["text"] for c in words["citations"]] == ["EXIT"]
+    assert ask("Which words were on screen?")["citations"] == words["citations"]
+    assert ask("What sounds were heard?")["citations"][0]["text"] == "tone"
     assert words["citations"][0]["play_to"] == 5000
     assert not ask("What objects were visible?")["complete"]
     with pytest.raises(ValueError):

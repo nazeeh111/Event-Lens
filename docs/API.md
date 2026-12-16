@@ -37,6 +37,8 @@ print(call("search", rule=rule))
 
 With a bearer token, request `GET /media/<source-id>/0` for byte-range playback. The UI requests resource-specific URLs via `ticket`. Close the process to invalidate them. Server logs omit requests.
 
+The clip limit applies to the entire project's alert history. Check `existing` and `removed_on_start` in the preview before confirming. Starting with a lower limit deletes excess evidence, oldest first. New alerts evict old records as they arrive. The `live` report contains the latest 128 in-memory notices, each with a session-local `sequence` and onset `start`. Display each sequence once per source session. A change from appending to complete on the same event ID is an evidence update. Compare the sequence against the cumulative `alerts` count to detect gaps between polls.
+
 ## Answers and visual review
 
 `ask` accepts a `rule`, a `question`, an optional `source` and optional `padding` from 0 to 30,000 ms. It reports observed counts and extracts matched cues or nearby speech, on-screen text, objects, sounds or actions. It links evidence to the recording and interval. A first or last match is selected per recording. There is no cross-camera wall clock. Try `event-lens --project review ask @examples/tone-flash.json "Why did it match?"`.

@@ -1,11 +1,12 @@
 // Capture is reachable only from the explicit start button after rule preview.
-export async function capture(plan, call, show, fail) {
+export async function capture(plan, call, show, fail, signal) {
   if (!navigator.mediaDevices) throw Error('This view does not provide device capture. Open the local app in a current browser.')
   const streams = []
   let video, ctx, reader, timer, busy, stopped=false, started=false
   const pending=[]
   let incomplete=0, first=0, audioMs=0, lastFrame=-1, next=0
   let session
+  const check=()=>{if(signal?.aborted)throw new DOMException('Capture cancelled','AbortError')}
   const stopMedia = () => {
     stopped = true
     clearInterval(timer)
@@ -14,6 +15,8 @@ export async function capture(plan, call, show, fail) {
     if (ctx) ctx.close().catch(()=>{})
     if (video) video.srcObject=null
   }
+  check()
+  signal?.addEventListener('abort',stopMedia,{once:true})
   const finish = async () => {
     if (stopped) return
     stopMedia()
@@ -49,14 +52,17 @@ export async function capture(plan, call, show, fail) {
       ? await navigator.mediaDevices.getUserMedia({video:true,audio:plan.audio})
       : await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})
     streams.push(source)
+    check()
     if (plan.audio && !source.getAudioTracks().length) {
       streams.push(await navigator.mediaDevices.getUserMedia({audio:true}))
+      check()
     }
     video=document.createElement('video')
     video.muted=true
     video.playsInline=true
     video.srcObject=source
     await video.play()
+    check()
     const canvas=document.createElement('canvas')
     canvas.width=320
     canvas.height=180
@@ -64,11 +70,14 @@ export async function capture(plan, call, show, fail) {
     if (plan.audio) {
       ctx = new AudioContext()
       await ctx.audioWorklet.addModule('/audio.js')
+      check()
       await ctx.resume()
+      check()
       reader = new AudioWorkletNode(ctx,'event-lens-audio',{numberOfOutputs:0})
     }
     session=await call('start',{preview:plan.preview,confirmed:true})
     started=true
+    check()
     first=performance.now()
     if (reader) {
       reader.port.onmessage=e=>{
@@ -106,6 +115,9 @@ export async function capture(plan, call, show, fail) {
   } catch(err) {
     stopMedia()
     if(started) await call('stop',{}).catch(()=>{})
+    check()
     throw err
+  } finally {
+    signal?.removeEventListener('abort',stopMedia)
   }
 }

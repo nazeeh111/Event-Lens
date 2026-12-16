@@ -53,13 +53,13 @@ def answer(project, rule, question, source=None, padding=3000):
     facts = []
     if words & {"many", "count", "number", "often", "total"}:
         intent = "count"
-    elif words & {"said", "say", "spoken", "speech", "transcript", "speaker", "heard", "words"}:
-        intent = "speech"
     elif words & {"read", "screen", "text", "written", "sign", "ocr"}:
         intent = "text"
+    elif words & {"said", "say", "spoken", "speech", "transcript", "speaker", "words"}:
+        intent = "speech"
     elif words & {"object", "objects", "items", "visible"}:
         intent = "object"
-    elif words & {"sound", "sounds", "noise", "noises"}:
+    elif words & {"sound", "sounds", "noise", "noises", "heard"}:
         intent = "sound"
     elif words & {"move", "action", "motion", "actions"}:
         intent = "action"

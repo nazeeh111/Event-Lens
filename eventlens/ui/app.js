@@ -55,7 +55,7 @@ const initial={name:'Tone then flash',steps:[{lane:'sound',text:'tone'},{lane:'v
   min_ms:1,within_ms:2000,pre_ms:1500,post_ms:2000,cooldown_ms:0,exclude:[]}
 let info={sources:[],rules:[],models:[]}, filter='', view='search', current=null, matched=null, plan, stopCapture, timer, polling=false
 let rule=structuredClone(initial), latestJob, busy=false, session, playEnd, position=0, lastAlerts=0
-let activeQuery=false, searchVersion=0
+let activeQuery=false, searchVersion=0, previewVersion=0, openingCapture
 const $player=$('player')
 function toast(text,error=false) {
   $('toast').textContent=text
@@ -103,6 +103,7 @@ async function choose(purpose) {
   return value?[value.replace(/^["']|["']$/g,'')]:[]
 }
 function invalidate(){
+  ++previewVersion
   if(plan){plan=null;$('plan').hidden=$('go').hidden=true}
 }
 function edit(part,group,idx) {
@@ -634,9 +635,23 @@ function paintLive(r){
     el('p','time','Backlog '+r.backlog_ms+' ms · queue '+r.queue+' · '+r.gap_count+' gaps · '+secs(r.dropped_ms)+' missing'),
     el('p','hint','Retaining '+r.retained+' of '+r.retention+' clips · buffer '+secs(r.ring_ms)+' · '+r.writing+' writes pending'))
   if(r.gaps.length)stats.append(el('p','hint',r.gaps.slice(-3).map(g=>clock(g.start)+' '+g.reason).join(' · ')))
+  if(session!==r.source){
+    session=r.source
+    const seen=native?null:sessionStorage.getItem('event-lens-notice')
+    lastAlerts=seen?.startsWith(session+'/')?Number(seen.split('/')[1]):0
+  }
   if(r.alerts>lastAlerts){
-    toast('Event detected · '+clock(r.events.at(-1).start))
+    const unseen=r.notices.filter(alert=>alert.sequence>lastAlerts)
+    const extra=r.alerts-lastAlerts-unseen.length
+    const announce=text=>{
+      const note=el('div','notice',text)
+      $('notices').append(note)
+      setTimeout(()=>note.remove(),5000)
+    }
+    if(extra>0)announce(extra+' earlier alerts since the last update')
+    for(const alert of unseen)announce('Event '+alert.sequence+' · '+clock(alert.start))
     lastAlerts=r.alerts
+    if(!native)sessionStorage.setItem('event-lens-notice',session+'/'+lastAlerts)
     recordings()
   }
 }
@@ -663,31 +678,56 @@ $('captureMode').onchange=()=>{
 }
 for(const id of ['mic','retain','replaySource'])$(id).oninput=invalidate
 $('preview').onclick=async()=>{
+  invalidate()
+  const version=previewVersion, requested=performance.now()
   const mode=$('captureMode').value
   const source=$('replaySource').value
   if(mode==='replay'&&!source)return toast('Add a video or try the sample first.',true)
-  plan=await api('preview',{rule,mode,audio:$('mic').checked,source,retain:Number($('retain').value)})
+  const result=await api('preview',{rule,mode,audio:$('mic').checked,source,retain:Number($('retain').value)})
+  if(version!==previewVersion)return
+  plan={...result,validUntil:requested+600000}
   const summary=$('plan')
   summary.replaceChildren(el('h3','',plan.summary),
     el('p','',secs(rule.min_ms)+' to '+secs(rule.within_ms)+' apart · '+secs(rule.pre_ms)+' before and '+secs(rule.post_ms)+' after'),
     el('p','',rule.exclude.length?'Exclude '+rule.exclude.map(t=>t.lane+' · '+t.text).join(', '):'No exclusions'),
-    el('p','hint','Keep '+plan.retain+' clips on this device · '+secs(plan.buffer_ms)+' buffer · '+(plan.audio?(mode==='replay'?'recorded audio':'microphone'):'video only')))
+    el('p','hint','Keep the latest '+plan.retain+' clips across sessions · '+secs(plan.buffer_ms)+' buffer · '+(plan.audio?(mode==='replay'?'recorded audio':'microphone'):'video only')))
+  if(plan.removed_on_start)summary.append(el('p','','Starting will permanently remove '+plan.removed_on_start+' older clips. Increase the limit to keep them.'))
   if(!plan.ready)summary.append(el('p','','Unavailable inputs · '+plan.missing.join(', ')))
   summary.hidden=false
   $('go').hidden=!plan.ready
   $('go').textContent=mode==='replay'?'Start replay':mode==='camera'?'Start camera':'Choose screen and start'
 }
 $('go').onclick=async()=>{
-  if(!plan)return
+  if(!plan?.ready||openingCapture||stopCapture)return
+  if(performance.now()>=plan.validUntil){
+    invalidate()
+    return toast('Preview the rule again before starting.',true)
+  }
   $('go').hidden=true
-  lastAlerts=0
   liveMode(true)
   try{
     if(plan.mode==='replay')await startJob('start',{preview:plan.preview,confirmed:true})
-    else stopCapture=await capture(plan,api,paintLive,e=>{liveMode(false);fail(e);recordings()})
-  }catch(e){liveMode(false);throw e}
+    else {
+      openingCapture=new AbortController()
+      stopCapture=await capture(plan,api,paintLive,e=>{
+        stopCapture=null;liveMode(false);fail(e);recordings();refresh()
+      },openingCapture.signal)
+    }
+  }catch(e){
+    liveMode(false)
+    if(e.name!=='AbortError')throw e
+    toast('Capture cancelled.')
+  }finally{
+    openingCapture=null
+    $('stop').disabled=false
+  }
 }
 $('stop').onclick=async()=>{
+  if(openingCapture){
+    openingCapture.abort()
+    $('stop').disabled=true
+    return toast('Capture cancelled. Dismiss the device prompt if it is still open.')
+  }
   if(stopCapture){await stopCapture();stopCapture=null}
   else await api('stop')
   await refresh()
@@ -743,7 +783,7 @@ setInterval(async()=>{
     if(view==='live'&&(busy||stopCapture))await recordings()
   }catch(e){fail(e)}finally{polling=false}
 },900)
-window.addEventListener('pagehide',()=>stopCapture?.())
+window.addEventListener('pagehide',()=>{openingCapture?.abort();stopCapture?.()})
 document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();navigate('search');$('query').focus()}
 })

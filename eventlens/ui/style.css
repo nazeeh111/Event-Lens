@@ -135,6 +135,8 @@ dialog .end{margin-top:20px}
 #extra{display:flex;flex-wrap:wrap;gap:8px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;border-radius:10px;padding:12px 20px;max-width:min(92vw,620px);max-height:30vh;overflow:auto;z-index:4;overflow-wrap:anywhere}
 #toast.error{background:#882f22}
+#notices{position:fixed;right:24px;bottom:24px;z-index:5;display:grid;gap:6px;pointer-events:none;max-height:40vh;overflow:hidden;align-content:end}
+#notices>div{padding:11px 16px;background:var(--dark);color:white;border-radius:10px;border-left:4px solid #ffb35f;font-variant-numeric:tabular-nums;box-shadow:0 3px 18px #173b3422}
 @media(max-width:1190px){
  body{grid-template-columns:205px minmax(0,1fr)}
  #sidebar{padding-inline:12px}

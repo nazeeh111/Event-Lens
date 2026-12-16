@@ -139,19 +139,21 @@ class Service:
 
     def _recordings(self):
         events = []
-        for f in sorted(self.captures.glob("*.json"), key=lambda x: x.stat().st_mtime, reverse=True):
+        for f in self.captures.glob("*.json"):
             if not re.fullmatch(r"[0-9a-f]{24}", f.stem):
                 continue
-            item = json.loads(f.read_text(encoding="utf8"))
+            try:
+                item = json.loads(f.read_text(encoding="utf8"))
+                item.setdefault("issued_at_ms", f.stat().st_mtime_ns // 1_000_000)
+            except FileNotFoundError:
+                # A retention eviction may race a desktop refresh.
+                continue
             if item.get("id") == f.stem:
                 item["playable"] = bool(item.get("playable") and f.with_suffix(".mp4").is_file())
                 events.append(item)
-        return events
-
-    def _trim(self, retain):
-        for ev in self._recordings()[retain:]:
-            for ext in [".mp4", ".json"]:
-                (self.captures / (ev["id"] + ext)).unlink(missing_ok=True)
+        return sorted(
+            events, key=lambda event: (event["issued_at_ms"], event.get("sequence", 0)), reverse=True
+        )
 
     def video(self, kind, key):
         if kind == "media":
@@ -312,11 +314,20 @@ class Service:
             inference = relevant(rule, self.models)
             check = preview(rule, inference, audio)
             key = secrets.token_hex(16)
+            existing = len(self._recordings())
             check.update(
-                mode=mode, audio=audio, retain=retain, preview=key, source=row["id"] if path else None
+                mode=mode,
+                audio=audio,
+                retain=retain,
+                preview=key,
+                source=row["id"] if path else None,
+                existing=existing,
+                removed_on_start=max(0, existing - retain),
             )
-            if check["ready"]:
-                self.previews = {key: (time.monotonic() + 600, rule, inference, check, path)}
+            with self.lock:
+                self.previews.clear()
+                if check["ready"]:
+                    self.previews[key] = (time.monotonic() + 600, rule, inference, check, path)
             return check
         if op == "start":
             with self.lock:
@@ -327,25 +338,27 @@ class Service:
                     raise ValueError("Preview the current rule before starting")
                 _, rule, inference, check, path = params
                 self.latest = None
-                options = dict(models=inference, retain=check["retain"], evidence=self.captures)
+                prior = [item["id"] for item in reversed(self._recordings())]
+                if max(0, len(prior) - check["retain"]) > check["removed_on_start"]:
+                    raise ValueError("Retained evidence changed. Preview the retention limit again.")
+                options = dict(
+                    models=inference, retain=check["retain"], evidence=self.captures, previous=prior
+                )
                 if path:
                     identity = check["source"]
                     if path != require_current(db.row(identity)) or media.digest(path) != identity:
                         raise ValueError("Source changed. Preview the current file again.")
 
                     def play(progress):
-                        try:
-                            self.latest = replay(
-                                path,
-                                rule,
-                                pace=True,
-                                progress=progress,
-                                stop=self.stop.is_set,
-                                **options,
-                            )
-                            return self.latest
-                        finally:
-                            self._trim(check["retain"])
+                        self.latest = replay(
+                            path,
+                            rule,
+                            pace=True,
+                            progress=progress,
+                            stop=self.stop.is_set,
+                            **options,
+                        )
+                        return self.latest
 
                     return self.start("replay", play)
                 self.monitor = Monitor(rule, audio=check["audio"], **options)
@@ -358,7 +371,6 @@ class Service:
             with self.lock:
                 if self.monitor:
                     self.latest = self.monitor.close()
-                    self._trim(self.monitor.retain)
                     self.monitor = None
             return self._status()
         raise ValueError("Unknown operation")

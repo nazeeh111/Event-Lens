@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import re
 import secrets
 import threading
 import time
@@ -43,7 +44,17 @@ class Monitor:
     """
 
     def __init__(
-        self, rule, *, audio=True, models=None, source=None, evidence=None, retain=25, notify=None, fps=0
+        self,
+        rule,
+        *,
+        audio=True,
+        models=None,
+        source=None,
+        evidence=None,
+        retain=25,
+        notify=None,
+        fps=0,
+        previous=(),
     ):
         check = preview(rule, models, audio)
         if not check["ready"]:
@@ -64,9 +75,16 @@ class Monitor:
             self.writer = ThreadPoolExecutor(max_workers=1, thread_name_prefix="evidence")
         self.ring = deque()
         self.alerts = []
+        self.notices = deque(maxlen=128)
+        self.previous = deque(previous)
+        if self.previous and (
+            not self.folder or any(not re.fullmatch("[a-f0-9]{24}", key) for key in self.previous)
+        ):
+            raise ValueError("Invalid retained event")
         self.alert_count = 0
         self.last_jpeg = -10000
         self.jobs = {}
+        self._prune()
         self.now = 0
         self.done = False
         self.gaps = deque(maxlen=100)
@@ -96,7 +114,8 @@ class Monitor:
                 done=self.done,
                 through_ms=self.now,
                 alerts=self.alert_count,
-                retained=len(self.alerts),
+                retained=len(self.alerts) + len(self.previous),
+                notices=list(self.notices),
                 retention=self.retain,
                 ring_ms=self.keep_ms,
                 gaps=list(self.gaps),
@@ -112,6 +131,18 @@ class Monitor:
                 samples=self.engine.samples,
                 events=[dict(a) for a in self.alerts],
             )
+
+    def _prune(self):
+        """Keep one oldest-first budget across previous and current sessions."""
+        while len(self.previous) + len(self.alerts) > self.retain:
+            if self.previous:
+                key = self.previous.popleft()
+            else:
+                key = self.alerts.pop(0)["id"]
+                self.jobs.pop(key, None)
+            if self.folder:
+                for ext in (".mp4", ".json", ".partial"):
+                    (self.folder / (key + ext)).unlink(missing_ok=True)
 
     def _record_gap(self, problem):
         # Usually append one monotone range. Overlapping gaps in different
@@ -210,6 +241,8 @@ class Monitor:
             item = h.public()
             item.update(
                 source=self.source,
+                sequence=self.alert_count,
+                issued_at_ms=time.time_ns() // 1_000_000,
                 rule=self.rule.name,
                 rule_id=self.rule.key,
                 play_from=max(self._coverage_start, h.start - self.rule.pre_ms),
@@ -224,12 +257,10 @@ class Monitor:
                     (wall_now - self.wall_start) * 1000 - max(f.ready for f in h.evidence), 3
                 )
             self.alerts.append(item)
-            if len(self.alerts) > self.retain:
-                old = self.alerts.pop(0)
-                self.jobs.pop(old["id"], None)
-                if self.folder:
-                    for ext in (".mp4", ".json", ".partial"):
-                        (self.folder / (old["id"] + ext)).unlink(missing_ok=True)
+            # Polling clients may receive multiple occurrences in one update.
+            # Keep only recent sequence numbers and times separate from clips.
+            self.notices.append(dict(sequence=self.alert_count, start=h.start))
+            self._prune()
             # The only alert path. Later writes mutate the original record.
             issued.append(dict(item))
             if self.notify:

@@ -390,7 +390,8 @@ class Matcher:
                 f.lane == "visual" and f.text not in ("flash", "cut")
             ):
                 until = self.active.get(i, -1)
-                self.active[i] = f.start + (1500 if f.lane in ("scene", "object", "text") else 650)
+                slow = f.lane in ("scene", "object", "text") or (f.lane == "action" and f.vector)
+                self.active[i] = f.start + (1500 if slow else 650)
                 if t <= until:
                     continue
             if i == 0:
