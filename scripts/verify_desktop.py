@@ -145,6 +145,25 @@ def run():
                 assert server.app.monitor is None and not server.app.previews
                 assert server.app._handoff[2]["rule"]["within_ms"] == 5000
                 notice("Browser handoff preserved timing without recording consent")
+                read("document.querySelector('[data-view=search]').click();true")
+                press("like")
+                wait_for("document.querySelector('#steps label')?.textContent.includes('1 positive')")
+                press("more")
+                wait_for("document.querySelector('#steps label')?.textContent.includes('2 positive')")
+                press("less")
+                wait_for("document.querySelector('#steps label')?.textContent.includes('1 negative')")
+                read(
+                    "Array.from(document.querySelectorAll('#steps button')).find(b=>b.textContent.includes('Undo last negative')).click();true"
+                )
+                wait_for("document.querySelector('#steps label')?.textContent.includes('0 negative')")
+                press("exclude")
+                read(
+                    "window.exclusion=document.querySelector('#exclusions select');window.exclusion.value='frame';window.exclusion.dispatchEvent(new Event('change'));true"
+                )
+                wait_for(
+                    "document.querySelector('#exclusions label')?.textContent.includes('1 positive')"
+                )
+                notice("Added and removed frame examples and attached a frame to an exclusion")
                 notice(
                     "Visible two-window search, citations, coverage, consent preview, paced replay and two clips passed"
                 )

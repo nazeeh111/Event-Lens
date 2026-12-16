@@ -14,13 +14,14 @@ import wave
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from eventlens import media, models
 from eventlens.fixture import trial
 from eventlens.live import replay
 from eventlens.project import Project
 from eventlens.rules import Rule
+from eventlens.service import Service
 
 
 def report(data):
@@ -36,6 +37,57 @@ def block_network():
             raise AssertionError("Unexpected network connection during local inference")
 
     sys.addaudithook(check)
+
+
+def check_multiple(folder, photo, sign, cpu, project):
+    """Order object recognition before OCR, using the same local file on replay."""
+    # A separate generated recording puts two visually distinct states in
+    # consecutive three-second intervals. It never leaves the test runner.
+    target = folder / "object-text.mp4"
+    for idx, image in enumerate((photo, sign)):
+        ImageOps.pad(image, (640, 360), color="white").save(folder / f"cell-{idx}.png")
+    media.encode(
+        [
+            "-framerate",
+            "1/3",
+            "-start_number",
+            "0",
+            "-i",
+            str(folder / "cell-%d.png"),
+            "-vf",
+            "fps=10",
+            "-t",
+            "6",
+        ],
+        target,
+    )
+    sid = project.index(target, models=cpu, chunk_ms=1450)
+    rule = Rule.parse("object:dog then text:READY within 5 seconds")
+    all_sources = project.search(rule)
+    evidence = [(f.lane, f.text[:40], f.start) for f in project.facts(sid, ["object", "text"])]
+    report(dict(ordered_visual=evidence[:12], matches=all_sources["count"]))
+    assert len(all_sources["sources"]) == 2 and all_sources["complete"]
+    assert all_sources["count"] == 1 and all_sources["matches"][0]["source"] == sid
+    assert not project.search(Rule.parse("text:READY then object:dog within 5 seconds"), sid)["count"]
+    live = replay(target, rule, models=models.Models(["object", "text"]), source=sid)
+    assert live["alerts"] == 1 and live["events"][0]["id"] == all_sources["matches"][0]["id"]
+    app = Service(project.root)
+    try:
+        query = dict(source=sid, rule="a dog in the snow")
+        rows = app.control("candidates", query)
+        assert rows and rows[0]["evidence"][0]["start"] < 3000
+        response = app.control("ask", dict(rule=rule.json(), question="Why did it match?"))
+        assert [c["lane"] for c in response["citations"]] == ["object", "text"]
+        report(
+            dict(
+                two_sources=True,
+                ordered_replay=live["alerts"],
+                candidate=rows[0]["evidence"][0]["start"],
+                citations=len(response["citations"]),
+            )
+        )
+    finally:
+        app.shutdown()
 
 
 def verify(folder, image=None):
@@ -106,6 +158,8 @@ def verify(folder, image=None):
     assert stream["alerts"] == 1 and stream["events"][0]["playable"]
     out = media.export(video, 500, 4000, folder / "range.mp4")
     assert media.probe(out)["duration"] >= 3400
+    if image:
+        check_multiple(folder, photo, picture, cpu, project)
     report(
         dict(
             os=platform.system(),
