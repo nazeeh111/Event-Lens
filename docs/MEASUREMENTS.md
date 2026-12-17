@@ -135,6 +135,19 @@ Within the annotated file, the default method matched **40 of 150** intervals wi
 
 Across the entire collection, median search was 110.2 ms. Median and p95 through decoding the first returned frame were 175.3 and 495.0 ms for 150 nonempty queries. Signal and scene indexing alone took 268.68 s (15.50×). Peak process-tree RSS was 386.7 MiB. The initial comparison also enabled speech and ran on a different host. The difference in indexing cost is not evidence of an optimization.
 
+## Exact speech against independent transcripts
+
+The [speech test](results/speech.json) uses 120 [LibriSpeech test-clean recordings](https://www.openslr.org/12/) by 40 speakers, each paired with a solid video track. We issued one [exact middle phrase](../bench/PROTOCOL.md#exact-phrases-from-independent-speech) from every external transcript against all 120 files. A reference is a query/file pair where the transcript contains those contiguous words. A file counts at most once per query. The labels provide no word-level reference times, so we cannot measure interval overlap here.
+
+| Search on the same transcript index | Hits | Returned | References | Precision | Recall |
+| --- | --- | --- | --- | --- | --- |
+| Single recognition window | 81 | 81 | 120 | 1.000 | 0.675 |
+| Adjacent windows allowed | 88 | 88 | 120 | 1.000 | 0.733 |
+
+Allowing the phrase to span two recognition windows recovered 7 additional source files. It lost 0 earlier matches. The saved search and unpaced replay returned identical ordered event IDs on 120/120 originating files, including empty lists. They agreed on 88/88 files with saved hits. The normalized token edit rate was 12.2% (282 edits over 2,308 reference tokens). Recognition errors can still hide exact words.
+
+The CPU indexed 864.23 s of generated video in 64.42 s (13.42×) with 230 ms uncovered. The median whole-collection phrase query took 20.6 ms. Peak sampled process-tree RSS was 645.2 MiB across indexing, queries and replays. These are English audiobook utterances. No conclusion about noisy rooms or pretraining exposure follows.
+
 ## Two-action rules on held-out video
 
 Each set uses 64 new recordings, disjoint from each other and both earlier tests. The [selection procedure](../bench/PROTOCOL.md#held-out-event-rules-and-example-clips) pairs two externally labeled actions per recording. The interval between their onsets is a derived target. Each rule orders the two descriptions within 20 seconds. It searches the target video, then processes the same bytes in order without seeing the index. The action match threshold was 0.24 in both tests, fixed before scoring.

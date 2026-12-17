@@ -798,6 +798,56 @@ def interrupted_av(complete):
     return f"The [interrupted attempt](results/av-interrupted.json) completed {len(rows)} of 12 calls in the 130-minute job. Its median query time was {ms([r['query_s'] for r in rows])} ms. The full rerun started from scratch on another CPU runner. All eight shared input hashes agreed. Only {same} raw responses were identical despite greedy decoding. The table uses only the full run. Runner differences prevent a general latency claim."
 
 
+def speech_table():
+    from .spoken import verify
+
+    data = read("speech")
+    verify(data)
+    counts = data["scores"]
+    rows = data["rows"]
+    measurements = []
+    for method, title in (
+        ("single", "Single recognition window"),
+        ("joined", "Adjacent windows allowed"),
+    ):
+        stats = counts[method]
+        measurements.append(
+            [
+                title,
+                stats["hits"],
+                stats["returned"],
+                stats["references"],
+                fmt(stats["precision"]),
+                fmt(stats["recall"]),
+            ]
+        )
+    same_positive = sum(bool(r["intervals"]) and r["same_ids"] for r in rows)
+    positives = sum(bool(r["intervals"]) for r in rows)
+    n = len(rows)
+    duration = sum(r["duration_ms"] for r in rows) / 1000
+    elapsed = sum(r["index_s"] for r in rows)
+    gaps = sum(r["gap_ms"] for r in rows)
+    newly_found = sum(i in r["joined"] and i not in r["single"] for i, r in enumerate(rows))
+    lost = sum(i in r["single"] and i not in r["joined"] for i, r in enumerate(rows))
+    return [
+        "## Exact speech against independent transcripts",
+        f"The [speech test](results/speech.json) uses {n} [LibriSpeech test-clean recordings](https://www.openslr.org/12/) by {counts['speakers']} speakers, each paired with a solid video track. We issued one [exact middle phrase](../bench/PROTOCOL.md#exact-phrases-from-independent-speech) from every external transcript against all {n} files. A reference is a query/file pair where the transcript contains those contiguous words. A file counts at most once per query. The labels provide no word-level reference times, so we cannot measure interval overlap here.",
+        table(
+            [
+                "Search on the same transcript index",
+                "Hits",
+                "Returned",
+                "References",
+                "Precision",
+                "Recall",
+            ],
+            measurements,
+        ),
+        f"Allowing the phrase to span two recognition windows recovered {newly_found} additional source files. It lost {lost} earlier matches. The saved search and unpaced replay returned identical ordered event IDs on {counts['identical_replay']}/{n} originating files, including empty lists. They agreed on {same_positive}/{positives} files with saved hits. The normalized token edit rate was {counts['token_error_rate']:.1%} ({counts['edits']:,} edits over {counts['reference_tokens']:,} reference tokens). Recognition errors can still hide exact words.",
+        f"The CPU indexed {duration:,.2f} s of generated video in {elapsed:,.2f} s ({duration / elapsed:.2f}×) with {gaps:,} ms uncovered. The median whole-collection phrase query took {ms([r['query_s'] for r in rows])} ms. Peak sampled process-tree RSS was {mib(data['resources']['sampled_tree_rss'])} MiB across indexing, queries and replays. These are English audiobook utterances. No conclusion about noisy rooms or pretraining exposure follows.",
+    ]
+
+
 def generated_tables():
     quality, cost = [], []
     for name, label in [("generated-stream", "First hour"), ("generated-repeat", "Release check")]:
@@ -930,6 +980,7 @@ def make_report():
         "We kept CLIP. The tested quantized SigLIP2 variant missed the [selection criteria](../bench/PROTOCOL.md#follow-up-visual-encoder-test) on hits, precision and top-one overlap. This result applies to the tested export and preprocessing. VidXP uses a different implementation and pipeline.",
         *window_tables(),
         *collection_review(),
+        *speech_table(),
         *rule_tables(),
         "## Initial public pilot",
         "Do not use this small pilot to select a winner. The first comparison used one QVHighlights description and six motion queries from a different source. The visual-only native video models receive the full video through their processors with a 32-frame sampling request, without a transcript or stored index.",

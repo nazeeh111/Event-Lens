@@ -31,6 +31,7 @@ Start with the [results](../MEASUREMENTS.md) and the [evaluation protocol](../..
 | Whole collection, original 150 queries | [collection.json](collection.json) | [153621908139](https://github.com/nazeeh111/Event-Lens/actions/runs/49854341092/job/153621908139) |
 | Repeat generated camera and audio | [generated-repeat.json](generated-repeat.json) | [153627468926](https://github.com/nazeeh111/Event-Lens/actions/runs/49855916755/job/153627468926) |
 | Retimed public clip and scene replacement | [alignment-linux.json](alignment-linux.json) | [153639808153](https://github.com/nazeeh111/Event-Lens/actions/runs/49859398909/job/153639808153) |
+| Exact phrase retrieval with 40 speakers | [speech.json](speech.json) | [154010294795](https://github.com/nazeeh111/Event-Lens/actions/runs/49965346939/job/154010294795) |
 | Interrupted joint A/V attempt | [av-interrupted.json](av-interrupted.json) | [153462061485](https://github.com/nazeeh111/Event-Lens/actions/runs/49809384930/job/153462061485) |
 
 The records contain predictions, public file or query identifiers, numeric reference times, timing and resource observations. Text prompts for the public description tests come from the pinned annotation rows. The original videos and model files are absent. The columns beginning with *first* distinguish access to a decoded frame, playback in an installed window and the appearance of a newly written evidence file. They measure different events.
