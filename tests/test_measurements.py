@@ -67,3 +67,18 @@ def test_interrupted_capture_only_has_checkpoints():
     for key in ("through_ms", "alerts", "dropped_packets", "elapsed_s"):
         values = [row[key] for row in points]
         assert values == sorted(values)
+
+
+def test_retained_camera_evidence_has_lead_in_trigger_and_context():
+    data = read("capture-release")
+    checks = data["retained_checks"]
+    assert len(checks) == data["max_retained"] == data["retained"] == 5
+    assert data["source_ms"] == data["delivered_audio_ms"] == 3_600_000
+    assert data["matched"] == data["first_files_observed"] == 149
+    assert not any(
+        data[x] for x in ("gaps", "dropped_packets", "false_alerts", "missed", "evidence_errors")
+    )
+    assert [r["sequence"] for r in checks] == list(range(145, 150))
+    for record in checks:
+        assert record["signals"] == [["tone", 1500], ["flash", 2500]]
+        assert record["duration_ms"] >= 4500

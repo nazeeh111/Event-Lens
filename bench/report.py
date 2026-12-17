@@ -1058,7 +1058,7 @@ def make_report():
         c = d["conditions"]
         assert d["source_ms"] == 3600000 and len(c["revision"]) == 40
         text.append(
-            f"The final Mac measurement used a [clean checkout]({REPO}/commit/{c['revision']}) of the revised engine. The one-minute system load average was {c['load_before'][0]:.1f} at start and {c['load_after'][0]:.1f} at the end. The app reported {d['evidence_errors']} evidence errors. It retained {d['retained']} recent records. Host load was uncontrolled."
+            f"The final Mac measurement used a [clean checkout]({REPO}/commit/{c['revision']}) of the revised engine. The one-minute system load average was {c['load_before'][0]:.1f} at start and {c['load_after'][0]:.1f} at the end. The app reported {d['evidence_errors']} evidence errors. After the hour, we decoded all {d['retained']} retained clips. Each contained a tone at 1.5 seconds and a flash at 2.5 seconds, with context on both sides. Host load was uncontrolled."
         )
     text += generated_tables()
     text += [

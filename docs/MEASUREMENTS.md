@@ -328,6 +328,7 @@ Each complete Mac run used an Apple M4 MacBook Air with 32 GiB of memory and bui
 | [Revised, capture alone](results/capture-revised.json) | 148/149 | 1.000 | 0.993 | 0.000 | 12.1 s | 0.336% | 54.0 |
 | [Revised, concurrent index](results/capture-revised-loaded.json) | 145/149 | 1.000 | 0.973 | 0.000 | 46.6 s | 1.294% | 34.5 |
 | [Revised clip writer](results/capture-encoder.json) | 149/149 | 1.000 | 1.000 | 0.000 | 0.0 s | 0.000% | 64.4 |
+| [Release check](results/capture-release.json) | 149/149 | 1.000 | 1.000 | 0.000 | 0.0 s | 0.000% | 64.4 |
 
 | Run · event records | Alert p50 ms | Alert p95 ms | Files / alerts | File p50 s | File p95 s | Lost packets | Peak backlog ms |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -335,12 +336,15 @@ Each complete Mac run used an Apple M4 MacBook Air with 32 GiB of memory and bui
 | [Revised, capture alone](results/alerts/revised.json) | 161 | 527 | 148/148 | 4.01 | 7.99 | 363 | 4127 |
 | [Revised, concurrent index](results/alerts/revised-loaded.json) | 118 | 919 | 145/145 | 2.25 | 67.96 | 1398 | 3910 |
 | [Revised clip writer](results/alerts/encoder.json) | 108 | 112 | 149/149 | 0.21 | 0.31 | 0 | 155 |
+| [Release check](results/alerts/release.json) | 106 | 147 | 149/149 | 0.71 | 1.90 | 0 | 611 |
 
 Alert delay starts at the scheduled flash that makes the rule decidable and ends at the event callback. It includes delivery and processing time. File latency starts at the same instant and ends at the first poll that finds an MP4. It does not measure first paint. A clip can be delayed even when the alert is timely. Dropped time is the union of reported gaps. False alerts per hour use offered source time, including drops.
 
 The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. In the first hour with the revised writer all 149 MP4 files appeared. The writer never needed to coalesce a queued prefix on that run. Differences in host load and overlapping work prevent attributing the latency change to the writer alone.
 
 One [interrupted repeat](results/capture-interrupted.json) reached a final logged checkpoint at 55 minutes with 133 alerts and 2,790 dropped packets. It never wrote a complete event log. These counters cannot support a precision, recall or delay estimate, so the attempt is excluded from the hour-long tables.
+
+The final Mac measurement used a [clean checkout](https://github.com/nazeeh111/Event-Lens/commit/43747b6b04b654f7b52ffa04b5e464acfbe8bfe2) of the revised engine. The one-minute system load average was 54.9 at start and 143.6 at the end. The app reported 0 evidence errors. After the hour, we decoded all 5 retained clips. Each contained a tone at 1.5 seconds and a flash at 2.5 seconds, with context on both sides. Host load was uncontrolled.
 
 ### Generated camera through the Linux window
 

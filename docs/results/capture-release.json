@@ -1,0 +1,135 @@
+{
+  "simulated": true,
+  "transport": "in-process JSON JPEG + PCM",
+  "video_fps": 10,
+  "hardware": "arm64",
+  "platform": "Darwin",
+  "python": "3.12.13",
+  "period_ms": 24200,
+  "source_ms": 3600000,
+  "wall_ms": 3600012.362,
+  "offered_packets": 108001,
+  "delivered_frames": 36001,
+  "delivered_audio_ms": 3600000,
+  "dropped_packets": 0,
+  "gaps": 0,
+  "dropped_ms": 0,
+  "dropped_fraction": 0.0,
+  "peak_backlog_ms": 611,
+  "backlog_ms": {
+    "p50": 5.203,
+    "p95": 12.05,
+    "max": 597.437
+  },
+  "matched": 149,
+  "false_alerts": 0,
+  "missed": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_alerts_per_source_hour": 0.0,
+  "alert_delay_from_decidable_ms": {
+    "p50": 106.406,
+    "p95": 147.202,
+    "max": 297.977
+  },
+  "first_mp4_file_ms": {
+    "p50": 705.564,
+    "p95": 1904.016,
+    "max": 2605.007
+  },
+  "max_retained": 5,
+  "retained": 5,
+  "first_files_observed": 149,
+  "coalesced_writes": 0,
+  "evidence_errors": 0,
+  "resources": {
+    "peak_process_rss": 67567616,
+    "sampled_tree_rss": null,
+    "elapsed_s": 3600.0124
+  },
+  "conditions": {
+    "revision": "43747b6b04b654f7b52ffa04b5e464acfbe8bfe2",
+    "load_before": [
+      54.88134765625,
+      50.58251953125,
+      126.32275390625
+    ],
+    "load_after": [
+      143.61083984375,
+      147.85546875,
+      179.5390625
+    ]
+  },
+  "retained_checks": [
+    {
+      "sequence": 145,
+      "duration_ms": 4550,
+      "signals": [
+        [
+          "tone",
+          1500
+        ],
+        [
+          "flash",
+          2500
+        ]
+      ]
+    },
+    {
+      "sequence": 146,
+      "duration_ms": 4550,
+      "signals": [
+        [
+          "tone",
+          1500
+        ],
+        [
+          "flash",
+          2500
+        ]
+      ]
+    },
+    {
+      "sequence": 147,
+      "duration_ms": 4550,
+      "signals": [
+        [
+          "tone",
+          1500
+        ],
+        [
+          "flash",
+          2500
+        ]
+      ]
+    },
+    {
+      "sequence": 148,
+      "duration_ms": 4550,
+      "signals": [
+        [
+          "tone",
+          1500
+        ],
+        [
+          "flash",
+          2500
+        ]
+      ]
+    },
+    {
+      "sequence": 149,
+      "duration_ms": 4550,
+      "signals": [
+        [
+          "tone",
+          1500
+        ],
+        [
+          "flash",
+          2500
+        ]
+      ]
+    }
+  ]
+}
