@@ -1,0 +1,112 @@
+name: Stage verified release files
+on:
+  workflow_dispatch:
+    inputs:
+      draft_id:
+        description: Numeric GitHub release ID of an empty draft targeting this main commit
+        type: string
+        required: true
+      mac_runner:
+        description: Architecture for testing the universal Mac launcher
+        type: choice
+        options: [macos-15, macos-15-intel]
+        default: macos-15
+permissions:
+  contents: read
+concurrency:
+  group: desktop-release-staging
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ inputs.mac_runner }}
+    timeout-minutes: 40
+    outputs:
+      manifest: ${{ steps.build.outputs.manifest }}
+      tag: ${{ steps.build.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Create the universal launcher and test both launches
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sh scripts/macos.sh portable
+          ditto -x -k dist/macOS/Event-Lens-macOS.zip "$RUNNER_TEMP/Stage test"
+          app="$RUNNER_TEMP/Stage test/Event Lens.app"
+          codesign --verify --strict "$app"
+          exe="$app/Contents/MacOS/EventLens"
+          lipo "$exe" -verify_arch arm64 x86_64
+          export EVENT_LENS_HOME="$RUNNER_TEMP/Release profile"
+          export EVENT_LENS_VERIFICATION_DIRECTORY="$EVENT_LENS_HOME"
+          export EVENT_LENS_MANAGED=1
+          "$exe" --verify-bundle
+          sandbox-exec -p '(version 1)(allow default)(deny network-outbound)' "$exe" --verify-bundle
+      - name: Check the two trial recordings, package the committed tree and verify every archive
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          export EVENT_LENS_HOME="$RUNNER_TEMP/Release profile"
+          engine=$(find "$EVENT_LENS_HOME" -name python -path '*/.runtime/app/bin/python' -print -quit)
+          test -x "$engine"
+          rule="$PWD/examples/tone-flash.json"
+          accept="$PWD/scripts/accept.py"
+          (
+            cd "$RUNNER_TEMP"
+            "$engine" -c 'from eventlens import models; assert "site-packages" in models.__file__; assert set(models.available())==set(models.ARTIFACTS)'
+            sandbox-exec -p '(version 1)(allow default)(deny network-outbound)' "$engine" "$accept" trials --rule "$rule" --pace
+          )
+          python scripts/package.py dist/release --trials "$RUNNER_TEMP/trials" --mac dist/macOS/Event-Lens-macOS.zip
+          manifest=$(shasum -a 256 dist/release/SHA256SUMS | cut -d ' ' -f 1)
+          python -m scripts.check_release dist/release "$manifest"
+          version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "manifest=$manifest" >>"$GITHUB_OUTPUT"
+          echo "tag=v$version" >>"$GITHUB_OUTPUT"
+          echo "::notice title=Release manifest::$manifest"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: verified-downloads
+          path: dist/release/*
+          if-no-files-found: error
+          retention-days: 3
+  attach:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: verified-downloads
+          path: distribution
+      - name: Check manifest and attach to the matching empty draft without publishing
+        working-directory: distribution
+        env:
+          DRAFT_ID: ${{ inputs.draft_id }}
+          TAG: ${{ needs.build.outputs.tag }}
+          EXPECTED: ${{ needs.build.outputs.manifest }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DRAFT_ID" =~ ^[0-9]+$ && "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "$EXPECTED  SHA256SUMS" | sha256sum --check -
+          sha256sum --check SHA256SUMS
+          route="repos/$GITHUB_REPOSITORY/releases/$DRAFT_ID"
+          gh api "$route" | jq -e --arg rev "$GITHUB_SHA" --arg tag "$TAG" \
+            '.draft and .target_commitish == $rev and .tag_name == $tag and (.assets | length == 0)'
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" \
+            Event-Lens-Linux.tar.gz Event-Lens-Windows.zip Event-Lens-macOS.zip Event-Lens-trials.zip SHA256SUMS
+          gh api "$route" | jq -e --arg hash "sha256:$EXPECTED" \
+            '.draft and (.assets|length == 5) and all(.assets[]; .state == "uploaded") and any(.assets[]; .name == "SHA256SUMS" and .digest == $hash)'
+          echo "::notice title=Draft verified::$GITHUB_SHA $EXPECTED"

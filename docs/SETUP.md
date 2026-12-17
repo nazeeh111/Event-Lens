@@ -10,7 +10,7 @@ Download an archive and [SHA256SUMS](https://github.com/nazeeh111/Event-Lens/rel
 | Windows PowerShell | `Get-FileHash -Algorithm SHA256 Event-Lens-Windows.zip` |
 | Linux | `sha256sum Event-Lens-Linux.tar.gz` |
 
-The manifest detects an incorrect file or a damaged download. The Mac archive is ad hoc signed. It does not carry an Apple developer identity or notarization. The [published download check](../.github/workflows/downloads.yml) verifies the files against the tag, installs the downloads and replays the supplied trial videos independently of the working tree.
+The [staging workflow](../.github/workflows/stage.yml) builds from a main-branch commit and checks the Mac app, model availability, both replay trials and the file list before adding archives to the matching empty draft. Publication is a separate step. The manifest detects an incorrect file or a damaged download. The Mac archive is ad hoc signed. It does not carry an Apple developer identity or notarization. The [published download check](../.github/workflows/downloads.yml) verifies the files against the tag, installs the downloads and replays the supplied trial videos independently of the working tree.
 
 ## First run
 
