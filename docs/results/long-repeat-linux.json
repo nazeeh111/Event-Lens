@@ -1,0 +1,59 @@
+{
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "python": "3.12.16",
+  "seed": "e847dbe79219afc6d70225117684a7e03563e1580b6f455ece13f89747cb5a50",
+  "source": "3d4bf64b4627ae4857a86102f844a413cfab9df91566b2a47b485f071e04559d",
+  "bytes": 500951214,
+  "media": {
+    "duration": 7200070,
+    "audio": true,
+    "fps": 29.97
+  },
+  "profile": "signal+object+scene+sound+speech+text",
+  "coverage": {
+    "status": "ready",
+    "analyzed_ms": 7200070,
+    "total_ms": 7200070,
+    "through_ms": 7200070,
+    "gap_ms": 0,
+    "gaps": [],
+    "fraction": 1.0,
+    "frames": 215777,
+    "audio_ms": 7200000,
+    "profile": "signal+object+scene+sound+speech+text",
+    "has_audio": true,
+    "id": "3d4bf64b4627ae4857a86102f844a413cfab9df91566b2a47b485f071e04559d",
+    "name": "repeated.mp4",
+    "missing": [],
+    "partial": [],
+    "matches": 0
+  },
+  "counts": {
+    "action": 42474,
+    "frame": 15881,
+    "object": 14214,
+    "scene": 8735,
+    "sound": 5747,
+    "speech": 1800,
+    "text": 2055,
+    "visual": 2160,
+    "window": 1800
+  },
+  "paused_ms": 3600000,
+  "partial_analyzed_ms": 3599984,
+  "first_s": 1981.4048,
+  "resumed_s": 1975.0401,
+  "index_s": 3956.4449,
+  "speed_x": 1.8198,
+  "resources": {
+    "peak_process_rss": 829603840,
+    "sampled_tree_rss": 1006866432,
+    "elapsed_s": 3956.4891
+  },
+  "commits": 241,
+  "db_bytes": 69984256,
+  "duplicate_rows": 0,
+  "frame_seek_s": 0.0763,
+  "job_id": 153627548201
+}

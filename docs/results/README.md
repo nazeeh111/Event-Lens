@@ -21,12 +21,15 @@ Start with the [results](../MEASUREMENTS.md) and the [evaluation protocol](../..
 | Encoder comparison, alternative SigLIP2 | [paired-siglip2.json](paired-siglip2.json) | [153484954424](https://github.com/nazeeh111/Event-Lens/actions/runs/49815887397/job/153484954424) |
 | Joint audio and video | [av.json](av.json) | [153564452386](https://github.com/nazeeh111/Event-Lens/actions/runs/49838242440/job/153564452386) |
 | Two-hour loop with CPU models | [long-linux.json](long-linux.json) | [153446335533](https://github.com/nazeeh111/Event-Lens/actions/runs/49804902335/job/153446335533) |
+| Two-hour repeat after window timing changes | [long-repeat-linux.json](long-repeat-linux.json) | [153627548201](https://github.com/nazeeh111/Event-Lens/actions/runs/49855939823/job/153627548201) |
+| Two-hour repeat with exact audio gaps | [long-final-linux.json](long-final-linux.json) | [153695117136](https://github.com/nazeeh111/Event-Lens/actions/runs/49874998915/job/153695117136) |
 | One-hour generated camera and audio | [generated-stream.json](generated-stream.json) | [153456894470](https://github.com/nazeeh111/Event-Lens/actions/runs/49807907454/job/153456894470) |
 | Action pairs and clip queries, set A | [events.json](events.json) | [153517358000](https://github.com/nazeeh111/Event-Lens/actions/runs/49824975086/job/153517358000) |
 | Action pairs and clip queries, set B | [events-paired.json](events-paired.json) | [153539467404](https://github.com/nazeeh111/Event-Lens/actions/runs/49831228214/job/153539467404) |
 | First-result comparison on 192 files | [review.json](review.json) | [153574334208](https://github.com/nazeeh111/Event-Lens/actions/runs/49841003397/job/153574334208) |
 | Confirmation on the next 192 files | [review-confirmation.json](review-confirmation.json) | [153587477833](https://github.com/nazeeh111/Event-Lens/actions/runs/49844724684/job/153587477833) |
 | Whole collection, original 150 queries | [collection.json](collection.json) | [153621908139](https://github.com/nazeeh111/Event-Lens/actions/runs/49854341092/job/153621908139) |
+| Repeat generated camera and audio | [generated-repeat.json](generated-repeat.json) | [153627468926](https://github.com/nazeeh111/Event-Lens/actions/runs/49855916755/job/153627468926) |
 | Retimed public clip and scene replacement | [alignment-linux.json](alignment-linux.json) | [153639808153](https://github.com/nazeeh111/Event-Lens/actions/runs/49859398909/job/153639808153) |
 | Interrupted joint A/V attempt | [av-interrupted.json](av-interrupted.json) | [153462061485](https://github.com/nazeeh111/Event-Lens/actions/runs/49809384930/job/153462061485) |
 
@@ -41,6 +44,6 @@ For the two-action and review comparisons, use the selection and validation func
 - The [Mac alignment record](alignment-macos.json) comes from the same pinned public example used on Linux. It includes the monotone paths, model-independent time mapping errors and reopened citation positions.
 - The [six speed fixtures](temporal-cases.json), [aggregate score](temporal-macos.json) and [second-connection checks](transactions.json) are local measurements on macOS. The latter record when the cues became visible after actual SQLite commits.
 - [The first two-hour index](long-macos.json) and [a subsequent run](long-revised-macos.json) used repeated, generated video. They are separate from the public loop with five CPU models.
-- The four MacBook Air capture summaries and their corresponding [per-event files](alerts) are linked in the [sustained capture table](../MEASUREMENTS.md#sustained-simulated-capture). The final solo capture used [the coalescing writer](https://github.com/nazeeh111/Event-Lens/commit/0244e5f530b8cf385857da5778364b52410cc03f). Keep the overloaded checks and all missing coverage in comparisons.
+- The MacBook Air capture summaries and their corresponding [per-event files](alerts) are linked in the [sustained capture table](../MEASUREMENTS.md#sustained-simulated-capture). The first run of the updated writer used [the coalescing writer](https://github.com/nazeeh111/Event-Lens/commit/0244e5f530b8cf385857da5778364b52410cc03f). An [interrupted repeat](capture-interrupted.json) has only checkpoint counters. It is separate from the completed sessions.
 
 From the repository root, install the test dependencies and use `python -m bench.report --check`. The report validates the retained evidence before comparing the generated Markdown. The [tests](../../tests/test_measurements.py) check the report against the published source files.

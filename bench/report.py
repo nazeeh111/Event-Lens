@@ -38,6 +38,7 @@ CAPTURE = {
     "revised": "Revised, capture alone",
     "revised-loaded": "Revised, concurrent index",
     "encoder": "Revised clip writer",
+    "release": "Release check",
 }
 
 
@@ -342,6 +343,8 @@ def index_table():
         ("long-macos", "Mac · first"),
         ("long-revised-macos", "Mac · revised"),
         ("long-linux", "Linux · five models"),
+        ("long-repeat-linux", "Linux · five models, repeat"),
+        ("long-final-linux", "Linux · audio gap correction"),
     ]:
         if not (ROOT / "results" / (key + ".json")).is_file():
             continue
@@ -795,6 +798,89 @@ def interrupted_av(complete):
     return f"The [interrupted attempt](results/av-interrupted.json) completed {len(rows)} of 12 calls in the 130-minute job. Its median query time was {ms([r['query_s'] for r in rows])} ms. The full rerun started from scratch on another CPU runner. All eight shared input hashes agreed. Only {same} raw responses were identical despite greedy decoding. The table uses only the full run. Runner differences prevent a general latency claim."
 
 
+def generated_tables():
+    quality, cost = [], []
+    for name, label in [("generated-stream", "First hour"), ("generated-repeat", "Release check")]:
+        if not (ROOT / "results" / (name + ".json")).is_file():
+            continue
+        d = read(name)
+        signals = d["occurrences"]
+        assert d["generated"] and d["trials"] * 20 == d["seconds"] == 3600
+        assert len(signals) == d["matched"] + d["false_alerts"]
+        assert all(0 <= start <= end <= decision for start, end, decision, _ in signals)
+        assert d["matched"] + d["missed"] == d["trials"]
+        times = [event[3] for event in signals]
+        assert all(
+            abs(np.percentile(times, q) - d["alert_delay_ms"][i]) < 0.0011
+            for i, q in enumerate((50, 95))
+        )
+        actual = summary(
+            [
+                {
+                    "truth": [(i * 20000 + 3000, i * 20000 + 4000) for i in range(d["trials"])],
+                    "predictions": [p[:2] for p in signals],
+                }
+            ]
+        )
+        quality.append(
+            [
+                raw(name, label),
+                f"{actual['tp']}/{d['trials']}",
+                fmt(actual["precision"]),
+                fmt(actual["recall"]),
+                fmt(actual["matched_iou"]),
+                fmt(actual["fp"] * 3600 / d["seconds"]),
+                d["dropped_ms"],
+                d["gap_count"],
+                max(0, d["seconds"] * 1000 - d["through_ms"]),
+            ]
+        )
+        cost.append(
+            [
+                label,
+                f"{d['frames']:,}",
+                f"{d['alert_delay_ms'][0]:.1f}",
+                f"{d['alert_delay_ms'][1]:.1f}",
+                d["peak_backlog_ms"],
+                f"{d['decoded']}/{d['retained']}",
+                d["evidence_errors"],
+                mib(d["resources"]["sampled_tree_rss"]),
+            ]
+        )
+    return [
+        "### Generated camera through the Linux window",
+        "The [first test](https://github.com/nazeeh111/Event-Lens/actions/runs/49807907454) and [release check](https://github.com/nazeeh111/Event-Lens/actions/runs/49855916755) each offer one hour on an isolated loopback-only CPU runner. A generated MediaStream drives the real camera controls, canvas, AudioWorklet, local transport and evidence writer. There is a tone at 3 s and a flash at 4 s in each 20 s cycle.",
+        table(
+            [
+                "Numeric log",
+                "Hits / trials",
+                "Precision",
+                "Recall",
+                "Hit IoU",
+                "False / h",
+                "Gap ms",
+                "Gaps",
+                "End shortfall ms",
+            ],
+            quality,
+        ),
+        table(
+            [
+                "Run",
+                "Frames",
+                "Delay p50 ms",
+                "Delay p95 ms",
+                "Peak backlog ms",
+                "Decoded / retained",
+                "Write errors",
+                "Tree MiB",
+            ],
+            cost,
+        ),
+        "The tables use one-to-one interval matching against the scheduled signal times. Gap time comes from the engine. End shortfall compares the last received timestamp with the scheduled hour. The second input stopped at 3,599.9 seconds, 100 ms before the scheduled end. This extra time is outside the reported gap total. The diagnostic driver also uses a tolerance-based count. Delay runs from the observed flash timestamp to the engine callback. It excludes actual device latency and permission prompts. File checks cover only the five most recent retained events.",
+    ]
+
+
 def make_report():
     pilot = resultsets("public")
     results = resultsets("charades")
@@ -881,7 +967,7 @@ def make_report():
         "## Desktop playback",
         "The [installer measurements](results/desktop.json) come from fresh source installations. The first click generates and indexes the 24-second signal sample. The first timer stops on the player's `canplay` event. The second starts on the second result click and stops on `seeked` in the already-open recording. Both are single observations. They exclude the one-time software and model downloads.",
         desktop_table(),
-        "The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620938962) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.",
+        "The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49875018337/job/153695186037) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49871248336) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.",
         "## Two-hour indexing",
         index_table(),
         "Both Mac runs decoded the same repeated 4 fps signal fixture from scratch. Each found 300 short pairs and reported the 640 ms uncovered tail. The revised run overlapped simulated capture. The results are sensitive to machine load. Mac memory excludes FFmpeg and the webview because the process-tree sampler lacked access.",
@@ -889,36 +975,41 @@ def make_report():
     if (ROOT / "results/long-linux.json").exists():
         d = read("long-linux")
         text.append(
-            f"The Linux run used all five models with network access removed. It looped one public video to exercise decoding and storage, paused at {d['paused_ms'] / 1000:,.1f} seconds, recreated model and project objects, and resumed without duplicate frame, speech or scene rows. The index occupied {mib(d['db_bytes'])} MiB. Process-tree RSS peaked at {mib(d['resources']['sampled_tree_rss'])} MiB. The workload measures duration with a repeated scene."
+            f"The first Linux run used all five models with network access removed. It looped one public video to exercise decoding and storage, paused at {d['paused_ms'] / 1000:,.1f} seconds, recreated model and project objects, and resumed without duplicate frame, speech or scene rows. The index occupied {mib(d['db_bytes'])} MiB. Process-tree RSS peaked at {mib(d['resources']['sampled_tree_rss'])} MiB. The workload measures duration with a repeated scene."
         )
+    if (ROOT / "results/long-repeat-linux.json").is_file():
+        d = read("long-repeat-linux")
+        assert d["seed"] == read("long-linux")["seed"]
+        text.append(
+            f"The [repeat](https://github.com/nazeeh111/Event-Lens/actions/runs/49855939823) after the recognition-boundary corrections paused at {d['paused_ms'] / 1000:,.1f} s. It completed {d['commits']} commits and found {d['duplicate_rows']} duplicate frame, speech or scene rows. It retained {d['counts'].get('window', 0):,} recognition boundaries. The index used {mib(d['db_bytes'])} MiB and sampled process-tree RSS peaked at {mib(d['resources']['sampled_tree_rss'])} MiB. The frame check after resume took {d['frame_seek_s'] * 1000:.1f} ms. Host CPUs may differ."
+        )
+    corrected = read("long-final-linux")
+    assert corrected["source"] == read("long-linux")["source"] == read("long-repeat-linux")["source"]
+    coverage = corrected["coverage"]
+    text.append(
+        f"The [corrected run]({REPO}/actions/runs/49874998915/job/153695117136) used the identical file. Audio ended at {coverage['audio_ms'] / 1000:,.3f} s and the container ended at {coverage['total_ms'] / 1000:,.3f} s. The earlier 100 ms tolerance concealed the shortfall. The current index reports {coverage['gap_ms']} ms of missing audio and withholds any result that depends on its absence. A purely visual rule can still use observable frames. The corrected run resumed at one hour, completed {corrected['commits']} commits, and found {corrected['duplicate_rows']} duplicate frame, speech or scene rows. The index used {mib(corrected['db_bytes'])} MiB. The post-resume seek took {corrected['frame_seek_s'] * 1000:.1f} ms and peak sampled process-tree RSS was {mib(corrected['resources']['sampled_tree_rss'])} MiB. Runner load and CPU differences prevent a speed comparison across these three jobs."
+    )
     text += [
         "## Sustained simulated capture",
-        "Each Mac run used an Apple M4 MacBook Air with 32 GiB of memory and built-in graphics. It offered one hour of 10 fps JPEG and 16 kHz PCM from a repeating 24.2-second file to the in-process capture API. CPU signal detection, 100 ms batches, a 1.5-second overflow threshold and five retained clips were used. This exercises the application without physical sensors. The benchmark is synthetic. Zero false alerts here says little about field reliability.",
+        "Each complete Mac run used an Apple M4 MacBook Air with 32 GiB of memory and built-in graphics. It offered one hour of 10 fps JPEG and 16 kHz PCM from a repeating 24.2-second file to the in-process capture API. CPU signal detection, 100 ms batches, a 1.5-second overflow threshold and five retained clips were used. This exercises the application without physical sensors. The benchmark is synthetic. Zero false alerts here says little about field reliability.",
         capture_rows(),
         "Alert delay starts at the scheduled flash that makes the rule decidable and ends at the event callback. It includes delivery and processing time. File latency starts at the same instant and ends at the first poll that finds an MP4. It does not measure first paint. A clip can be delayed even when the alert is timely. Dropped time is the union of reported gaps. False alerts per hour use offered source time, including drops.",
-        "The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. In the final solo hour all 149 MP4 files appeared. The writer never needed to coalesce a queued prefix on that run. Differences in host load and overlapping work prevent attributing the latency change to the writer alone.",
+        "The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. In the first hour with the revised writer all 149 MP4 files appeared. The writer never needed to coalesce a queued prefix on that run. Differences in host load and overlapping work prevent attributing the latency change to the writer alone.",
     ]
-    if (ROOT / "results/generated-stream.json").exists():
-        d = read("generated-stream")
-        signals = d["occurrences"]
-        times = [event[3] for event in signals]
-        assert len(signals) == d["matched"] + d["false_alerts"]
-        assert all(0 <= start <= end <= decision for start, end, decision, _ in signals)
-        for i, q in enumerate((50, 95)):
-            assert abs(np.percentile(times, q) - d["alert_delay_ms"][i]) < 0.0011
-        actual = summary(
-            [
-                {
-                    "truth": [(i * 20000 + 3000, i * 20000 + 4000) for i in range(d["trials"])],
-                    "predictions": [s[:2] for s in signals],
-                }
-            ]
+    partial = read("capture-interrupted")
+    last = partial["checkpoints"][-1]
+    assert not partial["completed"] and last["through_ms"] < partial["planned_seconds"] * 1000
+    text.append(
+        f"One [interrupted repeat](results/capture-interrupted.json) reached a final logged checkpoint at {last['through_ms'] / 60000:g} minutes with {last['alerts']} alerts and {last['dropped_packets']:,} dropped packets. It never wrote a complete event log. These counters cannot support a precision, recall or delay estimate, so the attempt is excluded from the hour-long tables."
+    )
+    if (ROOT / "results/capture-release.json").is_file():
+        d = read("capture-release")
+        c = d["conditions"]
+        assert d["source_ms"] == 3600000 and len(c["revision"]) == 40
+        text.append(
+            f"The final Mac measurement used a [clean checkout]({REPO}/commit/{c['revision']}) of the revised engine. The one-minute system load average was {c['load_before'][0]:.1f} at start and {c['load_after'][0]:.1f} at the end. The app reported {d['evidence_errors']} evidence errors. It retained {d['retained']} recent records. Host load was uncontrolled."
         )
-        assert actual["tp"] == d["matched"] and actual["fp"] == d["false_alerts"]
-        text += [
-            "### Generated camera through the Linux window",
-            f"The [window test](https://github.com/nazeeh111/Event-Lens/actions/runs/49807907454) and its [numeric log](results/generated-stream.json) cover {d['seconds']:,} seconds on an isolated loopback-only CPU runner. A generated MediaStream replaces the hardware input and drives the real capture controls, canvas, AudioWorklet, local transport and evidence writer. It matched {d['matched']} of {d['trials']} scheduled pairs with {d['false_alerts']} false alerts and {d['dropped_ms']:,} ms of reported gaps. One-to-one precision and recall were {fmt(actual['precision'])} and {fmt(actual['recall'])} with mean matched IoU {fmt(actual['matched_iou'])} against the scheduled tone and flash times. The decoder reopened {d['decoded']} of {d['retained']} retained clips. Median and p95 engine delay from the observed flash timestamp were {d['alert_delay_ms'][0]:.1f} and {d['alert_delay_ms'][1]:.1f} ms. Peak sampled process-tree RSS was {mib(d['resources']['sampled_tree_rss'])} MiB. These are separate from device-driver latency and system permission prompts.",
-        ]
+    text += generated_tables()
     text += [
         "## Reproduce",
         "Follow the [evaluation protocol](../bench/PROTOCOL.md) and the [verification notes](EVIDENCE.md). Use `python -m pytest tests/test_comparisons.py tests/test_measurements.py` to rescore without media or model downloads. All timings are observations of the recorded jobs. They are not service guarantees.",

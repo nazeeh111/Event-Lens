@@ -281,11 +281,11 @@ The [installer measurements](results/desktop.json) come from fresh source instal
 
 | Window and job | Sample to playable ms | Second match seek ms | Playback |
 | --- | --- | --- | --- |
-| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620937876) | 4369 | 102 | MP4 |
-| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620938537) | 2627 | 13 | WebM |
-| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620938962) | 2226 | 34 | MP4 |
+| [macOS](https://github.com/nazeeh111/Event-Lens/actions/runs/49875018337/job/153695186816) | 4505 | 117 | MP4 |
+| [Linux](https://github.com/nazeeh111/Event-Lens/actions/runs/49875018337/job/153695186744) | 2546 | 15 | WebM |
+| [Windows](https://github.com/nazeeh111/Event-Lens/actions/runs/49875018337/job/153695186037) | 2132 | 37 | MP4 |
 
-The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49854065796/job/153620938962) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49817997014) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.
+The jobs also exercised five models, backward seeking, four linked observations, preview, a paced replay and two playable clips. Scripted file selections drove the native windows through import and export. Linux inference ran without networking and the Linux desktop ran with only loopback. macOS inference ran with outbound connections denied. The [Windows isolation run](https://github.com/nazeeh111/Event-Lens/actions/runs/49875018337/job/153695186037) denied outbound connections for the private Python and FFmpeg executables. It confirmed denial against a previously reachable address before checking inference. The [Mac bundle check](https://github.com/nazeeh111/Event-Lens/actions/runs/49871248336) also denied outbound connections for the second launch. These Windows and Mac restrictions cover tested processes. No OS-wide network trace was collected.
 
 ## Two-hour indexing
 
@@ -294,14 +294,20 @@ The jobs also exercised five models, backward seeking, four linked observations,
 | [Mac · first](results/long-macos.json) | 3.99 | 28,726 | 2865.7 | 2.51× | 99.9911% | 640 | 45.0 |
 | [Mac · revised](results/long-revised-macos.json) | 3.99 | 28,726 | 1262.1 | 5.71× | 99.9911% | 640 | 45.8 |
 | [Linux · five models](results/long-linux.json) | 29.97 | 215,777 | 4971.5 | 1.45× | 100.0000% | 0 | 808.1 |
+| [Linux · five models, repeat](results/long-repeat-linux.json) | 29.97 | 215,777 | 3956.4 | 1.82× | 100.0000% | 0 | 791.2 |
+| [Linux · audio gap correction](results/long-final-linux.json) | 29.97 | 215,777 | 6265.1 | 1.15× | 99.9990% | 70 | 810.7 |
 
 Both Mac runs decoded the same repeated 4 fps signal fixture from scratch. Each found 300 short pairs and reported the 640 ms uncovered tail. The revised run overlapped simulated capture. The results are sensitive to machine load. Mac memory excludes FFmpeg and the webview because the process-tree sampler lacked access.
 
-The Linux run used all five models with network access removed. It looped one public video to exercise decoding and storage, paused at 3,600.0 seconds, recreated model and project objects, and resumed without duplicate frame, speech or scene rows. The index occupied 66.2 MiB. Process-tree RSS peaked at 975.6 MiB. The workload measures duration with a repeated scene.
+The first Linux run used all five models with network access removed. It looped one public video to exercise decoding and storage, paused at 3,600.0 seconds, recreated model and project objects, and resumed without duplicate frame, speech or scene rows. The index occupied 66.2 MiB. Process-tree RSS peaked at 975.6 MiB. The workload measures duration with a repeated scene.
+
+The [repeat](https://github.com/nazeeh111/Event-Lens/actions/runs/49855939823) after the recognition-boundary corrections paused at 3,600.0 s. It completed 241 commits and found 0 duplicate frame, speech or scene rows. It retained 1,800 recognition boundaries. The index used 66.7 MiB and sampled process-tree RSS peaked at 960.2 MiB. The frame check after resume took 76.3 ms. Host CPUs may differ.
+
+The [corrected run](https://github.com/nazeeh111/Event-Lens/actions/runs/49874998915/job/153695117136) used the identical file. Audio ended at 7,200.000 s and the container ended at 7,200.070 s. The earlier 100 ms tolerance concealed the shortfall. The current index reports 70 ms of missing audio and withholds any result that depends on its absence. A purely visual rule can still use observable frames. The corrected run resumed at one hour, completed 241 commits, and found 0 duplicate frame, speech or scene rows. The index used 66.7 MiB. The post-resume seek took 64.3 ms and peak sampled process-tree RSS was 983.1 MiB. Runner load and CPU differences prevent a speed comparison across these three jobs.
 
 ## Sustained simulated capture
 
-Each Mac run used an Apple M4 MacBook Air with 32 GiB of memory and built-in graphics. It offered one hour of 10 fps JPEG and 16 kHz PCM from a repeating 24.2-second file to the in-process capture API. CPU signal detection, 100 ms batches, a 1.5-second overflow threshold and five retained clips were used. This exercises the application without physical sensors. The benchmark is synthetic. Zero false alerts here says little about field reliability.
+Each complete Mac run used an Apple M4 MacBook Air with 32 GiB of memory and built-in graphics. It offered one hour of 10 fps JPEG and 16 kHz PCM from a repeating 24.2-second file to the in-process capture API. CPU signal detection, 100 ms batches, a 1.5-second overflow threshold and five retained clips were used. This exercises the application without physical sensors. The benchmark is synthetic. Zero false alerts here says little about field reliability.
 
 | Run · summary | Hits / expected | Precision | Recall | False / h | Dropped | Lost % | App MiB |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -319,11 +325,25 @@ Each Mac run used an Apple M4 MacBook Air with 32 GiB of memory and built-in gra
 
 Alert delay starts at the scheduled flash that makes the rule decidable and ends at the event callback. It includes delivery and processing time. File latency starts at the same instant and ends at the first poll that finds an MP4. It does not measure first paint. A clip can be delayed even when the alert is timely. Dropped time is the union of reported gaps. False alerts per hour use offered source time, including drops.
 
-The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. In the final solo hour all 149 MP4 files appeared. The writer never needed to coalesce a queued prefix on that run. Differences in host load and overlapping work prevent attributing the latency change to the writer alone.
+The first overloaded run exposed severe losses. The revised engine avoids sorting its full gap history for every packet and skips irrelevant features. Under concurrent indexing, the later run still missed four events and some MP4s took over a minute. In the first hour with the revised writer all 149 MP4 files appeared. The writer never needed to coalesce a queued prefix on that run. Differences in host load and overlapping work prevent attributing the latency change to the writer alone.
+
+One [interrupted repeat](results/capture-interrupted.json) reached a final logged checkpoint at 55 minutes with 133 alerts and 2,790 dropped packets. It never wrote a complete event log. These counters cannot support a precision, recall or delay estimate, so the attempt is excluded from the hour-long tables.
 
 ### Generated camera through the Linux window
 
-The [window test](https://github.com/nazeeh111/Event-Lens/actions/runs/49807907454) and its [numeric log](results/generated-stream.json) cover 3,600 seconds on an isolated loopback-only CPU runner. A generated MediaStream replaces the hardware input and drives the real capture controls, canvas, AudioWorklet, local transport and evidence writer. It matched 180 of 180 scheduled pairs with 0 false alerts and 0 ms of reported gaps. One-to-one precision and recall were 1.000 and 1.000 with mean matched IoU 0.916 against the scheduled tone and flash times. The decoder reopened 5 of 5 retained clips. Median and p95 engine delay from the observed flash timestamp were 63.0 and 110.8 ms. Peak sampled process-tree RSS was 1,251.3 MiB. These are separate from device-driver latency and system permission prompts.
+The [first test](https://github.com/nazeeh111/Event-Lens/actions/runs/49807907454) and [release check](https://github.com/nazeeh111/Event-Lens/actions/runs/49855916755) each offer one hour on an isolated loopback-only CPU runner. A generated MediaStream drives the real camera controls, canvas, AudioWorklet, local transport and evidence writer. There is a tone at 3 s and a flash at 4 s in each 20 s cycle.
+
+| Numeric log | Hits / trials | Precision | Recall | Hit IoU | False / h | Gap ms | Gaps | End shortfall ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [First hour](results/generated-stream.json) | 180/180 | 1.000 | 1.000 | 0.916 | 0.000 | 0 | 0 | 0 |
+| [Release check](results/generated-repeat.json) | 180/180 | 1.000 | 1.000 | 0.915 | 0.000 | 0 | 0 | 100 |
+
+| Run | Frames | Delay p50 ms | Delay p95 ms | Peak backlog ms | Decoded / retained | Write errors | Tree MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| First hour | 45,000 | 63.0 | 110.8 | 92 | 5/5 | 0 | 1,251.3 |
+| Release check | 44,999 | 73.4 | 117.8 | 121 | 5/5 | 0 | 1,227.6 |
+
+The tables use one-to-one interval matching against the scheduled signal times. Gap time comes from the engine. End shortfall compares the last received timestamp with the scheduled hour. The second input stopped at 3,599.9 seconds, 100 ms before the scheduled end. This extra time is outside the reported gap total. The diagnostic driver also uses a tolerance-based count. Delay runs from the observed flash timestamp to the engine callback. It excludes actual device latency and permission prompts. File checks cover only the five most recent retained events.
 
 ## Reproduce
 

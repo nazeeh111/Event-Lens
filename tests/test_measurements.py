@@ -2,6 +2,8 @@ import json
 import math
 import re
 
+import pytest
+
 from bench.report import ROOT, inspection_footprint, make_report, read
 
 
@@ -9,8 +11,9 @@ def test_report_matches_source_data():
     assert make_report() == (ROOT / "MEASUREMENTS.md").read_text(encoding="utf8")
 
 
-def test_disconnected_five_model_restart_measurement():
-    data = read("long-linux")
+@pytest.mark.parametrize("record", ["long-linux", "long-repeat-linux", "long-final-linux"])
+def test_disconnected_five_model_restart_measurement(record):
+    data = read(record)
     media, coverage = data["media"], data["coverage"]
     assert data["source"] == coverage["id"]
     assert media["duration"] >= 7_200_000 and media["audio"]
@@ -18,7 +21,7 @@ def test_disconnected_five_model_restart_measurement():
     assert coverage["total_ms"] == media["duration"] == coverage["through_ms"]
     assert coverage["status"] == "ready" and not coverage["missing"]
     assert coverage["analyzed_ms"] + coverage["gap_ms"] == coverage["total_ms"]
-    assert coverage["fraction"] == coverage["analyzed_ms"] / coverage["total_ms"]
+    assert coverage["fraction"] == round(coverage["analyzed_ms"] / coverage["total_ms"], 6)
     assert coverage["frames"] >= media["duration"] / 1000 * media["fps"] * 0.97
     assert data["commits"] > 2 and data["duplicate_rows"] == 0
     assert all(data["counts"][lane] > 0 for lane in ("speech", "object", "sound", "text", "scene"))
@@ -46,3 +49,21 @@ def test_provenance_points_at_the_job_in_each_record():
     assert len(entries) >= 20
     for key, job in entries:
         assert json.loads((folder / (key + ".json")).read_text(encoding="utf8"))["job_id"] == int(job)
+
+
+def test_recorded_audio_tail_is_an_actual_gap():
+    record = read("long-final-linux")
+    row = record["coverage"]
+    assert row["gaps"] == [[row["audio_ms"], row["total_ms"]]]
+    assert row["gap_ms"] == row["total_ms"] - row["audio_ms"] == 70
+    assert record["counts"]["window"] == 1800
+
+
+def test_interrupted_capture_only_has_checkpoints():
+    capture = read("capture-interrupted")
+    points = capture["checkpoints"]
+    assert not capture["completed"]
+    assert points[-1]["through_ms"] < capture["planned_seconds"] * 1000
+    for key in ("through_ms", "alerts", "dropped_packets", "elapsed_s"):
+        values = [row[key] for row in points]
+        assert values == sorted(values)
